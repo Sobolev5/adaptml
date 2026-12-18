@@ -253,3 +253,8 @@ For an **Adapter only** export, pass `base=r"/path/to/original/base"` to `load()
 Direct programmatic training through `tools/lora_train.py` uses the same two methods as the application: `quantization: "none"` for LoRA and `quantization: "nf4"` for QLoRA. The optional `mode` setting selects target modules (`standard` for attention, `extended` for attention and MLP); it does not select another trainer. Both methods produce multilayer adapters accepted by this export loader.
 
 For batch runs, use `tools/benchmark_suite.py` from the repository with the Python included in the AdaptML package. Pass a directory of trusted AML files, a directory of trained adapters (subdirectories named after AML files without their extensions), and a name for the new report directory. The script executes each project's embedded `check.py` (or `workflow.py check` in older AML files) and builds `index.html` and `summary.json`.
+
+## 🤝 Contributors
+
+- [Sobolev5](https://github.com/Sobolev5) — creator and maintainer.
+- [Kimi / Moonshot AI](https://github.com/MoonshotAI) — AI development contributor: agent harness, LoRA/QLoRA workflows, installer, documentation, and verification.

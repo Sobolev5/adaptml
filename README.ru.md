@@ -253,3 +253,8 @@ print(generate(messages=[
 Программное обучение через `tools/lora_train.py` использует те же два метода, что и приложение: `quantization: "none"` для LoRA и `quantization: "nf4"` для QLoRA. Необязательная настройка `mode` выбирает целевые модули (`standard` для attention, `extended` для attention и MLP); она не выбирает другой trainer. Оба метода создают многослойные адаптеры, поддерживаемые этим загрузчиком экспорта.
 
 Для пакетных запусков используйте `tools/benchmark_suite.py` из репозитория с Python, входящим в пакет AdaptML. Передайте каталог доверенных AML-файлов, каталог обученных адаптеров (подкаталоги с именами AML-файлов без расширений) и имя нового каталога отчёта. Скрипт выполняет встроенный `check.py` каждого проекта (или `workflow.py check` в старых AML-файлах) и создаёт `index.html` и `summary.json`.
+
+## 🤝 Контрибьюторы
+
+- [Sobolev5](https://github.com/Sobolev5) — создатель и maintainer проекта.
+- [Kimi / Moonshot AI](https://github.com/MoonshotAI) — AI-контрибьютор: agent harness, LoRA/QLoRA workflow, установщик, документация и проверка.
