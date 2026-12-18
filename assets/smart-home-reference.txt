@@ -1,0 +1,44 @@
+SMART HOME - TOOL STUDIO
+
+Open Smart-Home.aml, select Qwen2.5-0.5B-Instruct and CPU or GPU, then Load
+model & project. Tool Studio opens with Tools, Playground and Tests.
+
+Playground
+Simulation uses virtual devices. Qwen chooses the function and arguments;
+the application validates them before Python executes the approved call.
+Run pauses for actions requiring approval. Debug pauses before every call.
+Try: Open the entrance door. Inspect open_door(door_id="entrance"), then
+Execute. The door state changes and the result is returned to the model.
+Reject leaves the state unchanged. Reset simulation restores initial state:
+{"door_open":false,"lights":{"kitchen":true,"hall":false}}
+Only one function call is supported per request. No hardware is preconnected.
+
+Tools
+Built-in functions: open_door, close_door, get_door_state, set_light,
+get_light_state. Each function has a description and a strict argument schema.
+Add Python file inspects declarations without running the source. Supported
+functions are public def functions with docstrings and str/int/float/bool
+argument annotations, without decorators, *args or keyword-only arguments.
+Select functions, then use Connected in Playground. Approving a call executes
+the entire selected source file and the function with your account permissions.
+This is not an OS sandbox. Return a JSON-serializable result. Python dependencies
+must be installed in AdaptML's runtime. Execution has a 20-second timeout;
+stopping does not undo external effects. Functions should be safe to retry.
+
+Tests and optional training
+Six reference requests are held-out tests, including a missing room and a
+negative instruction. Small models can fail these; inspect actual results.
+Tests compare function and arguments. Built-ins also run in fresh simulation;
+imported Connected functions are never executed by the test runner.
+Correct / Fix opens an editor. Save reviewed examples explicitly and choose
+Training or Held-out test. Training uses only Training examples; use different
+phrasing in held-out tests. This build trains output-head LoRA only (lm_head),
+not transformer layers. A new adapter replaces the project's existing adapter.
+After training, compare Base and Adapter on held-out requests. Improvement is
+not guaranteed. Save AML stores tools, imported source, examples and adapter.
+
+Compatibility
+Tool Studio requires a native research model such as bundled Qwen.
+Transformers fallback models support generation but not this research workflow.
+The legacy scripts/home_simulator.py asset remains data for older AML readers;
+Tool Studio uses its built-in executor and config.json/tool_studio.

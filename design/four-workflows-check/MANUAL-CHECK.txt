@@ -1,0 +1,25 @@
+Native Windows UI verification — 2026-12-04
+
+Previous workspace saved before replacement:
+backups/before-four-workflows-2026-12-04/workspace.aml
+
+Document Chat: opened starter AML with Qwen CUDA; extracted manual page appeared;
+asked about F2; generated blocked-air-channel answer and source link; inspected
+the actual run in Explorer. Explorer tree, selected layer and Inspector returned.
+Returning to Workflow hid both panels and retained the document conversation.
+Saved the inspected run and both document/tool task data as manual-ui.aml.
+
+Final delivered executable SHA256:
+00AAB485DBCADD2C1D9D600F51F2150FF544F1D355E87A0EECC380ABC7BAE362
+
+Final installed executable launched successfully. Startup displayed all four
+project cards and RTX 5060 Ti selection. Tool Calling starter selected Qwen;
+Load model & project succeeded. Playground generated a raw request including
+the model's incorrect field name "tool" and the EOS marker. Output was unchanged.
+Export package created project.aml, workflow.json and README.txt. File inspection
+confirmed the raw response and contract survived export. App left open at
+Tool Calling / Playground for user review.
+
+Structured Output and Response Behavior were exercised by CUDA integration
+and UI DOM regression tests; not separately accepted by a human as model quality.
+No functions were executed. No quality acceptance was inferred from training loss.

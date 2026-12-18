@@ -1,0 +1,9 @@
+{
+  "saved_workspace": "projects/Current-Workspace.aml",
+  "date": "2026-12-04",
+  "exe_sha256": "838C260720790061F90777CBF0DF344AFADDE0EF4534D52BF71D035DE637B1B9",
+  "ui_smoke": "pass",
+  "change": "Workflow replaces the workspace; Explorer and Inspector restore research view; no Close controls",
+  "build": "CUDA release",
+  "manual_windows_check": "Passed: saved current project restored on CUDA; full-width Workflow without Close; Explorer returns research view; Workflow restores project; Inspector shows token inspector; returned to Workflow."
+}

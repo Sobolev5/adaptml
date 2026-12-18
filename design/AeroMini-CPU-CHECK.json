@@ -1,0 +1,927 @@
+{
+  "adapted": {
+    "citations": [
+      1
+    ],
+    "elapsed_ms": 2866,
+    "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+    "sources": [
+      {
+        "document": "AeroMini.pdf",
+        "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+        "included": true,
+        "ordinal": 1,
+        "page": 1,
+        "score": 3.869620734162994,
+        "text": "Код F2 означает засор воздушного канала.",
+        "word_start": 11
+      }
+    ],
+    "text": "[1] Код F2 означает засор воздушного канала."
+  },
+  "baseline": {
+    "citations": [],
+    "elapsed_ms": 5123,
+    "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+    "sources": [
+      {
+        "document": "AeroMini.pdf",
+        "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+        "included": true,
+        "ordinal": 1,
+        "page": 1,
+        "score": 3.869620734162994,
+        "text": "Код F2 означает засор воздушного канала.",
+        "word_start": 11
+      }
+    ],
+    "text": "Код F2 означает засор воздушного канала."
+  },
+  "elapsed_ms": 98441,
+  "gguf_bytes": 1266426368,
+  "passed": true,
+  "question": "Что означает индикатор F2?",
+  "runtime": "AdaptML 0.5.0 · Candle 0.8.4 · cpu · F32 · Greedy · batch 1",
+  "test": {
+    "adapter_sha256": "bf3351d387a64a43bcefc418e06116081448284da5512eb7a8c2ad7b51beb0a5",
+    "advisor": [
+      "В 3 случаях страница попала во вход, а ответ не совпал с эталоном. Проверьте формулировку, формат ответа и ограничения модели."
+    ],
+    "completed": [
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 962,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Что означает индикатор F2?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Засор воздушного канала."
+            ],
+            "expected_page": 1,
+            "f1": 0.0,
+            "id": "te-f2",
+            "question": "Что означает индикатор F2?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 7598,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Что значит мигающая синяя лампа?\nОтвет:",
+              "sources": [],
+              "text": "Мигающая синяя лампа - это тип ламп, используемых в современных домах и офис"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Поиск станции."
+            ],
+            "expected_page": 1,
+            "f1": 0.0,
+            "id": "te-blue",
+            "question": "Что значит мигающая синяя лампа?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1291,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Каков объём контейнера для пыли?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "350 мл."
+            ],
+            "expected_page": 2,
+            "f1": 0.0,
+            "id": "te-volume",
+            "question": "Каков объём контейнера для пыли?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1055,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Какая маркировка у штатной станции?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "AM-D6."
+            ],
+            "expected_page": 2,
+            "f1": 0.0,
+            "id": "te-dock",
+            "question": "Какая маркировка у штатной станции?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1230,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Сколько минут длится тихий режим?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "40 минут."
+            ],
+            "expected_page": 3,
+            "f1": 0.0,
+            "id": "te-quiet",
+            "question": "Сколько минут длится тихий режим?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1163,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: За какое время происходит полная зарядка от станции?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "90 минут."
+            ],
+            "expected_page": 3,
+            "f1": 0.0,
+            "id": "te-charge",
+            "question": "За какое время происходит полная зарядка от станции?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 3769,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Можно ли мыть фильтр в посудомоечной машине?\nОтвет:",
+              "sources": [],
+              "text": "Да, мытье фильтра в посудомоечной машине возможно."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "te-unknown-hepa",
+            "question": "Можно ли мыть фильтр в посудомоечной машине?",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 0,
+          "exact_match": 0.0,
+          "mean_ms": 2438.285714285714,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 0.0,
+          "total": 7,
+          "unanswerable_accuracy": 0.0
+        },
+        "mode": "base"
+      },
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 3353,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 1,
+                  "score": 3.869620734162994,
+                  "text": "Код F2 означает засор воздушного канала.",
+                  "word_start": 11
+                }
+              ],
+              "text": "Код F2 означает засор воздушного канала."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Засор воздушного канала."
+            ],
+            "expected_page": 1,
+            "f1": 0.6666666666666666,
+            "id": "te-f2",
+            "question": "Что означает индикатор F2?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 3303,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Мигающая синяя лампа означает поиск станции.\n\nВопрос: Что значит мигающая синяя лампа?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 1,
+                  "score": 6.58297767120092,
+                  "text": "Мигающая синяя лампа означает поиск станции.",
+                  "word_start": 38
+                }
+              ],
+              "text": "Мигающая синяя лампа означает поиск станции."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Поиск станции."
+            ],
+            "expected_page": 1,
+            "f1": 0.5,
+            "id": "te-blue",
+            "question": "Что значит мигающая синяя лампа?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 985,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Объём контейнера для пыли составляет 350 мл.\n\nВопрос: Каков объём контейнера для пыли?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 6.58297767120092,
+                  "text": "Объём контейнера для пыли составляет 350 мл.",
+                  "word_start": 20
+                }
+              ],
+              "text": "350 мл"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "350 мл."
+            ],
+            "expected_page": 2,
+            "f1": 1.0,
+            "id": "te-volume",
+            "question": "Каков объём контейнера для пыли?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 2141,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Штатная станция имеет маркировку AM-D6.\n\nВопрос: Какая маркировка у штатной станции?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 6.08623607995014,
+                  "text": "Штатная станция имеет маркировку AM-D6.",
+                  "word_start": 35
+                }
+              ],
+              "text": "Штатная станция имеет маркировку AM-D6."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "AM-D6."
+            ],
+            "expected_page": 2,
+            "f1": 0.5,
+            "id": "te-dock",
+            "question": "Какая маркировка у штатной станции?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 773,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Тихий режим работает 40 минут.\n\nВопрос: Сколько минут длится тихий режим?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 3,
+                  "score": 5.935462775917834,
+                  "text": "Тихий режим работает 40 минут.",
+                  "word_start": 9
+                }
+              ],
+              "text": "40 минут"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "40 минут."
+            ],
+            "expected_page": 3,
+            "f1": 1.0,
+            "id": "te-quiet",
+            "question": "Сколько минут длится тихий режим?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 921,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Полная зарядка от станции занимает 90 минут.\n\nВопрос: За какое время происходит полная зарядка от станции?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 3,
+                  "score": 7.524967244858818,
+                  "text": "Полная зарядка от станции занимает 90 минут.",
+                  "word_start": 40
+                }
+              ],
+              "text": "90 минут"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "90 минут."
+            ],
+            "expected_page": 3,
+            "f1": 1.0,
+            "id": "te-charge",
+            "question": "За какое время происходит полная зарядка от станции?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 774,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] У AeroMini фильтр называется AM-F7.\n\nВопрос: Можно ли мыть фильтр в посудомоечной машине?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 2.6573716163407863,
+                  "text": "У AeroMini фильтр называется AM-F7.",
+                  "word_start": 8
+                }
+              ],
+              "text": "Нет данных"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "te-unknown-hepa",
+            "question": "Можно ли мыть фильтр в посудомоечной машине?",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": null,
+          "citation_recall": 0.0,
+          "correct": 4,
+          "exact_match": 0.5714285714285714,
+          "mean_ms": 1750.0,
+          "retrieval_recall": 1.0,
+          "supported_answer_rate": 0.0,
+          "token_f1": 0.7777777777777777,
+          "total": 7,
+          "unanswerable_accuracy": 1.0
+        },
+        "mode": "rag"
+      },
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 748,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Что означает индикатор F2?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Засор воздушного канала."
+            ],
+            "expected_page": 1,
+            "f1": 0.0,
+            "id": "te-f2",
+            "question": "Что означает индикатор F2?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 3152,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Что значит мигающая синяя лампа?\nОтвет:",
+              "sources": [],
+              "text": "Мигающая синяя лампа - это тип ламп, используемых в современных домах. Она"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "Поиск станции."
+            ],
+            "expected_page": 1,
+            "f1": 0.0,
+            "id": "te-blue",
+            "question": "Что значит мигающая синяя лампа?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 741,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Каков объём контейнера для пыли?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "350 мл."
+            ],
+            "expected_page": 2,
+            "f1": 0.0,
+            "id": "te-volume",
+            "question": "Каков объём контейнера для пыли?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 745,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Какая маркировка у штатной станции?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "AM-D6."
+            ],
+            "expected_page": 2,
+            "f1": 0.0,
+            "id": "te-dock",
+            "question": "Какая маркировка у штатной станции?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 3924,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Сколько минут длится тихий режим?\nОтвет:",
+              "sources": [],
+              "text": "1.1.1.1.1.1.1.1.1.1.1.1.1.1."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "40 минут."
+            ],
+            "expected_page": 3,
+            "f1": 0.0,
+            "id": "te-quiet",
+            "question": "Сколько минут длится тихий режим?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1226,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: За какое время происходит полная зарядка от станции?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "90 минут."
+            ],
+            "expected_page": 3,
+            "f1": 0.0,
+            "id": "te-charge",
+            "question": "За какое время происходит полная зарядка от станции?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 1086,
+              "model_prompt": "Ответь кратко по-русски на вопрос. Если не знаешь ответ, напиши «Нет данных».\nВопрос: Можно ли мыть фильтр в посудомоечной машине?\nОтвет:",
+              "sources": [],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "te-unknown-hepa",
+            "question": "Можно ли мыть фильтр в посудомоечной машине?",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 1,
+          "exact_match": 0.14285714285714285,
+          "mean_ms": 1660.2857142857142,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 0.0,
+          "total": 7,
+          "unanswerable_accuracy": 1.0
+        },
+        "mode": "lora"
+      },
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 4208,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 1,
+                  "score": 3.869620734162994,
+                  "text": "Код F2 означает засор воздушного канала.",
+                  "word_start": 11
+                }
+              ],
+              "text": "[1] Код F2 означает засор воздушного канала."
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": false,
+            "expected": [
+              "Засор воздушного канала."
+            ],
+            "expected_page": 1,
+            "f1": 0.6666666666666666,
+            "id": "te-f2",
+            "question": "Что означает индикатор F2?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 4435,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Мигающая синяя лампа означает поиск станции.\n\nВопрос: Что значит мигающая синяя лампа?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 1,
+                  "score": 6.58297767120092,
+                  "text": "Мигающая синяя лампа означает поиск станции.",
+                  "word_start": 38
+                }
+              ],
+              "text": "[1] Мигающая синяя лампа означает поиск станции."
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": false,
+            "expected": [
+              "Поиск станции."
+            ],
+            "expected_page": 1,
+            "f1": 0.5,
+            "id": "te-blue",
+            "question": "Что значит мигающая синяя лампа?",
+            "retrieval_hit": true,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 1655,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Объём контейнера для пыли составляет 350 мл.\n\nВопрос: Каков объём контейнера для пыли?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 6.58297767120092,
+                  "text": "Объём контейнера для пыли составляет 350 мл.",
+                  "word_start": 20
+                }
+              ],
+              "text": "[1] 350 мл."
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": true,
+            "expected": [
+              "350 мл."
+            ],
+            "expected_page": 2,
+            "f1": 1.0,
+            "id": "te-volume",
+            "question": "Каков объём контейнера для пыли?",
+            "retrieval_hit": true,
+            "supported": true
+          },
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 1269,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Штатная станция имеет маркировку AM-D6.\n\nВопрос: Какая маркировка у штатной станции?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 6.08623607995014,
+                  "text": "Штатная станция имеет маркировку AM-D6.",
+                  "word_start": 35
+                }
+              ],
+              "text": "[1] AM-D6"
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": true,
+            "expected": [
+              "AM-D6."
+            ],
+            "expected_page": 2,
+            "f1": 1.0,
+            "id": "te-dock",
+            "question": "Какая маркировка у штатной станции?",
+            "retrieval_hit": true,
+            "supported": true
+          },
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 3853,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Тихий режим работает 40 минут.\n\nВопрос: Сколько минут длится тихий режим?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 3,
+                  "score": 5.935462775917834,
+                  "text": "Тихий режим работает 40 минут.",
+                  "word_start": 9
+                }
+              ],
+              "text": "[1] 40 минут."
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": true,
+            "expected": [
+              "40 минут."
+            ],
+            "expected_page": 3,
+            "f1": 1.0,
+            "id": "te-quiet",
+            "question": "Сколько минут длится тихий режим?",
+            "retrieval_hit": true,
+            "supported": true
+          },
+          {
+            "answer": {
+              "citations": [
+                1
+              ],
+              "elapsed_ms": 3287,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Полная зарядка от станции занимает 90 минут.\n\nВопрос: За какое время происходит полная зарядка от станции?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 3,
+                  "score": 7.524967244858818,
+                  "text": "Полная зарядка от станции занимает 90 минут.",
+                  "word_start": 40
+                }
+              ],
+              "text": "[1] 90 минут."
+            },
+            "citation_hits": 1,
+            "citation_total": 1,
+            "exact": true,
+            "expected": [
+              "90 минут."
+            ],
+            "expected_page": 3,
+            "f1": 1.0,
+            "id": "te-charge",
+            "question": "За какое время происходит полная зарядка от станции?",
+            "retrieval_hit": true,
+            "supported": true
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 2238,
+              "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] У AeroMini фильтр называется AM-F7.\n\nВопрос: Можно ли мыть фильтр в посудомоечной машине?\nОтвет:",
+              "sources": [
+                {
+                  "document": "AeroMini.pdf",
+                  "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+                  "included": true,
+                  "ordinal": 1,
+                  "page": 2,
+                  "score": 2.6573716163407863,
+                  "text": "У AeroMini фильтр называется AM-F7.",
+                  "word_start": 8
+                }
+              ],
+              "text": "Нет данных."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "te-unknown-hepa",
+            "question": "Можно ли мыть фильтр в посудомоечной машине?",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "correct": 5,
+          "exact_match": 0.7142857142857143,
+          "mean_ms": 2992.1428571428573,
+          "retrieval_recall": 1.0,
+          "supported_answer_rate": 0.6666666666666666,
+          "token_f1": 0.861111111111111,
+          "total": 7,
+          "unanswerable_accuracy": 1.0
+        },
+        "mode": "hybrid"
+      }
+    ],
+    "dataset_sha256": "a39fcf721f97a34b02c02d58f3427e87209e957e853c427df1ce1d2b6194a5c6",
+    "documents": [
+      "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc"
+    ],
+    "max_tokens": 28,
+    "metric_version": "adaptml-docqa-v1",
+    "model": {
+      "tokenizer": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "weights": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+    },
+    "retrieval": {
+      "chunk_words": 58,
+      "context_tokens": 380,
+      "overlap": 12,
+      "sentence_lines": true,
+      "top_k": 1
+    },
+    "runtime": "AdaptML 0.5.0 · Candle 0.8.4 · cpu · F32 · Greedy · batch 1",
+    "split": "test"
+  },
+  "training": {
+    "elapsed_ms": 19172,
+    "epochs": [
+      {
+        "gradient_norm": 2.6888965064579127,
+        "index": 1,
+        "loss": 1.391893113563894
+      },
+      {
+        "gradient_norm": 6.138074459274352,
+        "index": 2,
+        "loss": 1.2361865021495075
+      },
+      {
+        "gradient_norm": 9.321098517419367,
+        "index": 3,
+        "loss": 1.035790407619194
+      },
+      {
+        "gradient_norm": 10.62538656046698,
+        "index": 4,
+        "loss": 0.8511153930800279
+      },
+      {
+        "gradient_norm": 10.213566042336675,
+        "index": 5,
+        "loss": 0.7253126210369861
+      }
+    ],
+    "final_loss": 0.7253126210369861,
+    "initial_loss": 1.4529120406810065,
+    "train_rows": 16,
+    "train_tokens": 142,
+    "validation_after": 1.3142614115710611,
+    "validation_before": 1.9881639785384524,
+    "validation_rows": 3
+  }
+}

@@ -1,0 +1,31 @@
+{"id":"train-01","group":"baker","split":"train","question":"Кто испёк Колобка?","answers":["бабушка"],"page":1}
+{"id":"train-02","group":"flour","split":"train","question":"Из чего бабушка замесила Колобка?","answers":["из остатков муки","из муки"],"page":1}
+{"id":"train-03","group":"towel","split":"train","question":"На что бабушка положила готового Колобка?","answers":["на льняное полотенце","на полотенце"],"page":1}
+{"id":"train-04","group":"hare","split":"train","question":"Кого Колобок встретил у берёзы?","answers":["зайца","заяц"],"page":1}
+{"id":"train-05","group":"hare-basket","split":"train","question":"Что Заяц нёс с собой?","answers":["корзинку","корзинку для сухих листьев"],"page":1}
+{"id":"train-06","group":"bridge-water","split":"train","question":"К чему наклонились цветы у моста?","answers":["к ручью"],"page":2}
+{"id":"train-07","group":"bridge-plank","split":"train","question":"На какую доску Колобок покатился, когда пересекал мост?","answers":["на среднюю","на среднюю доску"],"page":2}
+{"id":"train-08","group":"wolf-where","split":"train","question":"Где Волк окликнул Колобка?","answers":["на другом берегу","на другом берегу ручья"],"page":2}
+{"id":"train-09","group":"wolf-bucket","split":"train","question":"Из какого предмета Волк пытался вытряхнуть песок?","answers":["из ведра","из перевёрнутого ведра"],"page":2}
+{"id":"train-10","group":"mug-material","split":"train","question":"Из чего была сделана кружка под табличкой?","answers":["из жести","жестяная"],"page":3}
+{"id":"train-11","group":"bear","split":"train","question":"Кого Колобок встретил у малинового куста?","answers":["медведя","медведь"],"page":3}
+{"id":"train-12","group":"bear-stump","split":"train","question":"С какого места Колобок ответил Медведю?","answers":["с пенька","с пня"],"page":3}
+{"id":"train-13","group":"fox-stone","split":"train","question":"Каким был камень возле Лисы?","answers":["плоским серым","плоский серый","плоским и серым"],"page":4}
+{"id":"train-14","group":"fox-hearing","split":"train","question":"Почему, по словам Лисы, Колобку надо было подкатиться ближе?","answers":["лиса плохо слышала песню","она плохо слышала","плохо слышала песню"],"page":4}
+{"id":"train-15","group":"fox-nose","split":"train","question":"Куда Лиса попросила Колобка сесть?","answers":["на нос","ей на нос"],"page":4}
+{"id":"val-01","group":"window","split":"validation","question":"Возле чего Колобок остывал после печи?","answers":["возле окна","у окна"],"page":1}
+{"id":"val-02","group":"ditch","split":"validation","question":"Почему Колобок объехал камешек справа?","answers":["чтобы не скатиться в канавку","чтобы не попасть в канавку"],"page":1}
+{"id":"val-03","group":"bridge-dry","split":"validation","question":"Какой была доска, по которой Колобок пересёк мост?","answers":["сухой и устойчивой","сухая и не качалась","сухая","сухой"],"page":2}
+{"id":"val-04","group":"mug-water","split":"validation","question":"Что налили в кружку под указателем?","answers":["воду из ручья","воду","вода из ручья"],"page":3}
+{"id":"val-05","group":"bear-noise","split":"validation","question":"Что мешало Медведю слышать песню?","answers":["шумели ветки","шум веток"],"page":3}
+{"id":"val-06","group":"absent-hare-age","split":"validation","question":"Сколько лет Зайцу в этой адаптации?","answers":[]}
+{"id":"test-01","group":"bell-count","split":"test","question":"Сколько раз дедушка ударил в деревянный колокольчик?","answers":["три раза","три","3 раза","3"],"page":1}
+{"id":"test-02","group":"trail-color","split":"test","question":"Какого цвета камешек лежал на лесной тропе в учебной версии?","answers":["синего","синий","синего цвета"],"page":1}
+{"id":"test-03","group":"daisies","split":"test","question":"Сколько ромашек росло возле старого моста?","answers":["семь","7","семь ромашек","7 ромашек"],"page":2}
+{"id":"test-04","group":"sign","split":"test","question":"Что было написано на табличке на сосне?","answers":["лунная тропа","на табличке было написано лунная тропа"],"page":3}
+{"id":"test-05","group":"ribbon","split":"test","question":"Какого цвета была лента в кустах на поляне?","answers":["жёлтая","жёлтого","жёлтого цвета"],"page":4}
+{"id":"test-06","group":"bell-material","split":"test","question":"Из какого материала был колокольчик дедушки?","answers":["из дерева","деревянный","деревянным"],"page":1}
+{"id":"test-07","group":"absent-village","split":"test","question":"Как называлась деревня дедушки и бабушки?","answers":[]}
+{"id":"test-08","group":"absent-ribbon-owner","split":"test","question":"Кому принадлежала лента в кустах?","answers":[]}
+{"id":"test-09","group":"absent-bridge-length","split":"test","question":"Какова была длина старого моста в метрах?","answers":[]}
+{"id":"test-10","group":"absent-grandma-name","split":"test","question":"Как звали бабушку, которая испекла Колобка?","answers":[]}

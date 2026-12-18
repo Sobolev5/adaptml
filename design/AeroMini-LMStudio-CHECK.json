@@ -1,0 +1,55 @@
+{
+  "tests": [
+    {
+      "id": "te-f2",
+      "question": "Что означает индикатор F2?",
+      "input": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+      "adaptml_answer": "[1] Код F2 означает засор воздушного канала.",
+      "lm_studio_answer": "[1] Код F2 означает засор воздушного канала.",
+      "identical": true,
+      "usage": {
+        "prompt_tokens": 117,
+        "completion_tokens": 20,
+        "total_tokens": 137,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "te-quiet",
+      "question": "Сколько минут длится тихий режим?",
+      "input": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Тихий режим работает 40 минут.\n\nВопрос: Сколько минут длится тихий режим?\nОтвет:",
+      "adaptml_answer": "[1] 40 минут.",
+      "lm_studio_answer": "[1] 40 минут.",
+      "identical": true,
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 9,
+        "total_tokens": 120,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "id": "te-unknown-hepa",
+      "question": "Можно ли мыть фильтр в посудомоечной машине?",
+      "input": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] У AeroMini фильтр называется AM-F7.\n\nВопрос: Можно ли мыть фильтр в посудомоечной машине?\nОтвет:",
+      "adaptml_answer": "Нет данных.",
+      "lm_studio_answer": "Нет данных.",
+      "identical": true,
+      "usage": {
+        "prompt_tokens": 121,
+        "completion_tokens": 5,
+        "total_tokens": 126,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "gpu_offload": "off",
+  "model": "AeroMini-Qwen2.5-0.5B-F16.gguf",
+  "identifier": "adaptml-aeromini"
+}

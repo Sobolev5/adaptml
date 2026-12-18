@@ -1,0 +1,182 @@
+# AdaptML
+
+> Version 0.1.0 — active development.
+> Local acceptance reports and evidence under `qa/` are not included in Git.
+> Some instructions below are outdated (DOC-001). EXE files, model weights, and local exports are not included in Git.
+
+AdaptML is a local desktop IDE for supervised **LoRA** and **QLoRA** training of text-generation models such as Qwen2.5 and SmolLM2. It includes a private Python runtime, supports CPU and NVIDIA GPU training, keeps base weights frozen, and exports trained adapters for the desktop application and Python Agent workflows.
+
+The current interface guide is [MANUAL-TEST-RU.txt](MANUAL-TEST-RU.txt) (in Russian). The application is named AdaptML. AML formats, internal identifiers, and settings remain compatible with older projects.
+
+## Windows x64 Installation
+
+Run **AdaptML-Setup-0.1.0.exe**, choose an installation folder, and follow the installer. It installs AdaptML, both starter models, example projects, and a private Python runtime with all locked dependencies. No system Python, pip, or manual package installation is required. The installer also checks WebView2 and installs it when missing; this prerequisite check may require an internet connection on systems without WebView2.
+
+The initial startup model is Qwen2.5-0.5B-Instruct. SmolLM2 135M is included for the bundled training workflows. Desktop and Start-menu shortcuts are created by the installer.
+
+For a development build, keep `runtime`, `models`, and `projects` next to the EXE. The raw executable produced by `cargo build` is not a complete distribution. For NVIDIA development builds, see [DEVELOPMENT.md](.agents/DEVELOPMENT.md).
+
+## Training a Small Model
+
+1. Open **Model → Open SmolLM2 135M** and **Workflow → More examples → Ticket Routing**.
+2. In **Workflow**, choose **LoRA** or **QLoRA · 4-bit NF4 base**, then click **Train** and **Evaluate**. For your own task, load JSONL with question–answer pairs or native `system` / `user` / `assistant` messages. The `page` field may be left empty.
+3. In **Saving and export**, click **Export GGUF for LM Studio**. See [Import and launch verification](.agents/DEPLOYMENT.md).
+
+QLoRA stores frozen transformer linear weights as blocked 4-bit NF4 values: 64 values per block, two 4-bit codes per byte, and an FP32 scale for each block. Only the LoRA matrices are trained, and the output head is not quantized. The exported adapter contains the LoRA weights and remains compatible with the original full-precision base. This training path is self-contained and does not require `bitsandbytes`.
+
+## QLoRA Example: Deterministic Smart-Home Commands
+
+The repository and the installed application include **`examples/smart-home-commands.jsonl`**. This synthetic English dataset contains 60 native `system` / `user` / `assistant` records: 48 for training, 6 for validation, and 6 for testing. The task is to convert natural-language requests into strict JSON commands with an `action`, a `device`, and an optional numeric `value`—without Markdown or explanations.
+
+For example, `Dim the bedroom light to 35%.` must produce exactly `{"action":"set_brightness","device":"bedroom_light","value":35}`.
+
+1. In **Workflow**, import `examples/smart-home-commands.jsonl` from the repository or installation folder.
+2. Select **QLoRA · 4-bit NF4 base** and click **Train**. Loss is computed only on the final assistant response; the base model remains frozen.
+3. Click **Evaluate** to measure validation loss, then **Check quality** or **Task on test** to compare generated commands with the held-out references.
+
+The reproducible evaluation below uses greedy decoding (`do_sample=False`) and at most 64 new tokens. The base and QLoRA-adapted model receive exactly the same prompts and generation settings.
+
+### Actual Result: Before and After QLoRA
+
+An actual CUDA run used **SmolLM2-135M-Instruct**, QLoRA NF4 with rank 8 on the standard attention targets, 8 epochs, learning rate 0.001, and seed 42. Answer-only training loss decreased from **1.365087 to 0.000391**, while validation loss decreased from **1.363254 to 0.003608**. The best validation checkpoint was epoch 8.
+
+| Held-out test metric | Base model | After QLoRA |
+|---|---:|---:|
+| Exact command matches | 0 / 6 | **6 / 6** |
+| Parsed JSON equal to the expected command | 0 / 6 | **6 / 6** |
+
+All six held-out cases are shown below, including values absent from the training split: 65%, 24 degrees, and 35%. Base outputs are compacted for readability, and `…` marks omitted text; QLoRA outputs are complete and exactly match the references. See [the full experiment report](examples/smart-home-results.json) for settings, losses, and untruncated generations.
+
+| Request | Base model output (before) | QLoRA output (after) |
+|---|---|---|
+| Could you turn on the living room light? | `Here's a JSON command…` `{"action":"turn_on","device":"Lighting", …}` | `{"action":"turn_on","device":"living_room_light"}` |
+| I am going to sleep; turn off the bedroom light. | `{"action":"turn_on","device":"bedroom", …}` | `{"action":"turn_off","device":"bedroom_light"}` |
+| Set the living room light to 65 percent. | `{"action":"set_brightness","device":"Luxe","value":65}` | `{"action":"set_brightness","device":"living_room_light","value":65}` |
+| Please make the thermostat 24 degrees. | `Here's the JSON command…` `{"action":"turn_on","device":{"type":"thermostat", …}}` | `{"action":"set_temperature","device":"thermostat","value":24}` |
+| Turn on my desk lamp. | `{"action":"turn_on","device":"desk", …}` | `{"action":"turn_on","device":"desk_lamp"}` |
+| Dim the bedroom light to 35%. | `The bedroom light to 35% is a 35% light bulb.` | `{"action":"set_brightness","device":"bedroom_light","value":35}` |
+
+## Readable Python, Not a Black Box
+
+AdaptML is not a closed black box: its LoRA/QLoRA workflow is a convenient desktop wrapper around ordinary local Python scripts. The interface turns your choices into a visible `SETTINGS` dictionary, runs `workflow.py`, and displays the script's logs and results. **Check quality** follows the same approach with `check.py`.
+
+If you know Python, you can understand exactly what happens and change it. Click **Edit Python** to inspect or modify the source, or use **Export Python script** to run and customize it outside the interface with the included Python runtime. The UI is a convenient starting point, not a hidden training protocol.
+
+![Editable workflow.py with visible model and training settings](docs/screenshots/adaptml-python-settings.png)
+
+![The actual Python training implementation inside AdaptML](docs/screenshots/adaptml-python-training.png)
+
+## Screenshots
+
+### Local text-model library
+
+![AdaptML library with local Qwen2.5 and SmolLM2 text models](docs/screenshots/adaptml-model-library.png)
+
+### Explore the model from the inside
+
+Open the model tree to inspect embeddings, decoder layers, normalization, attention, MLP, and the output head. Select a token to follow its internal representation across layers in Activation space, then calculate per-layer predictions with **Logit Lens** in **Token inspector**.
+
+![AdaptML Explorer showing the Qwen2.5 layer tree, token activations, and Logit Lens](docs/screenshots/adaptml-explorer-activations.png)
+
+### Tokenize any prompt
+
+Enter arbitrary text and click **Tokenize** to split it with the selected model's tokenizer. The resulting tokens are displayed individually and can be selected for activation, attention, and Logit Lens analysis.
+
+![AdaptML splitting a custom prompt into Qwen2.5 tokens](docs/screenshots/adaptml-tokenization.png)
+
+### QLoRA configuration and generated workflow.py
+
+![AdaptML QLoRA NF4 settings and generated Python training workflow](docs/screenshots/adaptml-qlora-workflow.png)
+
+### Real QLoRA training result on SmolLM2
+
+![AdaptML execution log after QLoRA training on SmolLM2](docs/screenshots/adaptml-qlora-result.png)
+
+## Panels and Scrolling
+
+Drag the splitter below the prompt or tokens to change their height. Vertical splitters control Explorer, Inspector, and Workflow width. Arrows in section headers collapse sections. The bottom panel can be opened from its tab or the arrow on the right. Sizes and section states are remembered. The mouse wheel scrolls content, and Ctrl+wheel zooms the chart.
+
+## First Experiment
+
+1. Open **Prompt**, enter a request, and click **Tokenize**. On the **Activations** tab, click **Run Base** to produce A.
+2. Select an input or output token in **View → Show Output A/B**. Click a layer point on the chart. **View → Toggle Inspector** shows the token, Logit Lens, and metrics.
+3. Configure a concept in **Tools → Intervention Settings**. Set the layer and weight in the inspector. Click **Run Edited** to produce B.
+4. Use **Analyze → Find First Divergence** to jump to the first differing token. Check whether the input prefix matches.
+5. Press **F9** on a layer to toggle a breakpoint, or use the layer context menu to choose a boundary. **F5** runs the experiment with breakpoints and resumes after a pause. **View → Show Debugger** opens the live context.
+6. **Run → Fork Selected Run** saves a variant in the Experiments tree. The next B becomes a child branch. **File → Save Workspace As** saves runs, branches, and the PCA basis in `.aml`.
+7. **Tools → Experiment Script** runs a series of measurements for the selected token. **File → Recent Workspaces** and **Recover Last Session** open workspace history.
+
+## Artifacts and Verification
+
+- [New visual reference](design/ide-reference.png)
+- [Checklist](design/CHECKLIST.md)
+- [CPU verification results](design/CPU-CHECK.json)
+- [Two-shard verification](design/SHARDED-CHECK.json)
+- [CUDA verification results](design/CUDA-CHECK.json)
+- [Specification coverage status](.agents/IMPLEMENTATION_STATUS.md)
+
+## Development
+
+You need Rust with the `x86_64-pc-windows-msvc` target, Visual Studio Build Tools with C++, and the Windows SDK. Run commands from Developer PowerShell:
+
+```powershell
+cargo build --release --locked
+cargo test --release --locked --lib
+cargo test --release --locked --test reference -- --ignored --nocapture
+```
+
+The model verification command uses an already-built EXE:
+
+```powershell
+$check = Start-Process .\target\release\adaptml.exe -ArgumentList '--self-test','design/CPU-CHECK.json' -Wait -PassThru
+Get-Content -Raw design/CPU-CHECK.json
+$check.ExitCode
+```
+
+Build details and GPU flags are in [DEVELOPMENT.md](.agents/DEVELOPMENT.md). Architecture support is documented in [MODEL_SUPPORT.md](.agents/MODEL_SUPPORT.md).
+
+## Workflow
+
+Open **Workflow → Document Chat**. The example includes the AeroMini vacuum-cleaner PDF, a dataset, and retrieval settings. After training, select **LoRA + RAG**. The base model and LoRA model receive the same question and PDF fragments. **Open A/B in debugger** shows both traces in the central viewer and saves previous runs in Experiments. In **Smart Home**, parse a command, verify arguments on the **Calls** tab, and then execute one Python step.
+
+[Workflow guide](.agents/KNOWLEDGE_STUDIO.md) · [Tutorial scenario](.agents/TUTORIALS.md) · [Project format](.agents/PROJECT_FORMAT.md) · [Workflow verification](.agents/QA_REPORT.md)
+
+## Local Workflow Benchmark
+
+Native chat records use a non-empty `messages` array whose last message is the target `assistant`. The tokenizer's chat template renders all earlier messages with their original roles; training loss covers only the final assistant content and EOS. Both LoRA and QLoRA use these same prepared examples, and benchmark, Explorer, and Agent API use the same rendering. Do not mix `messages` and question/answer records in one dataset. `family` is used for overlap checks when `document_id` is absent.
+
+When importing JSONL, ZIP, or AML, the **Dataset split** dialog shows the number of train, validation, and test records. Unlabeled records default to an 80/10/10 split. If several rows belong to the same document, source, or conversation, select the field containing their shared identifier. Related rows will be placed in the same split. After confirmation, the prepared ZIP is saved in `Documents/AdaptML/datasets`. Existing labels are used as provided. Evaluate computes validation loss, while **Quality check** runs the scenario on test.
+
+At step **1 · Training**, the editor displays `workflow.py`. After training, go to **2 · Quality check**, select the adapter directory and desired scenario. The editor opens `check.py` with the `check_case` function, and the panel shows a control dataset record. Case 0 runs all tests; a positive number selects one case by position. Both files can be edited and saved in AML. Python Export saves the file for the currently open step.
+
+The exported script runs with the same Python used for training:
+
+```powershell
+python check.py --model MODEL_DIR --dataset PROJECT.aml --output ADAPTER_DIR
+python check.py --model MODEL_DIR --dataset PROJECT.aml --output ADAPTER_DIR --case 1
+python check.py --rescore PATH_TO_REPORT_JSON
+```
+
+Each check creates a separate folder in the adapter directory containing `report.html` and `report.json`. The JSON stores base and adapter predictions, references, criteria, inference time, and dataset and adapter fingerprints. `--rescore` repeats only the evaluation and writes a new report. For text scenarios, select the required rule in the panel. The Tool Calling stand recognizes `set_light` and `list_lights` and uses a local state dictionary. Tool verification includes an additional read request that must not change state. Open-ended support responses require manual assessment in the report.
+
+## AdaptML Python API
+
+Export **Base + separate adapter** to obtain a portable folder containing the verified base, adapter weights, and the `adaptml/` Python package. Any Python harness with `torch`, `transformers`, and `safetensors` can load and compare the same model. Run the harness from the export folder or add that folder to `PYTHONPATH`:
+
+```python
+from adaptml import load, generate
+
+model, tokenizer = load(enabled=True)
+print(generate("Answer exactly: 2 + 2 = ?", enabled=True))
+print(generate("Answer exactly: 2 + 2 = ?", enabled=False))  # unchanged base
+print(generate(messages=[
+    {"role": "system", "content": "Answer precisely."},
+    {"role": "user", "content": "2 + 2 = ?"},
+], max_new_tokens=20))
+```
+
+For an **Adapter only** export, pass `base=r"/path/to/original/base"` to `load()` or `generate()`. The loader verifies SHA-256 fingerprints for both the base files and adapter before applying LoRA. `load_model()` and `load_tokenizer()` are also available separately.
+
+Direct programmatic training through `tools/lora_train.py` uses the same two methods as the application: `quantization: "none"` for LoRA and `quantization: "nf4"` for QLoRA. The optional `mode` setting selects target modules (`standard` for attention, `extended` for attention and MLP); it does not select another trainer. Both methods produce multilayer adapters accepted by this export loader.
+
+For batch runs, use `tools/benchmark_suite.py` from the repository with the Python included in the AdaptML package. Pass a directory of trusted AML files, a directory of trained adapters (subdirectories named after AML files without their extensions), and a name for the new report directory. The script executes each project's embedded `check.py` (or `workflow.py check` in older AML files) and builds `index.html` and `summary.json`.

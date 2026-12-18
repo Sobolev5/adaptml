@@ -1,0 +1,37 @@
+AdaptML application menu review - 2026-12-04
+
+Original navigation audit
+All nine original top-level menus were opened in the native application and their action handlers reviewed.
+File: project actions mixed with prompt files and model loading; repeated model-folder entry.
+Edit: only tokenization and generation settings; the latter focused a hidden control from Workflow.
+View: modes mixed with panels; Explorer button could hide the model tree instead of selecting the workspace.
+Model: repeated folder loading, a hardcoded SmolLM2 action, and a tensor-file viewer ambiguously named Open Safetensors.
+Run / Debug / Analyze / Tools: research commands could target hidden Explorer views from Workflow. Some commands had no prerequisite guards.
+Tools: obsolete Tool Studio entry remained alongside the new Tool Calling workflow.
+Help: only keyboard shortcuts; no introduction or About dialog.
+
+Result
+Five consistent menus: File, Model, View, Experiment, Help.
+File: project creation/open/save/recent, Import, Export and Recovery groups.
+Model: one folder-loading command, model details, generation settings and an explicitly labelled weight-file viewer.
+View: two workspace modes, grouped research panels, layout reset.
+Experiment: run controls, comparison, debugging, intervention settings and experiment scripts.
+Help: introduction, bilingual command search, keyboard shortcuts and About AdaptML.
+Only two mode buttons remain in the common navigation bar. Repeated clicks keep the selected mode. Inspector remains a research panel.
+Research execution and generation controls occupy a separate contextual row.
+Removed redundant project Open/Save buttons from the workflow header; File and shortcuts provide these commands.
+Preserved advanced research operations in grouped dialogs and command search. Removed the obsolete Tool Studio entry and hardcoded SmolLM2 shortcut.
+Unavailable commands show a reason. Commands that reveal research controls switch to Explorer explicitly.
+Added menu keyboard navigation, Escape dismissal, active mode checks, section separators and shortcut labels.
+Saved model outputs, model weights, contracts and examples were not rewritten.
+
+Verification
+node tests/ui/smoke.cjs: passed, including existing workflow/Explorer checks and new menu routing, disabled reasons, A-only comparison prerequisites, stable mode buttons, language/search, keyboard and icon checks.
+cargo build --release --locked --offline --features cuda --target-dir target/cuda-build --bin adaptml: passed.
+Native verification with Qwen2.5-0.5B-Instruct on CUDA:0: all five new menu popups; import choices for Document Chat; export choices and navigation to the Export step; model information; panel chooser and token inspector; debug chooser and visible debugger; Help/About; RU/EN and consistent navigation in both modes.
+Backend actions that would replace a project or run experiments were checked through the UI test harness rather than executed destructively in the user's session. No training was performed.
+The final small follow-up tightened the A-token comparison prerequisite and blocked Ctrl+O while busy; smoke tests and release build were rerun.
+
+Backup: D:\_\airi\outbox\AdaptML\backups\before-menu-cleanup-2026-12-04
+Contains original UI, executable, recovery and workspace snapshots.
+Delivery: D:\_\airi\outbox\AdaptML-FirstLaunch\AdaptML.exe

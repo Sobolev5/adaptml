@@ -1,0 +1,20 @@
+[
+  {
+    "input": "Please return my payment.",
+    "expected": "Hello. Please share your order number.",
+    "split": "train",
+    "group": ""
+  },
+  {
+    "input": "My package is missing.",
+    "expected": "Hello. Please share your order number so we can investigate.",
+    "split": "train",
+    "group": ""
+  },
+  {
+    "input": "I need a refund.",
+    "expected": "Hello. Please share your order number.",
+    "split": "test",
+    "group": ""
+  }
+]

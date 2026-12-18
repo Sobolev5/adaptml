@@ -1,0 +1,332 @@
+{
+  "model": "SmolLM2-135M-Instruct",
+  "dataset": "smart-home-commands.jsonl",
+  "dataset_sha256": "68a8ab403af12498dcbe12505b570db3cade3c4faea8b784f564367f909ec3b3",
+  "device": "cuda",
+  "records": {
+    "train": 48,
+    "validation": 6,
+    "test": 6
+  },
+  "training": {
+    "method": "QLoRA NF4",
+    "target_modules": "standard",
+    "rank": 8,
+    "epochs": 8,
+    "learning_rate": 0.001,
+    "seed": 42
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "results": {
+    "base": {
+      "test_exact_matches": 0,
+      "test_total": 6,
+      "test_valid_command_json": 0,
+      "cases": [
+        {
+          "id": "living-on-test",
+          "prompt": "Could you turn on the living room light?",
+          "expected": "{\"action\":\"turn_on\",\"device\":\"living_room_light\"}",
+          "generated": "Here's a JSON command that turns on the living room light:\n\n```json\n{\n  \"action\": \"turn_on\",\n  \"device\": \"Lighting\",\n  \"action_type\": \"turn_on\",\n  \"device_type\": \"Lighting\",\n  \"action_value\": \"",
+          "exact": false,
+          "valid_command_json": false
+        },
+        {
+          "id": "bedroom-off-test",
+          "prompt": "I am going to sleep; turn off the bedroom light.",
+          "expected": "{\"action\":\"turn_off\",\"device\":\"bedroom_light\"}",
+          "generated": "Here's a JSON command that converts the request to a JSON smart-home command:\n\n```json\n{\n  \"action\": \"turn_on\",\n  \"device\": \"bedroom\",\n  \"action_type\": \"turn_on\",\n  \"device_type\": \"light\",\n  \"action_",
+          "exact": false,
+          "valid_command_json": false
+        },
+        {
+          "id": "living-brightness-test",
+          "prompt": "Set the living room light to 65 percent.",
+          "expected": "{\"action\":\"set_brightness\",\"device\":\"living_room_light\",\"value\":65}",
+          "generated": "{\n  \"action\": \"set_brightness\",\n  \"device\": \"Luxe\",\n  \"value\": 65\n}",
+          "exact": false,
+          "valid_command_json": false
+        },
+        {
+          "id": "thermostat-test",
+          "prompt": "Please make the thermostat 24 degrees.",
+          "expected": "{\"action\":\"set_temperature\",\"device\":\"thermostat\",\"value\":24}",
+          "generated": "Here's the JSON command:\n\n```json\n{\n  \"action\": \"turn_on\",\n  \"device\": {\n    \"type\": \"thermostat\",\n    \"action\": \"turn_on\",\n    \"value\": 24\n  },\n  \"device_type\": \"thermostat\"",
+          "exact": false,
+          "valid_command_json": false
+        },
+        {
+          "id": "desk-on-test",
+          "prompt": "Turn on my desk lamp.",
+          "expected": "{\"action\":\"turn_on\",\"device\":\"desk_lamp\"}",
+          "generated": "{\n  \"action\": \"turn_on\",\n  \"device\": \"desk\",\n  \"action_type\": \"turn_on\",\n  \"device_type\": \"lamp\",\n  \"action_value\": \"on\",\n  \"device_value\": \"100\",\n  \"action_type",
+          "exact": false,
+          "valid_command_json": false
+        },
+        {
+          "id": "bedroom-brightness-test",
+          "prompt": "Dim the bedroom light to 35%.",
+          "expected": "{\"action\":\"set_brightness\",\"device\":\"bedroom_light\",\"value\":35}",
+          "generated": "The bedroom light to 35% is a 35% light bulb.",
+          "exact": false,
+          "valid_command_json": false
+        }
+      ]
+    },
+    "qlora": {
+      "training": {
+        "mode": "standard",
+        "quantization": "nf4",
+        "quantized_modules": 210,
+        "quantization_block_size": 64,
+        "targets": [
+          "model.layers.0.self_attn.q_proj",
+          "model.layers.0.self_attn.k_proj",
+          "model.layers.0.self_attn.v_proj",
+          "model.layers.0.self_attn.o_proj",
+          "model.layers.1.self_attn.q_proj",
+          "model.layers.1.self_attn.k_proj",
+          "model.layers.1.self_attn.v_proj",
+          "model.layers.1.self_attn.o_proj",
+          "model.layers.2.self_attn.q_proj",
+          "model.layers.2.self_attn.k_proj",
+          "model.layers.2.self_attn.v_proj",
+          "model.layers.2.self_attn.o_proj",
+          "model.layers.3.self_attn.q_proj",
+          "model.layers.3.self_attn.k_proj",
+          "model.layers.3.self_attn.v_proj",
+          "model.layers.3.self_attn.o_proj",
+          "model.layers.4.self_attn.q_proj",
+          "model.layers.4.self_attn.k_proj",
+          "model.layers.4.self_attn.v_proj",
+          "model.layers.4.self_attn.o_proj",
+          "model.layers.5.self_attn.q_proj",
+          "model.layers.5.self_attn.k_proj",
+          "model.layers.5.self_attn.v_proj",
+          "model.layers.5.self_attn.o_proj",
+          "model.layers.6.self_attn.q_proj",
+          "model.layers.6.self_attn.k_proj",
+          "model.layers.6.self_attn.v_proj",
+          "model.layers.6.self_attn.o_proj",
+          "model.layers.7.self_attn.q_proj",
+          "model.layers.7.self_attn.k_proj",
+          "model.layers.7.self_attn.v_proj",
+          "model.layers.7.self_attn.o_proj",
+          "model.layers.8.self_attn.q_proj",
+          "model.layers.8.self_attn.k_proj",
+          "model.layers.8.self_attn.v_proj",
+          "model.layers.8.self_attn.o_proj",
+          "model.layers.9.self_attn.q_proj",
+          "model.layers.9.self_attn.k_proj",
+          "model.layers.9.self_attn.v_proj",
+          "model.layers.9.self_attn.o_proj",
+          "model.layers.10.self_attn.q_proj",
+          "model.layers.10.self_attn.k_proj",
+          "model.layers.10.self_attn.v_proj",
+          "model.layers.10.self_attn.o_proj",
+          "model.layers.11.self_attn.q_proj",
+          "model.layers.11.self_attn.k_proj",
+          "model.layers.11.self_attn.v_proj",
+          "model.layers.11.self_attn.o_proj",
+          "model.layers.12.self_attn.q_proj",
+          "model.layers.12.self_attn.k_proj",
+          "model.layers.12.self_attn.v_proj",
+          "model.layers.12.self_attn.o_proj",
+          "model.layers.13.self_attn.q_proj",
+          "model.layers.13.self_attn.k_proj",
+          "model.layers.13.self_attn.v_proj",
+          "model.layers.13.self_attn.o_proj",
+          "model.layers.14.self_attn.q_proj",
+          "model.layers.14.self_attn.k_proj",
+          "model.layers.14.self_attn.v_proj",
+          "model.layers.14.self_attn.o_proj",
+          "model.layers.15.self_attn.q_proj",
+          "model.layers.15.self_attn.k_proj",
+          "model.layers.15.self_attn.v_proj",
+          "model.layers.15.self_attn.o_proj",
+          "model.layers.16.self_attn.q_proj",
+          "model.layers.16.self_attn.k_proj",
+          "model.layers.16.self_attn.v_proj",
+          "model.layers.16.self_attn.o_proj",
+          "model.layers.17.self_attn.q_proj",
+          "model.layers.17.self_attn.k_proj",
+          "model.layers.17.self_attn.v_proj",
+          "model.layers.17.self_attn.o_proj",
+          "model.layers.18.self_attn.q_proj",
+          "model.layers.18.self_attn.k_proj",
+          "model.layers.18.self_attn.v_proj",
+          "model.layers.18.self_attn.o_proj",
+          "model.layers.19.self_attn.q_proj",
+          "model.layers.19.self_attn.k_proj",
+          "model.layers.19.self_attn.v_proj",
+          "model.layers.19.self_attn.o_proj",
+          "model.layers.20.self_attn.q_proj",
+          "model.layers.20.self_attn.k_proj",
+          "model.layers.20.self_attn.v_proj",
+          "model.layers.20.self_attn.o_proj",
+          "model.layers.21.self_attn.q_proj",
+          "model.layers.21.self_attn.k_proj",
+          "model.layers.21.self_attn.v_proj",
+          "model.layers.21.self_attn.o_proj",
+          "model.layers.22.self_attn.q_proj",
+          "model.layers.22.self_attn.k_proj",
+          "model.layers.22.self_attn.v_proj",
+          "model.layers.22.self_attn.o_proj",
+          "model.layers.23.self_attn.q_proj",
+          "model.layers.23.self_attn.k_proj",
+          "model.layers.23.self_attn.v_proj",
+          "model.layers.23.self_attn.o_proj",
+          "model.layers.24.self_attn.q_proj",
+          "model.layers.24.self_attn.k_proj",
+          "model.layers.24.self_attn.v_proj",
+          "model.layers.24.self_attn.o_proj",
+          "model.layers.25.self_attn.q_proj",
+          "model.layers.25.self_attn.k_proj",
+          "model.layers.25.self_attn.v_proj",
+          "model.layers.25.self_attn.o_proj",
+          "model.layers.26.self_attn.q_proj",
+          "model.layers.26.self_attn.k_proj",
+          "model.layers.26.self_attn.v_proj",
+          "model.layers.26.self_attn.o_proj",
+          "model.layers.27.self_attn.q_proj",
+          "model.layers.27.self_attn.k_proj",
+          "model.layers.27.self_attn.v_proj",
+          "model.layers.27.self_attn.o_proj",
+          "model.layers.28.self_attn.q_proj",
+          "model.layers.28.self_attn.k_proj",
+          "model.layers.28.self_attn.v_proj",
+          "model.layers.28.self_attn.o_proj",
+          "model.layers.29.self_attn.q_proj",
+          "model.layers.29.self_attn.k_proj",
+          "model.layers.29.self_attn.v_proj",
+          "model.layers.29.self_attn.o_proj"
+        ],
+        "train_rows": 48,
+        "validation_rows": 6,
+        "train_tokens": 849,
+        "initial_loss": 1.365087020453351,
+        "final_loss": 0.0003907702096986932,
+        "last_epoch_loss": 0.0003907702096986932,
+        "validation_before": 1.363254368852038,
+        "validation_after": 0.0036076525436637393,
+        "selected_epoch": 8,
+        "warmup_ratio": 0,
+        "epochs": [
+          {
+            "index": 1,
+            "loss": 0.02398865483646381,
+            "validation_loss": 0.044431553576825135,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.541572036066403
+          },
+          {
+            "index": 2,
+            "loss": 0.00532642739509025,
+            "validation_loss": 0.013073981113714772,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.21395022614160553
+          },
+          {
+            "index": 3,
+            "loss": 0.0015530768044603367,
+            "validation_loss": 0.007953045223284206,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.025614047699491493
+          },
+          {
+            "index": 4,
+            "loss": 0.0010312480076728444,
+            "validation_loss": 0.00570308206252617,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.008025700410750384
+          },
+          {
+            "index": 5,
+            "loss": 0.0007412858773982733,
+            "validation_loss": 0.004453253074668758,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.004838508832714676
+          },
+          {
+            "index": 6,
+            "loss": 0.0005769855678065058,
+            "validation_loss": 0.0042975539920441464,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.0034927540327771567
+          },
+          {
+            "index": 7,
+            "loss": 0.00046713085584858054,
+            "validation_loss": 0.004009030730764749,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.0026677964973108224
+          },
+          {
+            "index": 8,
+            "loss": 0.0003907702096986932,
+            "validation_loss": 0.0036076525436637393,
+            "learning_rate": 0.001,
+            "gradient_norm": 0.0022519809572258964
+          }
+        ],
+        "elapsed_ms": 100198
+      },
+      "test_exact_matches": 6,
+      "test_total": 6,
+      "test_valid_command_json": 6,
+      "cases": [
+        {
+          "id": "living-on-test",
+          "prompt": "Could you turn on the living room light?",
+          "expected": "{\"action\":\"turn_on\",\"device\":\"living_room_light\"}",
+          "generated": "{\"action\":\"turn_on\",\"device\":\"living_room_light\"}",
+          "exact": true,
+          "valid_command_json": true
+        },
+        {
+          "id": "bedroom-off-test",
+          "prompt": "I am going to sleep; turn off the bedroom light.",
+          "expected": "{\"action\":\"turn_off\",\"device\":\"bedroom_light\"}",
+          "generated": "{\"action\":\"turn_off\",\"device\":\"bedroom_light\"}",
+          "exact": true,
+          "valid_command_json": true
+        },
+        {
+          "id": "living-brightness-test",
+          "prompt": "Set the living room light to 65 percent.",
+          "expected": "{\"action\":\"set_brightness\",\"device\":\"living_room_light\",\"value\":65}",
+          "generated": "{\"action\":\"set_brightness\",\"device\":\"living_room_light\",\"value\":65}",
+          "exact": true,
+          "valid_command_json": true
+        },
+        {
+          "id": "thermostat-test",
+          "prompt": "Please make the thermostat 24 degrees.",
+          "expected": "{\"action\":\"set_temperature\",\"device\":\"thermostat\",\"value\":24}",
+          "generated": "{\"action\":\"set_temperature\",\"device\":\"thermostat\",\"value\":24}",
+          "exact": true,
+          "valid_command_json": true
+        },
+        {
+          "id": "desk-on-test",
+          "prompt": "Turn on my desk lamp.",
+          "expected": "{\"action\":\"turn_on\",\"device\":\"desk_lamp\"}",
+          "generated": "{\"action\":\"turn_on\",\"device\":\"desk_lamp\"}",
+          "exact": true,
+          "valid_command_json": true
+        },
+        {
+          "id": "bedroom-brightness-test",
+          "prompt": "Dim the bedroom light to 35%.",
+          "expected": "{\"action\":\"set_brightness\",\"device\":\"bedroom_light\",\"value\":35}",
+          "generated": "{\"action\":\"set_brightness\",\"device\":\"bedroom_light\",\"value\":35}",
+          "exact": true,
+          "valid_command_json": true
+        }
+      ]
+    }
+  }
+}

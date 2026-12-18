@@ -1,0 +1,33 @@
+/target/
+/models/
+/dist/
+AdaptML.exe
+AdaptML-*.exe
+/cuda/
+/tests/ui/node_modules/
+*.part
+
+# Local builds, downloaded runtimes and browser state
+*.exe
+*.exe.WebView2/
+*.lnk
+/backups/
+/runtime/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+
+# Model weights and generated project archives stay local
+*.gguf
+*.safetensors
+*.aml
+*.mlb
+
+# Local acceptance runs and evidence stay out of Git
+/qa/
+
+# Private acceptance evidence, screenshots and downloaded fixtures
+/.local/
+!examples/workflow-projects/*.aml

@@ -1,0 +1,69 @@
+AdaptML — four workflows, 2026-12-04
+
+Start AdaptML.exe. Choose one of the four AML examples and a native research
+model, then Load model & project. Qwen2.5-0.5B-Instruct was tested on CUDA:0.
+
+Explorer keeps the model tree, prompts, token inspection, experiments and
+interventions. Workflow hides Explorer and Inspector and fills the workspace.
+Returning to Explorer restores the panels. Inspect latest run opens the actual
+generated tokens and activations; after reopening AML, generate again to inspect.
+Saved raw answers and metrics remain available without that new generation.
+
+Document Chat: documents -> search -> chat -> evaluate -> optional improvement
+-> export. The source viewer displays extracted page text and can save the
+original PDF. Chat uses BM25 retrieval and recent conversation turns within
+the input budget. Retrieved sources do not imply that the model cited them:
+the UI explicitly marks an answer without a citation.
+
+Tool Calling: import JSON Schema or a tools array -> add scenarios -> generate
+-> evaluate -> train -> evaluate again -> export. The tool list becomes a
+{name, arguments} / {reply} contract. Custom output_schema files may define
+other payloads. Raw JSON and JSON within <tool_call> tags are supported.
+No Python function or generated tool request is executed.
+These are output framing choices, not certified integrations with external
+harness APIs. The external harness owns parsing, permissions and execution.
+
+Structured Output: the same adaptation cycle with a data extraction schema.
+Response Behavior: instructions and examples, automatic text rules, followed
+by explicit human acceptance/rejection. Text rule success alone is not approval.
+
+Train/validation/test scenarios are separate. Duplicate requests and group
+leakage across splits are rejected. Raw output is never silently repaired.
+Reports record prompts, token IDs, model identity, contract revision and adapter
+fingerprint. Changed settings require evaluation again. Each task has its own
+adapter. Save AML before replacing an adapter to retain that earlier version.
+
+Current implementation limits
+- Native research backend required for these workflows. Generic Transformers
+  loading does not imply support for inspection or training.
+- SFT trains an AdaptML lm_head LoRA adapter on the selected model. It is not
+  full-transformer LoRA, RL or DPO, and is not a standard Hugging Face PEFT file.
+- Contract generation: greedy, 512 input tokens, up to 128 output tokens.
+- Training: 48 train/validation examples, 32 answer tokens per example,
+  420 cached tokens, rank 1..8, epochs 1..12.
+- JSON Schema supports the explicitly listed subset in the UI. Unsupported
+  keywords such as $ref or pattern fail explicitly.
+- Merged GGUF requires a verified template for that exact base model.
+  AML/export packages do not include the base weights.
+
+Examples in projects
+Document-Chat.aml        AeroMini vacuum manual, embedded PDF
+Tool-Calling.aml         Smart home contracts and scenarios
+Structured-Output.aml    Contact extraction
+Response-Behavior.aml    Support response requirements
+Corresponding JSON schemas and scenarios are included. They are starter
+projects, not trained models or evidence of achieved model quality.
+
+Verification
+15 Rust library tests passed; one legacy Python simulator test is ignored.
+UI smoke/regression checks passed, including Explorer, panel restoration,
+four workflows, raw responses and explicit behavior review.
+CUDA integration ran document chat, all contract workflows, evaluation,
+structured-output training and AML/native-container round trips.
+Qwen baseline: tools 0/6 strict tests, structured output 0/2; behavior awaits
+human review. A one-epoch, two-example structured training run lowered loss
+from 0.488537 to 0.483027 but did not improve test acceptance (0/2).
+See FOUR-WORKFLOWS-CHECK.json for actual outputs and metrics.
+
+The previous executable, source and user workspace were backed up under
+../AdaptML/backups/before-four-workflows-2026-12-04.

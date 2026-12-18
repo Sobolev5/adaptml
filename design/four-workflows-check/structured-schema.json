@@ -1,0 +1,19 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "age": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "age"
+  ],
+  "type": "object"
+}

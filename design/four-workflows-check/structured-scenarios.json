@@ -1,0 +1,38 @@
+[
+  {
+    "input": "Alex is 30.",
+    "expected": {
+      "age": 30,
+      "name": "Alex"
+    },
+    "split": "train",
+    "group": ""
+  },
+  {
+    "input": "Meet Sara, aged 24.",
+    "expected": {
+      "age": 24,
+      "name": "Sara"
+    },
+    "split": "train",
+    "group": ""
+  },
+  {
+    "input": "Maya is 28 years old.",
+    "expected": {
+      "age": 28,
+      "name": "Maya"
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "The person's name is Omar; no age is given.",
+    "expected": {
+      "age": null,
+      "name": "Omar"
+    },
+    "split": "test",
+    "group": ""
+  }
+]

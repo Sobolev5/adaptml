@@ -1,0 +1,71 @@
+{
+  "activation_patch": true,
+  "answer": "Paris",
+  "attention_delta": 0.3189481794834137,
+  "attention_heads": 14,
+  "branch_roundtrip": true,
+  "breakpoint_step_layer_and_token": true,
+  "capture_equivalence": true,
+  "conditional_breakpoint_and_watch": true,
+  "elapsed_ms": 418,
+  "first_token_ms": 300,
+  "fix_output": "Paris",
+  "generated_steps": 2,
+  "knockout": true,
+  "logit_lens_layers": 24,
+  "paused_residual_edit_and_replay": true,
+  "profile_layers": 24,
+  "prompt": "What is the capital of France? Answer in one word.",
+  "repeat_matches": true,
+  "russian_tokens": [
+    {
+      "end": 4,
+      "id": 53645,
+      "piece": "Пр",
+      "start": 0
+    },
+    {
+      "end": 8,
+      "id": 26991,
+      "piece": "ив",
+      "start": 4
+    },
+    {
+      "end": 12,
+      "id": 8178,
+      "piece": "ет",
+      "start": 8
+    },
+    {
+      "end": 13,
+      "id": 11,
+      "piece": ",",
+      "start": 12
+    },
+    {
+      "end": 20,
+      "id": 137144,
+      "piece": "␣мир",
+      "start": 13
+    },
+    {
+      "end": 21,
+      "id": 0,
+      "piece": "!",
+      "start": 20
+    }
+  ],
+  "scan_concepts": 8,
+  "script_measurements": 2,
+  "seeded_sampling": true,
+  "steering_delta": 1.9999995231628418,
+  "teacher_forcing": true,
+  "tensor_count": 290,
+  "token_ids": [
+    59604,
+    151645
+  ],
+  "weight_parts": 1,
+  "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "workspace_roundtrip": true
+}

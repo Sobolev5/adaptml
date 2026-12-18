@@ -1,0 +1,36 @@
+AdaptML Tool Studio delivery - 4 December 2026
+
+Source: D:/_/airi/outbox/AdaptML
+Binary: D:/_/airi/outbox/AdaptML-FirstLaunch/AdaptML.exe
+SHA256: DA4A475C9EA3A20A513500A0C837DF9DB3A6DC5C33F5177274BA4AD6BC0FB9F1
+Backup before changes: backups/before-tool-studio-2026-12-04
+
+Implemented Tools / Playground / Tests; native Qwen selects strict JSON calls.
+Static Python inspection uses AST without execution. Connected calls execute
+registered source only after explicit confirmation. Simulation and Debug,
+argument validation, rejection, state/result display and model final replies
+are implemented. Imported source, tool schemas and reviewed train/test cases
+persist in AML config. Tests never execute imported Connected functions.
+Optional lm_head LoRA uses training examples only and compares Base / Adapter.
+The two CLI training examples verified training mechanics; no adapter is
+preloaded in the reference AML and no accuracy improvement is claimed.
+
+Verification: 13 Rust tests including Python integration; 12 Python tests;
+JS UI smoke including Tool Studio actions; native AML roundtrip preserving
+source; CUDA end-to-end model/execute/evaluate/train/compare check.
+Windows manual checks: startup AML + Qwen CUDA load, simulated open_door
+pending/Execute/completed, Python import preview, Connected read_temperature
+pending/Execute/completed with 21 C answer, six reference test results.
+See TOOL-STUDIO-CHECK.json for actual model outputs and training report.
+
+Known limits: one call per request; native research models only; native context
+512 tokens; import supports simple annotated synchronous public functions.
+Connected source runs with user permissions, not inside an OS sandbox.
+Qwen2.5-0.5B passes 3/6 reference decisions. It can misread negation, missing
+room and off/on. Schema validation cannot determine semantic intent; action
+approval remains enabled by default. Output-head LoRA is not full-model LoRA.
+The unchanged legacy home dispatcher is retained for old AML compatibility.
+New smart-home projects open Tool Studio and use real model decisions.
+
+User app left open in Tool Studio. A harmless read_temperature demonstration
+was imported in the open workspace; reference Smart-Home.aml remains clean.

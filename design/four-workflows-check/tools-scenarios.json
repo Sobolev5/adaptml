@@ -1,0 +1,64 @@
+[
+  {
+    "input": "Открой входную дверь",
+    "expected": {
+      "arguments": {
+        "door_id": "entrance"
+      },
+      "name": "open_door"
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "Входная дверь открыта?",
+    "expected": {
+      "arguments": {
+        "door_id": "entrance"
+      },
+      "name": "get_door_state"
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "Выключи свет на кухне",
+    "expected": {
+      "arguments": {
+        "on": false,
+        "room": "kitchen"
+      },
+      "name": "set_light"
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "Включи свет в прихожей",
+    "expected": {
+      "arguments": {
+        "on": true,
+        "room": "hall"
+      },
+      "name": "set_light"
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "Выключи свет",
+    "expected": {
+      "reply": true
+    },
+    "split": "test",
+    "group": ""
+  },
+  {
+    "input": "Не открывай дверь",
+    "expected": {
+      "reply": true
+    },
+    "split": "test",
+    "group": ""
+  }
+]

@@ -1,0 +1,43 @@
+AdaptML usability review — 2026-12-04
+
+Observed problems
+The step sidebar scrolled independently and clipped acceptance information.
+Task names and descriptions were repeated, consuming vertical space.
+Schema failures were hidden in raw diagnostic JSON.
+Scenario dialogs were too narrow. Invalid JSON replaced the form with an error.
+Report rows and export/training buttons stretched poorly in a wide window.
+Explorer could shrink the prompt row until tokens overlapped the activation plot.
+
+Changes
+Six horizontal step buttons; one main scrolling area; persistent Back/Next.
+Project name and AML actions share the top toolbar with Explorer/Workflow.
+Current-step heading, compact evaluation status, and scenario counts.
+Two-column contract editor, Format JSON, visible Save requirements action.
+Wide scenario dialog; inline errors retain entered request and expected output.
+Raw output stays unchanged; format and schema status are visible beside it.
+Evaluation summary metrics and expandable case results; newest reports first.
+Baseline action is named Run baseline when no adapter exists.
+Evaluation/training actions explain missing scenarios instead of blindly running.
+Training and verification, and the two export types, use adjacent cards.
+Page navigation is above the source text. Secondary technical notes collapse.
+Idle Stop is hidden; console prompt row no longer collapses over the plot.
+
+Manual checks performed in native Windows app
+Startup project selection and Qwen loading on CUDA.
+Structured Output: contract, scenarios, edit dialog, invalid JSON retention,
+baseline evaluation and metrics, step navigation.
+Document Chat: embedded page, generation, raw details, Explorer inspection,
+return to Workflow with both research panels hidden and state retained.
+Response Behavior: empty setup, starter import, instructions/rules, Improve.
+Ordinary window (1154 x 746) and maximized window (1920 x 1032).
+The system resize attempt did not produce a smaller window; widths below the
+ordinary window were not manually verified.
+
+Automated checks
+UI smoke/regression suite passed. Added coverage for visible format failure,
+idle Stop, preserving malformed JSON in the scenario editor, and immediate
+current-step navigation. Existing Explorer and four-task checks remain passing.
+No model/training algorithm changes were made in this usability pass.
+
+Before-update executable, UI sources and current user AML were preserved in
+backups/before-usability-2026-12-04. User starter projects were not overwritten.

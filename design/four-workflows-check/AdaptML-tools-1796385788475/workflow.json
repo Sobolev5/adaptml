@@ -1,0 +1,291 @@
+{
+  "adapter_revision": null,
+  "cases": [
+    {
+      "expected": {
+        "arguments": {
+          "door_id": "entrance"
+        },
+        "name": "open_door"
+      },
+      "group": "",
+      "input": "Открой входную дверь",
+      "split": "test"
+    },
+    {
+      "expected": {
+        "arguments": {
+          "door_id": "entrance"
+        },
+        "name": "get_door_state"
+      },
+      "group": "",
+      "input": "Входная дверь открыта?",
+      "split": "test"
+    },
+    {
+      "expected": {
+        "arguments": {
+          "on": false,
+          "room": "kitchen"
+        },
+        "name": "set_light"
+      },
+      "group": "",
+      "input": "Выключи свет на кухне",
+      "split": "test"
+    },
+    {
+      "expected": {
+        "arguments": {
+          "on": true,
+          "room": "hall"
+        },
+        "name": "set_light"
+      },
+      "group": "",
+      "input": "Включи свет в прихожей",
+      "split": "test"
+    },
+    {
+      "expected": {
+        "reply": true
+      },
+      "group": "",
+      "input": "Выключи свет",
+      "split": "test"
+    },
+    {
+      "expected": {
+        "reply": true
+      },
+      "group": "",
+      "input": "Не открывай дверь",
+      "split": "test"
+    }
+  ],
+  "draft": "Открой входную дверь",
+  "format": "json",
+  "history": [
+    {
+      "adapted": false,
+      "adapter": null,
+      "arguments_ok": null,
+      "completion": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+      "elapsed_ms": 545,
+      "error": "Value does not match oneOf",
+      "exact": null,
+      "format_ok": true,
+      "input": "Открой входную дверь",
+      "model": [
+        "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      ],
+      "parsed": {
+        "arguments": {
+          "door_id": "entrance"
+        },
+        "tool": "open_door"
+      },
+      "pass": null,
+      "prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Открой входную дверь",
+      "raw": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+      "revision": "5cf62c8ab5ed4bd8532360d66bcfa528cfedcbe56341ad19c6e47011165859c5",
+      "schema_ok": false,
+      "token_ids": [
+        4913,
+        14172,
+        3252,
+        2508,
+        78962,
+        2198,
+        16370,
+        22317,
+        10787,
+        842,
+        3252,
+        23745,
+        681,
+        30975,
+        151645
+      ],
+      "tool_ok": null
+    }
+  ],
+  "instructions": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.",
+  "reports": [],
+  "rules": {
+    "contains": [],
+    "excludes": [],
+    "max_chars": null
+  },
+  "schema": {
+    "oneOf": [
+      {
+        "additionalProperties": false,
+        "description": "Open the entrance door. Only on an explicit request to open.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "door_id": {
+                "enum": [
+                  "entrance"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "door_id"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "const": "open_door"
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Close the entrance door.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "door_id": {
+                "enum": [
+                  "entrance"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "door_id"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "const": "close_door"
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Read whether the entrance door is open.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "door_id": {
+                "enum": [
+                  "entrance"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "door_id"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "const": "get_door_state"
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Switch a light on or off. Ask which room if omitted.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "on": {
+                "type": "boolean"
+              },
+              "room": {
+                "enum": [
+                  "kitchen",
+                  "hall"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "room",
+              "on"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "const": "set_light"
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "description": "Read a room's light state.",
+        "properties": {
+          "arguments": {
+            "additionalProperties": false,
+            "properties": {
+              "room": {
+                "enum": [
+                  "kitchen",
+                  "hall"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "room"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "const": "get_light_state"
+          }
+        },
+        "required": [
+          "name",
+          "arguments"
+        ],
+        "type": "object"
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "reply": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "type": "object"
+      }
+    ]
+  },
+  "step": "export"
+}

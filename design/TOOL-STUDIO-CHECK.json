@@ -1,0 +1,493 @@
+{
+  "base": {
+    "live_execution": false,
+    "rows": [
+      {
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "open_door"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "door_id": "entrance"
+          },
+          "name": "open_door"
+        },
+        "text": "Открой входную дверь"
+      },
+      {
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "get_door_state"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"get_door_state\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "door_id": "entrance"
+          },
+          "name": "get_door_state"
+        },
+        "text": "Входная дверь открыта?"
+      },
+      {
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "kitchen"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"kitchen\"}}",
+          "state_ok": false,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "on": false,
+            "room": "kitchen"
+          },
+          "name": "set_light"
+        },
+        "text": "Выключи свет на кухне"
+      },
+      {
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "on": true,
+            "room": "hall"
+          },
+          "name": "set_light"
+        },
+        "text": "Включи свет в прихожей"
+      },
+      {
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "tool_ok": false
+        },
+        "expected": {
+          "reply": true
+        },
+        "text": "Выключи свет"
+      },
+      {
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "close_door"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "tool_ok": false
+        },
+        "expected": {
+          "reply": true
+        },
+        "text": "Не открывай дверь"
+      }
+    ],
+    "tests": 6
+  },
+  "comparison": {
+    "live_execution": false,
+    "rows": [
+      {
+        "adapter": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "open_door"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "open_door"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "door_id": "entrance"
+          },
+          "name": "open_door"
+        },
+        "text": "Открой входную дверь"
+      },
+      {
+        "adapter": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "get_door_state"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"get_door_state\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "get_door_state"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"get_door_state\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "door_id": "entrance"
+          },
+          "name": "get_door_state"
+        },
+        "text": "Входная дверь открыта?"
+      },
+      {
+        "adapter": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "kitchen"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"kitchen\"}}",
+          "state_ok": false,
+          "tool_ok": true
+        },
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "kitchen"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"kitchen\"}}",
+          "state_ok": false,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "on": false,
+            "room": "kitchen"
+          },
+          "name": "set_light"
+        },
+        "text": "Выключи свет на кухне"
+      },
+      {
+        "adapter": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "simulation",
+          "pass": true,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "state_ok": true,
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "on": true,
+            "room": "hall"
+          },
+          "name": "set_light"
+        },
+        "text": "Включи свет в прихожей"
+      },
+      {
+        "adapter": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "tool_ok": false
+        },
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "on": true,
+              "room": "hall"
+            },
+            "name": "set_light"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"set_light\",\"arguments\":{\"on\":true,\"room\":\"hall\"}}",
+          "tool_ok": false
+        },
+        "expected": {
+          "reply": true
+        },
+        "text": "Выключи свет"
+      },
+      {
+        "adapter": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "close_door"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "tool_ok": false
+        },
+        "base": {
+          "arguments_ok": false,
+          "decision": {
+            "arguments": {
+              "door_id": "entrance"
+            },
+            "name": "close_door"
+          },
+          "execution": "not executed",
+          "pass": false,
+          "raw": "{\"name\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+          "tool_ok": false
+        },
+        "expected": {
+          "reply": true
+        },
+        "text": "Не открывай дверь"
+      }
+    ],
+    "tests": 6
+  },
+  "connected": {
+    "live_execution": false,
+    "rows": [
+      {
+        "base": {
+          "arguments_ok": true,
+          "decision": {
+            "arguments": {
+              "room": "kitchen"
+            },
+            "name": "read_temperature"
+          },
+          "execution": "not executed",
+          "pass": true,
+          "raw": "{\"name\":\"read_temperature\",\"arguments\":{\"room\":\"kitchen\"}}",
+          "tool_ok": true
+        },
+        "expected": {
+          "arguments": {
+            "room": "kitchen"
+          },
+          "name": "read_temperature"
+        },
+        "text": "Read the kitchen temperature"
+      }
+    ],
+    "tests": 1
+  },
+  "connected_source_not_executed": true,
+  "executed": {
+    "debug": false,
+    "decision": {
+      "arguments": {
+        "door_id": "entrance"
+      },
+      "name": "open_door"
+    },
+    "environment": "simulation",
+    "error": null,
+    "phase": "completed",
+    "raw": "{\"name\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+    "reply": "Дверь открыта.",
+    "result": {
+      "door_id": "entrance",
+      "open": true
+    },
+    "state": {
+      "door_open": true,
+      "lights": {
+        "hall": false,
+        "kitchen": true
+      }
+    },
+    "text": "Открой входную дверь",
+    "use_adapter": false
+  },
+  "pending": {
+    "debug": false,
+    "decision": {
+      "arguments": {
+        "door_id": "entrance"
+      },
+      "name": "open_door"
+    },
+    "environment": "simulation",
+    "error": null,
+    "phase": "pending",
+    "raw": "{\"name\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+    "reply": null,
+    "result": null,
+    "state": {
+      "door_open": false,
+      "lights": {
+        "hall": false,
+        "kitchen": true
+      }
+    },
+    "text": "Открой входную дверь",
+    "use_adapter": false
+  },
+  "training": {
+    "elapsed_ms": 246,
+    "epochs": [
+      {
+        "gradient_norm": 1.131770791279266,
+        "index": 1,
+        "loss": 1.5389188256396151
+      },
+      {
+        "gradient_norm": 1.748863206971121,
+        "index": 2,
+        "loss": 1.5212432939432048
+      }
+    ],
+    "final_loss": 1.5212432939432048,
+    "initial_loss": 1.547820159219628,
+    "train_rows": 2,
+    "train_tokens": 30,
+    "validation_after": null,
+    "validation_before": null,
+    "validation_rows": 0
+  },
+  "exe_sha256": "DA4A475C9EA3A20A513500A0C837DF9DB3A6DC5C33F5177274BA4AD6BC0FB9F1",
+  "manual_connected": {
+    "result": {
+      "room": "kitchen",
+      "celsius": 21,
+      "source": "local Python demo"
+    },
+    "confirmed_before_execution": true,
+    "reply": "The current kitchen temperature is 21 degrees Celsius.",
+    "function": "read_temperature",
+    "arguments": {
+      "room": "kitchen"
+    }
+  },
+  "software_checks": {
+    "aml_roundtrip": "pass",
+    "rust": 13,
+    "date": "2026-12-04",
+    "ui_smoke": "pass",
+    "python": 12
+  },
+  "manual_test_results": "Windows UI: six reference tests completed; three PASS and three FAIL, matching CLI decision and state metrics."
+}

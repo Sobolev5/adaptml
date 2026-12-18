@@ -1,0 +1,26 @@
+{"id":"tr-f3","group":"f3","split":"train","question":"Что означает код F3?","answers":["Контейнер не установлен."],"page":1,"document":"AeroMini.pdf"}
+{"id":"tr-f3-alt","group":"f3","split":"train","question":"Появился F3. Что случилось?","answers":["Контейнер не установлен."],"page":1,"document":"AeroMini.pdf"}
+{"id":"tr-white","group":"white","split":"train","question":"Что сообщает белая лампа?","answers":["Готовность к уборке."],"page":1,"document":"AeroMini.pdf"}
+{"id":"tr-white-alt","group":"white","split":"train","question":"Белая лампа горит постоянно. Что это означает?","answers":["Готовность к уборке."],"page":1,"document":"AeroMini.pdf"}
+{"id":"tr-twolights","group":"beep","split":"train","question":"Что значат два коротких сигнала?","answers":["Полный заряд."],"page":1,"document":"AeroMini.pdf"}
+{"id":"tr-filter","group":"filter","split":"train","question":"Как называется фильтр AeroMini?","answers":["AM-F7."],"page":2,"document":"AeroMini.pdf"}
+{"id":"tr-filter-alt","group":"filter","split":"train","question":"Укажите маркировку сменного фильтра.","answers":["AM-F7."],"page":2,"document":"AeroMini.pdf"}
+{"id":"tr-brush","group":"brush","split":"train","question":"Какая щётка подходит к AeroMini?","answers":["AM-B4."],"page":2,"document":"AeroMini.pdf"}
+{"id":"tr-cloth","group":"cloth","split":"train","question":"Укажите маркировку запасной салфетки.","answers":["AM-C2."],"page":2,"document":"AeroMini.pdf"}
+{"id":"tr-turbo","group":"turbo","split":"train","question":"Сколько минут работает режим Turbo?","answers":["18 минут."],"page":3,"document":"AeroMini.pdf"}
+{"id":"tr-turbo-alt","group":"turbo","split":"train","question":"На какое время рассчитан Turbo?","answers":["18 минут."],"page":3,"document":"AeroMini.pdf"}
+{"id":"tr-spot","group":"spot","split":"train","question":"Сколько длится точечная уборка?","answers":["3 минуты."],"page":3,"document":"AeroMini.pdf"}
+{"id":"tr-spot-alt","group":"spot","split":"train","question":"Какая продолжительность у точечной уборки?","answers":["3 минуты."],"page":3,"document":"AeroMini.pdf"}
+{"id":"tr-width","group":"width","split":"train","question":"Какая ширина корпуса?","answers":["31 см."],"page":3,"document":"AeroMini.pdf"}
+{"id":"tr-unknown-wifi","group":"wifi","split":"train","question":"Как подключить AeroMini к Wi-Fi?","answers":[],"document":"AeroMini.pdf"}
+{"id":"tr-unknown-weight","group":"weight","split":"train","question":"Сколько весит пылесос?","answers":[],"document":"AeroMini.pdf"}
+{"id":"va-yellow","group":"yellow","split":"validation","question":"Что сообщает жёлтая лампа?","answers":["Пауза.","О паузе."],"page":1,"document":"AeroMini.pdf"}
+{"id":"va-latch","group":"latch","split":"validation","question":"Какого цвета защёлка контейнера?","answers":["Серого.","Серый цвет."],"page":2,"document":"AeroMini.pdf"}
+{"id":"va-carpet","group":"carpet","split":"validation","question":"Какой значок у режима ковра?","answers":["Значок волны.","Волна."],"page":3,"document":"AeroMini.pdf"}
+{"id":"te-f2","group":"f2","split":"test","question":"Что означает индикатор F2?","answers":["Засор воздушного канала."],"page":1,"document":"AeroMini.pdf"}
+{"id":"te-blue","group":"blue","split":"test","question":"Что значит мигающая синяя лампа?","answers":["Поиск станции."],"page":1,"document":"AeroMini.pdf"}
+{"id":"te-volume","group":"volume","split":"test","question":"Каков объём контейнера для пыли?","answers":["350 мл."],"page":2,"document":"AeroMini.pdf"}
+{"id":"te-dock","group":"dock","split":"test","question":"Какая маркировка у штатной станции?","answers":["AM-D6."],"page":2,"document":"AeroMini.pdf"}
+{"id":"te-quiet","group":"quiet","split":"test","question":"Сколько минут длится тихий режим?","answers":["40 минут."],"page":3,"document":"AeroMini.pdf"}
+{"id":"te-charge","group":"charge","split":"test","question":"За какое время происходит полная зарядка от станции?","answers":["90 минут."],"page":3,"document":"AeroMini.pdf"}
+{"id":"te-unknown-hepa","group":"washing","split":"test","question":"Можно ли мыть фильтр в посудомоечной машине?","answers":[],"document":"AeroMini.pdf"}

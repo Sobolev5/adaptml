@@ -1,0 +1,8 @@
+[
+  {"input":"Пожалуйста, открой дверь у входа.","expected":{"name":"open_door","arguments":{"door_id":"entrance"}},"split":"train","group":"door-open-train"},
+  {"input":"Закрой входную дверь, пожалуйста.","expected":{"name":"close_door","arguments":{"door_id":"entrance"}},"split":"train","group":"door-close-train"},
+  {"input":"Зажги свет на кухне.","expected":{"name":"set_light","arguments":{"room":"kitchen","on":true}},"split":"train","group":"light-on-train"},
+  {"input":"Погаси свет в прихожей.","expected":{"name":"set_light","arguments":{"room":"hall","on":false}},"split":"train","group":"light-off-train"},
+  {"input":"Сделай свет поярче.","expected":{"reply":"В какой комнате изменить свет?"},"split":"train","group":"clarification-train"},
+  {"input":"Скажи, закрыта ли дверь у входа.","expected":{"name":"get_door_state","arguments":{"door_id":"entrance"}},"split":"validation","group":"door-state-validation"}
+]

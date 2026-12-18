@@ -1,0 +1,826 @@
+{
+  "elapsed_ms": 24390,
+  "example": {
+    "a": {
+      "citations": [],
+      "elapsed_ms": 189,
+      "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+      "sources": [],
+      "text": "Billing"
+    },
+    "b": {
+      "citations": [],
+      "elapsed_ms": 169,
+      "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+      "sources": [],
+      "text": "hardware"
+    },
+    "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement."
+  },
+  "gguf_bytes": 327509248,
+  "layers": 30,
+  "model": "SmolLM2-135M-Instruct",
+  "passed": true,
+  "test": {
+    "adapter_sha256": "b6aeaf35b4e4dd9b5be494c7febac9ba1ca77f12baeb46a9ec5082a42d2e401a",
+    "advisor": [
+      "Точных ответов из 9: Base — 3, LoRA — 6."
+    ],
+    "completed": [
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 434,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-billing-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 476,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: We were billed for seats we removed before renewal.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-billing-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: We were billed for seats we removed before renewal.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 401,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: A transaction on my statement is marked pending after payment.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-billing-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: A transaction on my statement is marked pending after payment.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 407,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I cannot enter the customer portal after changing my email address.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-access-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I cannot enter the customer portal after changing my email address.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 468,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Give the new administrator rights to manage the account.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-access-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Give the new administrator rights to manage the account.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 434,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I lost the backup codes required to sign into my profile.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-access-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I lost the backup codes required to sign into my profile.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 403,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The SSD emits errors after being dropped on the floor.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-hardware-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The SSD emits errors after being dropped on the floor.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 770,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The touchpad has stopped detecting my finger.",
+              "sources": [],
+              "text": "The touchpad has stopped detecting my finger."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-hardware-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The touchpad has stopped detecting my finger.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 230,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Our projector no longer displays an image from its input port.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-hardware-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Our projector no longer displays an image from its input port.",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 9,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 3,
+          "exact_match": 0.3333333333333333,
+          "mean_ms": 447.0,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 0.3333333333333333,
+          "total": 9,
+          "unanswerable_accuracy": null
+        },
+        "mode": "base"
+      },
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 186,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-billing-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The company needs a breakdown of the charges on our statement.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 190,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: We were billed for seats we removed before renewal.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-billing-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: We were billed for seats we removed before renewal.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 214,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: A transaction on my statement is marked pending after payment.",
+              "sources": [],
+              "text": "billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-billing-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: A transaction on my statement is marked pending after payment.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 212,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I cannot enter the customer portal after changing my email address.",
+              "sources": [],
+              "text": "billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "test-access-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I cannot enter the customer portal after changing my email address.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 163,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Give the new administrator rights to manage the account.",
+              "sources": [],
+              "text": "access"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-access-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Give the new administrator rights to manage the account.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 167,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I lost the backup codes required to sign into my profile.",
+              "sources": [],
+              "text": "access"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-access-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: I lost the backup codes required to sign into my profile.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 180,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The SSD emits errors after being dropped on the floor.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-hardware-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The SSD emits errors after being dropped on the floor.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 175,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The touchpad has stopped detecting my finger.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-hardware-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The touchpad has stopped detecting my finger.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 156,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Our projector no longer displays an image from its input port.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "test-hardware-3",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Our projector no longer displays an image from its input port.",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 9,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 6,
+          "exact_match": 0.6666666666666666,
+          "mean_ms": 182.55555555555554,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 0.6666666666666666,
+          "total": 9,
+          "unanswerable_accuracy": null
+        },
+        "mode": "lora"
+      }
+    ],
+    "dataset_sha256": "9c010f8faadd69bdcdd0fa348001f99f2205f48418de56cd9d87fc3298538fda",
+    "documents": [],
+    "max_tokens": 28,
+    "metric_version": "adaptml-docqa-v1",
+    "model": {
+      "tokenizer": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "weights": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    },
+    "retrieval": {
+      "chunk_words": 58,
+      "context_tokens": 380,
+      "overlap": 12,
+      "top_k": 4
+    },
+    "runtime": "AdaptML 0.4.0 · Candle 0.8.4 · cpu · F32 · Greedy · batch 1",
+    "split": "test"
+  },
+  "training": {
+    "elapsed_ms": 10870,
+    "epochs": [
+      {
+        "gradient_norm": 2.525965164773378,
+        "index": 1,
+        "loss": 1.5658689248639974
+      },
+      {
+        "gradient_norm": 6.575593466236574,
+        "index": 2,
+        "loss": 0.7706545888026095
+      },
+      {
+        "gradient_norm": 7.511507329065183,
+        "index": 3,
+        "loss": 0.4008351281846655
+      },
+      {
+        "gradient_norm": 7.4502138330653125,
+        "index": 4,
+        "loss": 0.3544880882949748
+      },
+      {
+        "gradient_norm": 7.927578491773613,
+        "index": 5,
+        "loss": 0.32230561674559155
+      },
+      {
+        "gradient_norm": 7.946220602232473,
+        "index": 6,
+        "loss": 0.3170665548458033
+      },
+      {
+        "gradient_norm": 8.069751409545201,
+        "index": 7,
+        "loss": 0.3186278391597344
+      },
+      {
+        "gradient_norm": 8.20082225171337,
+        "index": 8,
+        "loss": 0.306202420932561
+      }
+    ],
+    "final_loss": 0.306202420932561,
+    "initial_loss": 2.0827633472310993,
+    "train_rows": 24,
+    "train_tokens": 56,
+    "validation_after": 0.2899321424202621,
+    "validation_before": 2.200892250889464,
+    "validation_rows": 6
+  },
+  "validation": {
+    "adapter_sha256": "b6aeaf35b4e4dd9b5be494c7febac9ba1ca77f12baeb46a9ec5082a42d2e401a",
+    "advisor": [
+      "Точных ответов из 6: Base — 1, LoRA — 6."
+    ],
+    "completed": [
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 879,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Where can I download a VAT invoice for my purchase?",
+              "sources": [],
+              "text": "Billing, access, or hardware."
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 0.4,
+            "id": "validation-billing-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Where can I download a VAT invoice for my purchase?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 406,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The amount refunded is less than the amount billed.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-billing-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The amount refunded is less than the amount billed.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 530,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Single sign-on sends me back to the login page.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "validation-access-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Single sign-on sends me back to the login page.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 403,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Remove a former employee's permission to enter the portal.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "validation-access-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Remove a former employee's permission to enter the portal.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 398,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The docking station has a damaged power socket.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "validation-hardware-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The docking station has a damaged power socket.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 475,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The webcam image turns black when I move its cable.",
+              "sources": [],
+              "text": "Billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": false,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 0.0,
+            "id": "validation-hardware-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The webcam image turns black when I move its cable.",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 1,
+          "exact_match": 0.16666666666666666,
+          "mean_ms": 515.1666666666666,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 0.2333333333333333,
+          "total": 6,
+          "unanswerable_accuracy": null
+        },
+        "mode": "base"
+      },
+      {
+        "cases": [
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 404,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Where can I download a VAT invoice for my purchase?",
+              "sources": [],
+              "text": "billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-billing-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Where can I download a VAT invoice for my purchase?",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 476,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The amount refunded is less than the amount billed.",
+              "sources": [],
+              "text": "billing"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "billing"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-billing-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The amount refunded is less than the amount billed.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 440,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Single sign-on sends me back to the login page.",
+              "sources": [],
+              "text": "access"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-access-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Single sign-on sends me back to the login page.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 375,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Remove a former employee's permission to enter the portal.",
+              "sources": [],
+              "text": "access"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "access"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-access-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: Remove a former employee's permission to enter the portal.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 405,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The docking station has a damaged power socket.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-hardware-1",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The docking station has a damaged power socket.",
+            "retrieval_hit": null,
+            "supported": false
+          },
+          {
+            "answer": {
+              "citations": [],
+              "elapsed_ms": 389,
+              "model_prompt": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The webcam image turns black when I move its cable.",
+              "sources": [],
+              "text": "hardware"
+            },
+            "citation_hits": 0,
+            "citation_total": 0,
+            "exact": true,
+            "expected": [
+              "hardware"
+            ],
+            "expected_page": null,
+            "f1": 1.0,
+            "id": "validation-hardware-2",
+            "question": "Choose the team for this ticket. Reply with one word: billing, access, or hardware.\nTicket: The webcam image turns black when I move its cable.",
+            "retrieval_hit": null,
+            "supported": false
+          }
+        ],
+        "metrics": {
+          "answerable": 6,
+          "citation_precision": null,
+          "citation_recall": null,
+          "correct": 6,
+          "exact_match": 1.0,
+          "mean_ms": 414.8333333333333,
+          "retrieval_recall": null,
+          "supported_answer_rate": null,
+          "token_f1": 1.0,
+          "total": 6,
+          "unanswerable_accuracy": null
+        },
+        "mode": "lora"
+      }
+    ],
+    "dataset_sha256": "9c010f8faadd69bdcdd0fa348001f99f2205f48418de56cd9d87fc3298538fda",
+    "documents": [],
+    "max_tokens": 28,
+    "metric_version": "adaptml-docqa-v1",
+    "model": {
+      "tokenizer": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "weights": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+    },
+    "retrieval": {
+      "chunk_words": 58,
+      "context_tokens": 380,
+      "overlap": 12,
+      "top_k": 4
+    },
+    "runtime": "AdaptML 0.4.0 · Candle 0.8.4 · cpu · F32 · Greedy · batch 1",
+    "split": "validation"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "description": "Open the entrance door. Only on an explicit request to open.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": false,
+          "properties": {
+            "door_id": {
+              "enum": [
+                "entrance"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "door_id"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "const": "open_door"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Close the entrance door.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": false,
+          "properties": {
+            "door_id": {
+              "enum": [
+                "entrance"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "door_id"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "const": "close_door"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Read whether the entrance door is open.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": false,
+          "properties": {
+            "door_id": {
+              "enum": [
+                "entrance"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "door_id"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "const": "get_door_state"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Switch a light on or off. Ask which room if omitted.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": false,
+          "properties": {
+            "on": {
+              "type": "boolean"
+            },
+            "room": {
+              "enum": [
+                "kitchen",
+                "hall"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "room",
+            "on"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "const": "set_light"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "description": "Read a room's light state.",
+      "properties": {
+        "arguments": {
+          "additionalProperties": false,
+          "properties": {
+            "room": {
+              "enum": [
+                "kitchen",
+                "hall"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "room"
+          ],
+          "type": "object"
+        },
+        "name": {
+          "const": "get_light_state"
+        }
+      },
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "reply": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "reply"
+      ],
+      "type": "object"
+    }
+  ]
+}

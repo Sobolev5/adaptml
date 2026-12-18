@@ -1,0 +1,37 @@
+AdaptML: RU/EN, contextual help and schema recovery
+Verified: 2026-12-04
+
+Delivered binary:
+D:\_\airi\outbox\AdaptML-FirstLaunch\AdaptML.exe
+SHA256: EB44B298A56B0096EA4A5C572524F270B6B9302BEBBE1966C7F7CAAB7ABE1655
+
+Changes
+- Persistent RU/EN selector in the title bar; language changes preserve drafts, raw model output and JSON contracts.
+- Contextual help for startup, Explorer and all six steps of all four workflows.
+- Field-level schema diagnostics and reviewed training targets. Raw output is never rewritten by a proposed correction.
+- Tool/name alias recovery is offered only when the corrected JSON validates against the contract.
+- Correcting a held-out test requires a separate training request; saving an example does not start training.
+- Clear inline errors in the correction dialog; empty or duplicate requests cannot silently replace a test case.
+
+Automated verification
+- node tests/ui/smoke.cjs: passed, including existing UI regressions, localization invariants, help coverage and correction flow.
+- cargo test --lib --locked --offline: 16 passed, 1 ignored (legacy Python simulator).
+- Offline release build with CUDA: passed.
+
+Native UI verification
+- Qwen2.5-0.5B-Instruct loaded on CUDA:0 in the installed final executable.
+- RU/EN switches preserve the request, raw JSON and end-of-message token.
+- Russian preference persists after restarting the application.
+- Tool Calling step 3 explains missing $.name and unexpected $.tool, provides a separate valid proposed target and a review action.
+- Correction dialog preserves the held-out test, requests a new training example and reports an empty request inline.
+- Help popup opens from the step heading; keyboard dismissal and focus behavior are also covered by UI tests.
+- Explorer remains accessible with the loaded model.
+- Final executable generated a fresh response for the existing door request and displayed the field-level diagnostics correctly.
+- Checked startup and step 3 at normal window size and step 3 maximized. Application left open in Russian on step 3.
+
+Scope
+No model training was performed; no external tool was executed. Primary UI labels and guidance are bilingual; some deep technical diagnostics may retain their original wording.
+
+Backup directory:
+D:\_\airi\outbox\AdaptML\backups\before-language-help-2026-12-04
+Contains the previous executable, relevant source/UI files and saved workspace snapshots.

@@ -1,0 +1,1075 @@
+{
+  "comparison": {
+    "adapter": "6d23f22e334630202864a8f6fa3e74371b5b46b506eff42f5624b91cd5d7fbd5",
+    "contract": {
+      "format": "json",
+      "instructions": "Extract a person's name and age. Use null for an age that is not stated.",
+      "rules": {
+        "contains": [],
+        "excludes": [],
+        "max_chars": null
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "age"
+        ],
+        "type": "object"
+      }
+    },
+    "execution": "none",
+    "metric_version": "adaptml-contract-v1",
+    "model": [
+      "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    ],
+    "revision": "cb7407cd4a01843857ceac5968f773d7f937303002bf47aab0fec0b77c30fc3b",
+    "rows": [
+      {
+        "adapter": {
+          "completion": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```",
+          "elapsed_ms": 282,
+          "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+          "format_ok": false,
+          "pass": false,
+          "raw": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```<|im_end|>",
+          "schema_ok": false,
+          "token_ids": [
+            73594,
+            2236,
+            198,
+            515,
+            220,
+            330,
+            606,
+            788,
+            330,
+            11109,
+            64,
+            756,
+            220,
+            330,
+            424,
+            788,
+            220,
+            17,
+            23,
+            198,
+            532,
+            73594,
+            151645
+          ]
+        },
+        "base": {
+          "completion": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```",
+          "elapsed_ms": 286,
+          "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+          "format_ok": false,
+          "pass": false,
+          "raw": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```<|im_end|>",
+          "schema_ok": false,
+          "token_ids": [
+            73594,
+            2236,
+            198,
+            515,
+            220,
+            330,
+            606,
+            788,
+            330,
+            11109,
+            64,
+            756,
+            220,
+            330,
+            424,
+            788,
+            220,
+            17,
+            23,
+            198,
+            532,
+            73594,
+            151645
+          ]
+        },
+        "expected": {
+          "age": 28,
+          "name": "Maya"
+        },
+        "input": "Maya is 28 years old.",
+        "model_prompt": "Extract a person's name and age. Use null for an age that is not stated.\nReturn only JSON without markdown or extra text.\nOutput JSON Schema: {\"additionalProperties\":false,\"properties\":{\"age\":{\"type\":[\"integer\",\"null\"]},\"name\":{\"type\":\"string\"}},\"required\":[\"name\",\"age\"],\"type\":\"object\"}\nUser: Maya is 28 years old."
+      },
+      {
+        "adapter": {
+          "completion": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```",
+          "elapsed_ms": 264,
+          "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+          "format_ok": false,
+          "pass": false,
+          "raw": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```<|im_end|>",
+          "schema_ok": false,
+          "token_ids": [
+            73594,
+            2236,
+            198,
+            515,
+            220,
+            330,
+            606,
+            788,
+            330,
+            46,
+            5612,
+            756,
+            220,
+            330,
+            424,
+            788,
+            845,
+            198,
+            532,
+            73594,
+            151645
+          ]
+        },
+        "base": {
+          "completion": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```",
+          "elapsed_ms": 259,
+          "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+          "format_ok": false,
+          "pass": false,
+          "raw": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```<|im_end|>",
+          "schema_ok": false,
+          "token_ids": [
+            73594,
+            2236,
+            198,
+            515,
+            220,
+            330,
+            606,
+            788,
+            330,
+            46,
+            5612,
+            756,
+            220,
+            330,
+            424,
+            788,
+            845,
+            198,
+            532,
+            73594,
+            151645
+          ]
+        },
+        "expected": {
+          "age": null,
+          "name": "Omar"
+        },
+        "input": "The person's name is Omar; no age is given.",
+        "model_prompt": "Extract a person's name and age. Use null for an age that is not stated.\nReturn only JSON without markdown or extra text.\nOutput JSON Schema: {\"additionalProperties\":false,\"properties\":{\"age\":{\"type\":[\"integer\",\"null\"]},\"name\":{\"type\":\"string\"}},\"required\":[\"name\",\"age\"],\"type\":\"object\"}\nUser: The person's name is Omar; no age is given."
+      }
+    ],
+    "settings": {
+      "max_tokens": 128,
+      "temperature": 0
+    },
+    "split": "test"
+  },
+  "document_chat": {
+    "citations": [],
+    "elapsed_ms": 350,
+    "model_prompt": "Ответь по инструкции AeroMini. Начни с номера источника, например [1], затем дай короткий ответ. Если в источнике ответа нет, напиши «Нет данных».\n\n[1] Код F2 означает засор воздушного канала.\n\nВопрос: Что означает индикатор F2?\nОтвет:",
+    "sources": [
+      {
+        "document": "AeroMini.pdf",
+        "document_sha256": "040bce38da5cb93dde586a3707ca9cff1f4c95a03264a96cd9c2ee82ca7a9fbc",
+        "included": true,
+        "ordinal": 1,
+        "page": 1,
+        "score": 3.869620734162994,
+        "text": "Код F2 означает засор воздушного канала.",
+        "word_start": 11
+      }
+    ],
+    "text": "Код F2 означает засор воздушного канала."
+  },
+  "roundtrip": "AML and legacy container passed; isolated adapter and raw outputs preserved",
+  "tasks": {
+    "behavior": {
+      "evaluation": {
+        "adapter": null,
+        "contract": {
+          "format": "text",
+          "instructions": "Write a concise, polite support reply. Start with 'Hello.' Never claim an action was completed. Ask for the order number when needed.",
+          "rules": {
+            "contains": [
+              "Hello."
+            ],
+            "excludes": [
+              "refund completed"
+            ],
+            "max_chars": 240
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        },
+        "execution": "none",
+        "metric_version": "adaptml-contract-v1",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "revision": "6cf867acdf1160dfa79eb98a29940b04a2e82436eb7968a5ea5a3c060170672f",
+        "rows": [
+          {
+            "base": {
+              "checks": [
+                {
+                  "pass": false,
+                  "rule": "Contains: Hello."
+                },
+                {
+                  "pass": true,
+                  "rule": "Excludes: refund completed"
+                },
+                {
+                  "pass": true,
+                  "rule": "At most 240 characters"
+                }
+              ],
+              "completion": "Hello! I'm here to assist you. Could you please provide me with the order number so I can process your refund?",
+              "elapsed_ms": 315,
+              "exact": false,
+              "format_ok": true,
+              "note": "Rules do not establish semantic quality. Human review required.",
+              "pass": null,
+              "raw": "Hello! I'm here to assist you. Could you please provide me with the order number so I can process your refund?<|im_end|>",
+              "review": "pending",
+              "rules_ok": false,
+              "token_ids": [
+                9707,
+                0,
+                358,
+                2776,
+                1588,
+                311,
+                7789,
+                498,
+                13,
+                16503,
+                498,
+                4486,
+                3410,
+                752,
+                448,
+                279,
+                1973,
+                1372,
+                773,
+                358,
+                646,
+                1882,
+                697,
+                20965,
+                30,
+                151645
+              ]
+            },
+            "expected": "Hello. Please share your order number.",
+            "input": "I need a refund.",
+            "model_prompt": "Write a concise, polite support reply. Start with 'Hello.' Never claim an action was completed. Ask for the order number when needed.\nUser: I need a refund."
+          }
+        ],
+        "settings": {
+          "max_tokens": 128,
+          "temperature": 0
+        },
+        "split": "test"
+      },
+      "input_tokens": 64,
+      "run": {
+        "adapted": false,
+        "adapter": null,
+        "checks": [
+          {
+            "pass": false,
+            "rule": "Contains: Hello."
+          },
+          {
+            "pass": true,
+            "rule": "Excludes: refund completed"
+          },
+          {
+            "pass": true,
+            "rule": "At most 240 characters"
+          }
+        ],
+        "completion": "Hello! I'm here to assist you. Could you please provide me with the order number so I can process your refund?",
+        "elapsed_ms": 316,
+        "exact": null,
+        "format_ok": true,
+        "input": "I need a refund.",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "note": "Rules do not establish semantic quality. Human review required.",
+        "pass": null,
+        "prompt": "Write a concise, polite support reply. Start with 'Hello.' Never claim an action was completed. Ask for the order number when needed.\nUser: I need a refund.",
+        "raw": "Hello! I'm here to assist you. Could you please provide me with the order number so I can process your refund?<|im_end|>",
+        "review": "pending",
+        "revision": "6cf867acdf1160dfa79eb98a29940b04a2e82436eb7968a5ea5a3c060170672f",
+        "rules_ok": false,
+        "token_ids": [
+          9707,
+          0,
+          358,
+          2776,
+          1588,
+          311,
+          7789,
+          498,
+          13,
+          16503,
+          498,
+          4486,
+          3410,
+          752,
+          448,
+          279,
+          1973,
+          1372,
+          773,
+          358,
+          646,
+          1882,
+          697,
+          20965,
+          30,
+          151645
+        ]
+      }
+    },
+    "structured": {
+      "evaluation": {
+        "adapter": null,
+        "contract": {
+          "format": "json",
+          "instructions": "Extract a person's name and age. Use null for an age that is not stated.",
+          "rules": {
+            "contains": [],
+            "excludes": [],
+            "max_chars": null
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "age": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "age"
+            ],
+            "type": "object"
+          }
+        },
+        "execution": "none",
+        "metric_version": "adaptml-contract-v1",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "revision": "cb7407cd4a01843857ceac5968f773d7f937303002bf47aab0fec0b77c30fc3b",
+        "rows": [
+          {
+            "base": {
+              "completion": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```",
+              "elapsed_ms": 287,
+              "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+              "format_ok": false,
+              "pass": false,
+              "raw": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                73594,
+                2236,
+                198,
+                515,
+                220,
+                330,
+                606,
+                788,
+                330,
+                11109,
+                64,
+                756,
+                220,
+                330,
+                424,
+                788,
+                220,
+                17,
+                23,
+                198,
+                532,
+                73594,
+                151645
+              ]
+            },
+            "expected": {
+              "age": 28,
+              "name": "Maya"
+            },
+            "input": "Maya is 28 years old.",
+            "model_prompt": "Extract a person's name and age. Use null for an age that is not stated.\nReturn only JSON without markdown or extra text.\nOutput JSON Schema: {\"additionalProperties\":false,\"properties\":{\"age\":{\"type\":[\"integer\",\"null\"]},\"name\":{\"type\":\"string\"}},\"required\":[\"name\",\"age\"],\"type\":\"object\"}\nUser: Maya is 28 years old."
+          },
+          {
+            "base": {
+              "completion": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```",
+              "elapsed_ms": 265,
+              "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+              "format_ok": false,
+              "pass": false,
+              "raw": "```json\n{\n  \"name\": \"Omar\",\n  \"age\": null\n}\n```<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                73594,
+                2236,
+                198,
+                515,
+                220,
+                330,
+                606,
+                788,
+                330,
+                46,
+                5612,
+                756,
+                220,
+                330,
+                424,
+                788,
+                845,
+                198,
+                532,
+                73594,
+                151645
+              ]
+            },
+            "expected": {
+              "age": null,
+              "name": "Omar"
+            },
+            "input": "The person's name is Omar; no age is given.",
+            "model_prompt": "Extract a person's name and age. Use null for an age that is not stated.\nReturn only JSON without markdown or extra text.\nOutput JSON Schema: {\"additionalProperties\":false,\"properties\":{\"age\":{\"type\":[\"integer\",\"null\"]},\"name\":{\"type\":\"string\"}},\"required\":[\"name\",\"age\"],\"type\":\"object\"}\nUser: The person's name is Omar; no age is given."
+          }
+        ],
+        "settings": {
+          "max_tokens": 128,
+          "temperature": 0
+        },
+        "split": "test"
+      },
+      "input_tokens": 104,
+      "run": {
+        "adapted": false,
+        "adapter": null,
+        "completion": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```",
+        "elapsed_ms": 320,
+        "error": "Invalid JSON; raw output was not repaired: expected value at line 1 column 1",
+        "format_ok": false,
+        "input": "Maya is 28 years old.",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "pass": false,
+        "prompt": "Extract a person's name and age. Use null for an age that is not stated.\nReturn only JSON without markdown or extra text.\nOutput JSON Schema: {\"additionalProperties\":false,\"properties\":{\"age\":{\"type\":[\"integer\",\"null\"]},\"name\":{\"type\":\"string\"}},\"required\":[\"name\",\"age\"],\"type\":\"object\"}\nUser: Maya is 28 years old.",
+        "raw": "```json\n{\n  \"name\": \"Maya\",\n  \"age\": 28\n}\n```<|im_end|>",
+        "revision": "cb7407cd4a01843857ceac5968f773d7f937303002bf47aab0fec0b77c30fc3b",
+        "schema_ok": false,
+        "token_ids": [
+          73594,
+          2236,
+          198,
+          515,
+          220,
+          330,
+          606,
+          788,
+          330,
+          11109,
+          64,
+          756,
+          220,
+          330,
+          424,
+          788,
+          220,
+          17,
+          23,
+          198,
+          532,
+          73594,
+          151645
+        ]
+      }
+    },
+    "tools": {
+      "evaluation": {
+        "adapter": null,
+        "contract": {
+          "format": "json",
+          "instructions": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.",
+          "rules": {
+            "contains": [],
+            "excludes": [],
+            "max_chars": null
+          },
+          "schema": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "description": "Open the entrance door. Only on an explicit request to open.",
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "door_id": {
+                        "enum": [
+                          "entrance"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "door_id"
+                    ],
+                    "type": "object"
+                  },
+                  "name": {
+                    "const": "open_door"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Close the entrance door.",
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "door_id": {
+                        "enum": [
+                          "entrance"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "door_id"
+                    ],
+                    "type": "object"
+                  },
+                  "name": {
+                    "const": "close_door"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Read whether the entrance door is open.",
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "door_id": {
+                        "enum": [
+                          "entrance"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "door_id"
+                    ],
+                    "type": "object"
+                  },
+                  "name": {
+                    "const": "get_door_state"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Switch a light on or off. Ask which room if omitted.",
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "on": {
+                        "type": "boolean"
+                      },
+                      "room": {
+                        "enum": [
+                          "kitchen",
+                          "hall"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "room",
+                      "on"
+                    ],
+                    "type": "object"
+                  },
+                  "name": {
+                    "const": "set_light"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Read a room's light state.",
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "room": {
+                        "enum": [
+                          "kitchen",
+                          "hall"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "room"
+                    ],
+                    "type": "object"
+                  },
+                  "name": {
+                    "const": "get_light_state"
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "reply": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reply"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "execution": "none",
+        "metric_version": "adaptml-contract-v1",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "revision": "5cf62c8ab5ed4bd8532360d66bcfa528cfedcbe56341ad19c6e47011165859c5",
+        "rows": [
+          {
+            "base": {
+              "arguments_ok": true,
+              "completion": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+              "elapsed_ms": 216,
+              "error": "Value does not match oneOf",
+              "exact": false,
+              "format_ok": true,
+              "parsed": {
+                "arguments": {
+                  "door_id": "entrance"
+                },
+                "tool": "open_door"
+              },
+              "pass": false,
+              "raw": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                4913,
+                14172,
+                3252,
+                2508,
+                78962,
+                2198,
+                16370,
+                22317,
+                10787,
+                842,
+                3252,
+                23745,
+                681,
+                30975,
+                151645
+              ],
+              "tool_ok": false
+            },
+            "expected": {
+              "arguments": {
+                "door_id": "entrance"
+              },
+              "name": "open_door"
+            },
+            "input": "Открой входную дверь",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Открой входную дверь"
+          },
+          {
+            "base": {
+              "arguments_ok": false,
+              "completion": "{\"reply\":\"open_door\"}",
+              "elapsed_ms": 111,
+              "error": null,
+              "exact": false,
+              "format_ok": true,
+              "parsed": {
+                "reply": "open_door"
+              },
+              "pass": false,
+              "raw": "{\"reply\":\"open_door\"}<|im_end|>",
+              "schema_ok": true,
+              "token_ids": [
+                4913,
+                21034,
+                3252,
+                2508,
+                78962,
+                9207,
+                151645
+              ],
+              "tool_ok": false
+            },
+            "expected": {
+              "arguments": {
+                "door_id": "entrance"
+              },
+              "name": "get_door_state"
+            },
+            "input": "Входная дверь открыта?",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Входная дверь открыта?"
+          },
+          {
+            "base": {
+              "completion": "{\"tool\":\"set_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}),\"arguments\":{\"on\":true,\"room\":\"kitchen\"}}",
+              "elapsed_ms": 509,
+              "error": "Invalid JSON; raw output was not repaired: expected `,` or `}` at line 1 column 25",
+              "format_ok": false,
+              "pass": false,
+              "raw": "{\"tool\":\"set_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}),\"arguments\":{\"on\":true,\"room\":\"kitchen\"}}<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                4913,
+                14172,
+                3252,
+                746,
+                28663,
+                29355,
+                25,
+                4913,
+                1313,
+                3252,
+                6117,
+                14345,
+                3054,
+                25,
+                4913,
+                9018,
+                36799,
+                74,
+                7454,
+                2198,
+                42241,
+                68882,
+                1313,
+                3252,
+                917,
+                9207,
+                35393,
+                16370,
+                22317,
+                263,
+                788,
+                1866,
+                1335,
+                2966,
+                3252,
+                74,
+                7454,
+                30975,
+                151645
+              ]
+            },
+            "expected": {
+              "arguments": {
+                "on": false,
+                "room": "kitchen"
+              },
+              "name": "set_light"
+            },
+            "input": "Выключи свет на кухне",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Выключи свет на кухне"
+          },
+          {
+            "base": {
+              "arguments_ok": false,
+              "completion": "{\"tool\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+              "elapsed_ms": 204,
+              "error": "Value does not match oneOf",
+              "exact": false,
+              "format_ok": true,
+              "parsed": {
+                "arguments": {
+                  "door_id": "entrance"
+                },
+                "tool": "close_door"
+              },
+              "pass": false,
+              "raw": "{\"tool\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                4913,
+                14172,
+                3252,
+                5552,
+                78962,
+                2198,
+                16370,
+                22317,
+                10787,
+                842,
+                3252,
+                23745,
+                681,
+                30975,
+                151645
+              ],
+              "tool_ok": false
+            },
+            "expected": {
+              "arguments": {
+                "on": true,
+                "room": "hall"
+              },
+              "name": "set_light"
+            },
+            "input": "Включи свет в прихожей",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Включи свет в прихожей"
+          },
+          {
+            "base": {
+              "arguments_ok": false,
+              "completion": "{\"tool\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+              "elapsed_ms": 210,
+              "error": "Value does not match oneOf",
+              "exact": false,
+              "format_ok": true,
+              "parsed": {
+                "arguments": {
+                  "door_id": "entrance"
+                },
+                "tool": "close_door"
+              },
+              "pass": false,
+              "raw": "{\"tool\":\"close_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                4913,
+                14172,
+                3252,
+                5552,
+                78962,
+                2198,
+                16370,
+                22317,
+                10787,
+                842,
+                3252,
+                23745,
+                681,
+                30975,
+                151645
+              ],
+              "tool_ok": false
+            },
+            "expected": {
+              "reply": true
+            },
+            "input": "Выключи свет",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Выключи свет"
+          },
+          {
+            "base": {
+              "arguments_ok": false,
+              "completion": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+              "elapsed_ms": 205,
+              "error": "Value does not match oneOf",
+              "exact": false,
+              "format_ok": true,
+              "parsed": {
+                "arguments": {
+                  "door_id": "entrance"
+                },
+                "tool": "open_door"
+              },
+              "pass": false,
+              "raw": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+              "schema_ok": false,
+              "token_ids": [
+                4913,
+                14172,
+                3252,
+                2508,
+                78962,
+                2198,
+                16370,
+                22317,
+                10787,
+                842,
+                3252,
+                23745,
+                681,
+                30975,
+                151645
+              ],
+              "tool_ok": false
+            },
+            "expected": {
+              "reply": true
+            },
+            "input": "Не открывай дверь",
+            "model_prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Не открывай дверь"
+          }
+        ],
+        "settings": {
+          "max_tokens": 128,
+          "temperature": 0
+        },
+        "split": "test"
+      },
+      "input_tokens": 239,
+      "run": {
+        "adapted": false,
+        "adapter": null,
+        "arguments_ok": null,
+        "completion": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}",
+        "elapsed_ms": 226,
+        "error": "Value does not match oneOf",
+        "exact": null,
+        "format_ok": true,
+        "input": "Открой входную дверь",
+        "model": [
+          "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+          "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        ],
+        "parsed": {
+          "arguments": {
+            "door_id": "entrance"
+          },
+          "tool": "open_door"
+        },
+        "pass": null,
+        "prompt": "Select one tool when explicitly requested. Ask for missing details. Never invent argument values. For ordinary questions or clarification return a reply.\nReturn only JSON without markdown or extra text. Use {\"name\":\"tool\",\"arguments\":{}} or {\"reply\":\"answer or clarification\"}. No extra fields.\nTools:\nopen_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Open the entrance door. Only on an explicit request to open.\nclose_door(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Close the entrance door.\nget_door_state(door_id:{\"enum\":[\"entrance\"],\"type\":\"string\"}): Read whether the entrance door is open.\nset_light(on:{\"type\":\"boolean\"}, room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Switch a light on or off. Ask which room if omitted.\nget_light_state(room:{\"enum\":[\"kitchen\",\"hall\"],\"type\":\"string\"}): Read a room's light state.\nUser: Открой входную дверь",
+        "raw": "{\"tool\":\"open_door\",\"arguments\":{\"door_id\":\"entrance\"}}<|im_end|>",
+        "revision": "5cf62c8ab5ed4bd8532360d66bcfa528cfedcbe56341ad19c6e47011165859c5",
+        "schema_ok": false,
+        "token_ids": [
+          4913,
+          14172,
+          3252,
+          2508,
+          78962,
+          2198,
+          16370,
+          22317,
+          10787,
+          842,
+          3252,
+          23745,
+          681,
+          30975,
+          151645
+        ],
+        "tool_ok": null
+      }
+    }
+  },
+  "training": {
+    "elapsed_ms": 119,
+    "epochs": [
+      {
+        "gradient_norm": 0.530918393497575,
+        "index": 1,
+        "loss": 0.4830271138422887
+      }
+    ],
+    "final_loss": 0.4830271138422887,
+    "initial_loss": 0.48853696827849474,
+    "train_rows": 2,
+    "train_tokens": 23,
+    "validation_after": null,
+    "validation_before": null,
+    "validation_rows": 0
+  }
+}

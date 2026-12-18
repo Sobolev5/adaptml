@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "change": "Bundled AML examples select installed research model before explicit loading",
+  "exe_sha256": "898B1FA791A1137165F3B410A77F2D2E5208D748981C8064756DF1B3D4B29ACD",
+  "ui_smoke": "passed",
+  "cuda_release_build": "passed",
+  "manual": {
+    "initial_startup": "No model loaded; no weights selected",
+    "vacuum_selection": "Qwen2.5-0.5B-Instruct selected; Load model & project enabled; model still not loaded",
+    "explicit_load": "Loader displayed; Vacuum manual opened in Workflow on CUDA:0",
+    "project_contents": "AeroMini.pdf: 3 pages; 16 / 3 / 7 train / validation / test"
+  }
+}

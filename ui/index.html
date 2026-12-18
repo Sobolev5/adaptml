@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>AdaptML</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="logo" viewBox="0 0 32 25"><circle cx="4" cy="21" r="2"/><circle cx="11" cy="8" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="19" cy="14" r="2"/><circle cx="28" cy="7" r="2"/><circle cx="26" cy="21" r="2"/><path d="M5 19l5-9m3-3 2-2m2 1 1 6m3 1 5-5m1 1-1 10M9 19l5-5"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M2 19V5a1 1 0 0 1 1-1h6l3 3h8a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="folder-open" viewBox="0 0 20 20"><path d="M2.5 15.5V5.7a1.2 1.2 0 0 1 1.2-1.2h4l2.2 2.2h5.5a1.1 1.1 0 0 1 1.1 1.1v1.7M2.9 16.3h12.7l2-5.8a.7.7 0 0 0-.7-.9H5.7a1 1 0 0 0-.9.6l-2.1 5.2a.6.6 0 0 0 .2.9Z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h10l4 4v15H5zM14 2v5h5"/></symbol>
+ <symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></symbol>
+ <symbol id="manual" viewBox="0 0 24 24"><path d="M12 5a8 8 0 0 0-9-1v14a8 8 0 0 1 9 1 8 8 0 0 1 9-1V4a8 8 0 0 0-9 1v14M6 8h3m-3 4h3m6-4h3m-3 4h3"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H3V3zM7 3v6h10V3M7 21v-8h10v8"/></symbol>
+ <symbol id="save-document" viewBox="0 0 20 20"><path d="M4.5 3.2h9.1L16.8 6v9.5a1.3 1.3 0 0 1-1.3 1.3h-11a1.3 1.3 0 0 1-1.3-1.3v-11a1.3 1.3 0 0 1 1.3-1.3Z"/><path d="M6.5 3.3v4.4h6V3.3M6.5 16.7v-4.9h7v4.9"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></symbol>
+ <symbol id="contract" viewBox="0 0 24 24"><path d="m20 4-6 6m6 0h-6V4M4 20l6-6m-6 0h6v6"/></symbol>
+ <symbol id="tune" viewBox="0 0 20 20"><path d="M3 5h4m4 0h6M3 10h8m4 0h2M3 15h2m4 0h8"/><circle cx="9" cy="5" r="2"/><circle cx="13" cy="10" r="2"/><circle cx="7" cy="15" r="2"/></symbol>
+ <symbol id="chat-markers" viewBox="0 0 20 20"><path d="M4.5 4h11a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 2.5V14h-1A1.5 1.5 0 0 1 3 12.5v-7A1.5 1.5 0 0 1 4.5 4Z"/><path d="M8.2 7.5 6.7 9l1.5 1.5m3.6-3L13.3 9l-1.5 1.5"/></symbol>
+ <symbol id="select-boost" viewBox="0 0 20 20"><path d="M9 3H4a1 1 0 0 0-1 1v5m8-6h5a1 1 0 0 1 1 1v5m0 2v5a1 1 0 0 1-1 1h-5m-2 0H4a1 1 0 0 1-1-1v-5m4.5-.5L10 8l2.5 2.5M10 8v5"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="play" viewBox="0 0 20 20"><path d="M6.5 3.9a1 1 0 0 0-1.5.9v10.4a1 1 0 0 0 1.5.9l8.4-5.2a1 1 0 0 0 0-1.8Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 20 20"><path d="M6.5 4.5v11m7-11v11" stroke-width="2.8"/></symbol>
+ <symbol id="stop" viewBox="0 0 20 20"><rect x="4.25" y="4.25" width="11.5" height="11.5" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="restart" viewBox="0 0 20 20"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7L16.5 7m0-4v4h-4"/></symbol>
+ <symbol id="step-layer" viewBox="0 0 20 20"><path d="M3.5 11a5.8 5.8 0 0 1 11.6 0v.8m-3-3 3 3 3-3M5.5 16h9"/></symbol>
+ <symbol id="step-into" viewBox="0 0 20 20"><path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M4.5 16h11"/></symbol>
+ <symbol id="step-token" viewBox="0 0 20 20"><path d="M3 10h10m-3.5-3.5L13 10l-3.5 3.5M16.5 5v10"/></symbol>
+ <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+ <symbol id="gear" viewBox="0 0 24 24"><path d="m10 3 4 0 1 3 3 1 3 3-2 2 1 4-3 2-3-1-2 4-3-2-1-3-4-1-1-3 3-2 1-4z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></symbol>
+ <symbol id="columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+ <symbol id="collapse" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4"/></symbol>
+ <symbol id="panel-left" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M7.5 4v12"/></symbol>
+ <symbol id="panel-right" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M12.5 4v12"/></symbol>
+ <symbol id="minus" viewBox="0 0 20 20"><path d="M5 10h10"/></symbol>
+ <symbol id="plus" viewBox="0 0 20 20"><path d="M5 10h10M10 5v10"/></symbol>
+ <symbol id="check" viewBox="0 0 20 20"><path d="m4 10 4 4 8-8"/></symbol>
+ <symbol id="terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 8 4 4-4 4m7 0h3"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+ <symbol id="split" viewBox="0 0 24 24"><path d="M6 4v15m0-7h9m-4-4 4 4-4 4"/><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-6 4 3 5-6"/><path d="M17 6h3v3"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+ <symbol id="dial" viewBox="0 0 24 24"><path d="M3 17a9 9 0 1 1 18 0v2H3zm9-3 4-4"/><circle cx="12" cy="14" r="1.5"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m4 0h1m4 0h1M6 13h1m4 0h1m4 0h1m-8 3h7"/></symbol>
+ <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/></symbol>
+</svg>
+<header>
+ <div class="titlebar" id="dragbar">
+  <div class="brand"><svg><use href="#logo"/></svg>AdaptML</div>
+  <div class="breadcrumb">Model workspace <span>/</span> <b id="model-title">No model loaded</b></div>
+  <div class="window-buttons"><button data-window="minimize" aria-label="Minimize">−</button><button data-window="maximize" aria-label="Maximize">□</button><button class="close" data-window="close" aria-label="Close">×</button></div>
+ </div>
+ <nav class="menubar" aria-label="Main menu">
+  <button data-menu="file">File</button><button data-menu="model">Model</button><button data-menu="view">View</button>
+  <button data-menu="help">Help</button>
+ </nav>
+ <div class="debugbar">
+  <div id="fw-project-toolbar"><div class="fw-brand"><svg aria-hidden="true"><use href="#folder"/></svg><span id="project-name">New project</span></div></div>
+  <div class="pane-controls" role="group" aria-label="Workspace mode">
+   <button id="knowledge-toggle" class="pane-toggle knowledge-toggle" title="Switch to Workflow" aria-controls="knowledge-pane" aria-pressed="false"><svg aria-hidden="true"><use href="#folder"/></svg>Workflow</button>
+   <button id="toggle-explorer" class="pane-toggle" aria-controls="workspace" aria-pressed="true" title="Switch to Explorer"><svg aria-hidden="true"><use href="#panel-left"/></svg>Explorer</button>
+  </div>
+  <span id="top-runtime"><i></i><span>No model loaded</span></span>
+ </div>
+
+ <aside id="workspace-guide" hidden>
+  <div class="guide-line"><button id="guide-toggle" aria-controls="guide-details" aria-expanded="false">Guide</button><span id="guide-summary"></span><button id="guide-action" hidden></button></div>
+  <div id="guide-details" hidden><ol id="guide-steps"></ol><section id="guide-insight"><strong id="guide-heading"></strong><p id="guide-evidence"></p><p id="guide-feedback"></p><p id="guide-field" hidden></p><div id="guide-controls"></div><button id="guide-alternate" hidden></button><button id="guide-compare" hidden></button></section></div>
+ </aside>
+</header>
+<div id="workspace">
+ <aside class="card explorer" id="explorer" aria-label="Explorer">
+  <section class="sidebar-section explorer-tree">
+   <div class="section-head"><button class="disclosure" data-fold="tree" aria-controls="tree" aria-expanded="true"><svg aria-hidden="true"><use href="#collapse"/></svg>EXPLORER</button><div><button class="icon-button" id="open-model" title="Open Model" aria-label="Open Model">+</button><button class="icon-button" id="open-weights" title="Open Safetensors" aria-label="Open Safetensors">···</button></div></div>
+   <div class="panel-scroll" id="tree" tabindex="0" role="region" aria-label="Дерево слоёв"></div>
+  </section>
+  <section class="sidebar-section runs">
+   <div class="section-head"><button class="disclosure" data-fold="runs" aria-controls="runs" aria-expanded="true"><svg aria-hidden="true"><use href="#collapse"/></svg>EXPERIMENTS</button><div><button class="icon-button" id="example" data-ready title="Run Qwen example" aria-label="Run example">+</button><button class="icon-button" id="runs-menu" title="Experiment actions" aria-label="Experiment actions">···</button></div></div>
+   <div class="panel-scroll" id="runs" tabindex="0" role="region" aria-label="Список экспериментов"></div>
+  </section>
+ </aside>
+ <div id="explorer-split" class="splitter vertical explorer-split" role="separator" aria-controls="explorer" aria-orientation="vertical" aria-label="Ширина Explorer" tabindex="0"></div>
+ <div id="inspector-split" class="splitter vertical inspector-split" role="separator" aria-controls="inspector" aria-orientation="vertical" aria-label="Ширина инспектора" tabindex="0"></div>
+ <div id="workflow-split" class="splitter vertical workflow-split" role="separator" aria-controls="knowledge-pane" aria-orientation="vertical" aria-label="Ширина Workflow" tabindex="0"></div>
+ <nav class="tabs" aria-label="Editor tabs">
+  <button data-tab="console" class="selected">Research workspace</button>
+  <button data-tab="tensors">Tensor</button>
+  <button data-tab="compare">Diff</button><button data-tab="adapter-view" hidden>Adapter</button>
+ </nav>
+ <main id="console" class="panel-scroll">
+  <section class="card prompt-card">
+   <div class="card-title prompt-actions"><h1><button class="disclosure" data-fold="prompt-content" aria-controls="prompt-content" aria-expanded="true"><svg aria-hidden="true"><use href="#collapse"/></svg>Prompt</button></h1>
+ <div id="research-toolbar" class="research-toolbar">
+  <div class="run-pair" role="group" aria-label="A/B">
+  <button class="primary" data-ready id="run-a"><svg aria-hidden="true"><use href="#play"/></svg><span>Run Base</span></button>
+  <button id="run-b" class="outline" data-ready title="Run B with the configured activation interventions"><svg aria-hidden="true"><use href="#play"/></svg><span>Run Edited</span></button>
+  </div>
+  <div class="debug-tools" role="group" aria-label="Execution">
+   <button class="tool" id="debug-pause" title="Pause (F6)" aria-label="Pause"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+   <button class="tool" id="cancel" title="Stop (Shift+F5)" aria-label="Stop"><svg aria-hidden="true"><use href="#stop"/></svg></button>
+   <button class="tool" id="debug-restart" title="Re-run current experiment" aria-label="Restart"><svg aria-hidden="true"><use href="#restart"/></svg></button>
+  </div>
+  <div class="debug-tools" role="group" aria-label="Debug steps">
+   <button class="tool" id="debug-layer" title="Step Layer (F10)" aria-label="Step Layer"><svg aria-hidden="true"><use href="#step-layer"/></svg></button>
+   <button class="tool" id="debug-into" title="Step Into (F11)" aria-label="Step Into"><svg aria-hidden="true"><use href="#step-into"/></svg></button>
+   <button class="tool" id="debug-token" title="Step Token" aria-label="Step Token"><svg aria-hidden="true"><use href="#step-token"/></svg></button>
+  </div>
+    <button id="tokenize">Токенизировать</button>
+  <select id="comparison-mode" aria-label="Comparison mode"><option>Compare Base / Edited</option><option>A · Base model</option><option>B · Edited run</option></select>
+ </div>
+   </div>
+   <div id="prompt-content">
+   <div class="editor" id="prompt-editor"><div id="line-numbers" aria-hidden="true">1</div><textarea id="prompt" aria-label="Prompt" spellcheck="false" wrap="off">Explain how a neural network thinks.</textarea></div>
+   <div id="prompt-split" class="splitter horizontal" role="separator" aria-controls="prompt-editor" aria-orientation="horizontal" aria-label="Высота промпта" tabindex="0"></div>
+ <section id="generation-toolbar" class="generation-toolbar" role="group" aria-label="Настройки генерации">
+  <div class="generation-fields">
+   <label title="Максимальное количество новых токенов">Новые токены<select id="max-tokens"><option>8</option><option selected>16</option><option>32</option><option>64</option><option>128</option></select></label>
+   <label title="При 0 используется Greedy">Temperature<input id="sampling-temperature" data-sampling="temperature" type="number" min="0" max="5" step="0.05" value="0" inputmode="decimal"></label>
+   <label title="Seed для воспроизводимой выборки">Seed<input data-sampling="seed" type="number" min="0" max="4294967295" step="1" value="0" inputmode="numeric"></label>
+   <label title="При 0 выбор из всех токенов">Top-k<input data-sampling="top_k" type="number" min="0" max="1000" step="1" value="40" inputmode="numeric"></label>
+   <label title="Порог суммарной вероятности кандидатов">Top-p<input data-sampling="top_p" type="number" min="0.01" max="1" step="0.01" value="1" inputmode="decimal"></label>
+   <label title="Штраф за повторение токенов">Repetition penalty<input data-sampling="repetition_penalty" type="number" min="1" max="3" step="0.05" value="1" inputmode="decimal"></label>
+  </div>
+  <div class="generation-actions">
+   <button id="chat-tokens" class="action-tile" type="button" aria-pressed="false" title="Показать служебные токены чата"><svg aria-hidden="true"><use href="#chat-markers"/></svg>Служебные токены</button>
+   <div class="boost-actions" role="group" aria-label="Усиление фрагмента" title="Выделите фрагмент в редакторе, чтобы усилить его в Edited run">
+    <button id="boost-selection" class="action-tile" type="button" aria-label="Усилить выделенный фрагмент" disabled><svg aria-hidden="true"><use href="#select-boost"/></svg>Усилить</button>
+    <button id="clear-boost" class="action-tile" type="button" title="Снять усиление" aria-label="Снять усиление" disabled><svg aria-hidden="true"><use href="#restart"/></svg></button>
+   </div>
+  </div>
+ </section>
+   </div>
+   <div class="input-head"><h2><button class="disclosure" data-fold="tokens-content" aria-controls="tokens-content" aria-expanded="true"><svg aria-hidden="true"><use href="#collapse"/></svg>Токены входа</button></h2></div>
+   <div id="tokens-content">
+    <div class="panel-scroll" id="input-tokens" tabindex="0" role="region" aria-label="Токены входа"></div>
+    <div id="tokens-split" class="splitter horizontal" role="separator" aria-controls="input-tokens" aria-orientation="horizontal" aria-label="Высота панели токенов" tabindex="0"></div>
+   </div>
+  </section>
+  <section class="card chart-card" id="activation-card">
+   <div class="card-title chart-header"><h2><button class="disclosure" data-fold="activation-content" aria-controls="activation-content" aria-expanded="true"><svg aria-hidden="true"><use href="#collapse"/></svg>Activation space</button></h2><div class="chart-tools">
+    <select id="projection" aria-label="Проекция"><option value="pca">3D PCA</option><option value="xy">2D PCA</option><option value="baseline">PCA · baseline fit</option><option value="normalized">PCA · scaled axes</option><option value="layer">Layer coordinates</option></select>
+    <button class="quiet" id="zoom-out" title="Уменьшить масштаб графика" aria-label="Уменьшить масштаб графика"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+    <button class="quiet" id="zoom-in" title="Увеличить масштаб графика (Ctrl+колесо)" aria-label="Увеличить масштаб графика"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <button id="reset-camera" title="Сбросить вид графика" aria-label="Сбросить вид графика"><svg aria-hidden="true"><use href="#target"/></svg></button>
+    <button id="expand-plot" title="Expand activation space" aria-label="Expand activation space" aria-expanded="false" aria-controls="plot-expanded"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+   </div></div>
+   <div class="visualization-tabs" role="tablist" aria-label="Visualization">
+    <button id="show-activations" role="tab" aria-selected="true">Activations</button><button id="show-attention" role="tab" aria-selected="false">Attention</button>
+   </div>
+   <p id="visualization-note" class="visualization-note"></p>
+   <div id="activation-content">
+   <div id="attention-selection" class="selection-bar"></div>
+   <div id="activation-view">
+   <div class="plot-frame"><canvas id="plot" aria-label="Пространство активаций, точки по слоям"></canvas><div id="plot-tooltip" hidden></div></div>
+   <div class="plot-footer"><div class="legend"><span id="legend-a"><i class="a"></i>A · Base model</span><span id="legend-b"><i class="b"></i>B · Edited run</span></div><small class="layer-scale">0 <i></i> L</small><small id="variance"></small></div>
+   </div>
+ <section id="attention" hidden>
+  <div class="card-title"><h1>Attention</h1><button id="attention-load" data-ready>Capture attention</button></div>
+  <p id="attention-caption">Select a token from a run before capturing attention.</p><div id="attention-data"></div>
+ </section>
+   </div>
+  </section>
+ </main>
+ <div id="dock-split" class="splitter horizontal dock-split" role="separator" aria-controls="dock" aria-orientation="horizontal" aria-label="Высота нижней панели" tabindex="0"></div>
+ <section id="dock" class="card result-card" aria-label="Нижняя панель">
+  <div class="dock-bar">
+   <button data-dock="output">Output A/B</button><button data-dock="debugger">Debugger</button><button id="home-tab" data-dock="home-calls" hidden>Вызовы</button><button data-dock="profiler">Profiler</button><button data-dock="problems">Problems</button>
+   <button id="toggle-dock" class="disclosure" aria-controls="dock-content" aria-expanded="false" title="Развернуть или свернуть нижнюю панель" aria-label="Развернуть или свернуть нижнюю панель"><svg aria-hidden="true"><use href="#collapse"/></svg></button>
+  </div>
+  <div id="dock-content" class="panel-scroll" tabindex="0" role="region" aria-label="Содержимое нижней панели" hidden>
+  <div id="output" class="dock-content">
+   <div class="card-title"><h2>Результаты A/B</h2><span id="output-comparison" class="muted"></span><button id="find-difference" class="quiet" title="Перейти к первому расхождению" hidden>Первое расхождение</button></div>
+   <div class="result-grid" id="results"></div>
+  </div>
+  <div id="debugger" class="dock-content" hidden><section class="app-log"><strong>Application log</strong><pre id="app-log-lines"></pre></section><div id="debug-controls"></div></div>
+  <div id="home-calls" class="dock-content" hidden></div>
+  <div id="profiler" class="dock-content" hidden></div>
+  <div id="problems" class="dock-content" hidden></div>
+  </div>
+ </section>
+ <main id="tensors" class="card auxiliary" hidden>
+  <div class="card-title"><h1>Тензоры</h1></div>
+  <p id="weights-path"></p>
+  <input id="tensor-filter" type="search" placeholder="Фильтр по имени или слою" aria-label="Фильтр тензоров">
+  <div class="tensor-table"><table><thead><tr><th>Тензор</th><th>Тип</th><th>Размерность</th></tr></thead><tbody id="tensor-list"></tbody></table></div>
+  <div id="tensor-sample"></div>
+ </main>
+ <main id="adapter-view" class="card auxiliary" hidden>
+  <div id="adapter-controls"></div><p id="adapter-message" role="status"></p>
+  <section id="adapter-analysis" hidden><div id="adapter-readout"></div><div class="adapter-chart"><canvas id="adapter-plot"></canvas><span id="adapter-tooltip" hidden></span></div><div id="adapter-predictions"></div></section>
+ </main>
+ <main id="compare" class="card auxiliary" hidden>
+  <div class="card-title"><h1>Сравнение A/B</h1><button id="compare-find">Найти первое расхождение</button></div>
+  <p id="compare-status"></p>
+  <table><thead><tr><th>Шаг</th><th>Токен Base (A)</th><th>Токен Edited (B)</th><th>Отрыв A</th><th>Отрыв B</th></tr></thead><tbody id="compare-list"></tbody></table>
+ </main>
+
+ <footer class="card status"><span id="dimensions">Qwen2.5 · 24 слоя · 896 координат</span><span class="device" id="device">Candle · CPU</span><span id="status"><i></i>Загрузка…</span></footer>
+ <aside class="card inspector panel-scroll" id="inspector" tabindex="0" aria-label="Инспектор токена" hidden>
+  <div class="section-head"><strong>Experiment settings</strong><button id="close-inspector" class="quiet" title="Свернуть инспектор" aria-label="Свернуть инспектор">×</button></div>
+  <section class="inspector-section" id="run-settings"><h2>Next run</h2><p class="muted">Settings apply when you run the model again.</p></section>
+  <section id="research-panel"></section>
+  <h2 class="inspector-divider">Selected token</h2>
+  <div class="layer-navigation"><button id="previous-layer" aria-label="Previous layer">←</button><span id="selected-layer">Layer</span><button id="next-layer" aria-label="Next layer">→</button></div><div class="current-token"><div class="token-tile" id="token-tile">—</div><div><span id="token-position">Выберите токен</span><small id="token-id"></small></div></div>
+  <details id="candidates" hidden><summary>Следующий токен</summary><div id="candidate-list"></div></details>
+  <details><summary>Logit Lens</summary><div id="lens"></div><button id="calculate-lens" hidden>Рассчитать</button></details>
+  <details><summary>Разница активаций</summary><div class="section-subtitle" id="diff-layer">Слой 14 · A vs B</div>
+   <table class="metrics"><tbody><tr><td>Косинусное сходство</td><td id="cosine">—</td></tr><tr><td>L2-сдвиг</td><td id="l2">—</td></tr></tbody></table>
+   <small id="diff-note"></small>
+  </details>
+  <details open><summary>Вмешательство</summary>
+   <label class="field">Слой<select id="target-layer" aria-label="Слой вмешательства"></select></label>
+   <div class="slider-head"><label for="strength">Steering</label><button id="options" class="quiet" title="Настройки вмешательства">···</button></div>
+   <div class="slider-row"><input id="strength" type="range" min="-5" max="5" step="0.5" value="1.5"><output for="strength" id="strength-value">+1.5</output></div>
+
+   <div id="intervention-options"></div>
+   <div id="knockout" hidden></div>
+  </details>
+ </aside>
+ <aside class="knowledge-pane" id="knowledge-pane" hidden aria-label="Цикл работы с моделью">
+  <div class="knowledge-header"><strong>Workflow</strong></div>
+  <div class="panel-scroll" id="knowledge-body" tabindex="0" role="region" aria-label="Содержимое Workflow"></div>
+ </aside>
+ <section id="tool-studio" class="tool-studio" aria-label="Tool Studio" hidden>
+  <header class="ts-heading"><div><h1>Tool Studio</h1><span id="ts-project-name"></span></div><div class="ts-heading-actions"><button id="ts-save">Save AML…</button></div></header>
+  <nav id="ts-tabs" aria-label="Tool Studio tabs"><button data-ts-tab="tools">Tools</button><button data-ts-tab="playground" class="selected">Playground</button><button data-ts-tab="tests">Tests</button></nav>
+  <div id="ts-content" class="ts-content"></div>
+  <footer class="ts-footer"><span id="ts-status" role="status">Ready</span><button id="ts-stop" disabled>Stop</button></footer>
+ </section>
+</div>
+<dialog id="modal"><form method="dialog"><div class="dialog-head"><h2 id="modal-title"></h2><button value="close" aria-label="Закрыть">×</button></div></form><div id="modal-body"></div></dialog>
+<dialog id="switch-model-dialog" aria-labelledby="startup-title"></dialog>
+<section id="startup" class="startup" aria-labelledby="startup-title" aria-busy="false">
+ <div class="startup-card">
+  <div class="startup-heading"><div class="startup-brand"><svg aria-hidden="true"><use href="#logo"/></svg><strong>AdaptML</strong><span>Model workspace</span></div><label class="compute-device" hidden>Compute device<select id="startup-device" aria-label="Compute device"><option value="cpu">CPU</option></select></label></div>
+  <div class="startup-summary"><h1 id="startup-title">Projects</h1><div id="startup-project-actions"><button id="startup-new-project" class="primary">New project</button><button id="startup-open-project">Open project…</button></div></div>
+   <section id="startup-recent" class="startup-recent" aria-labelledby="startup-recent-title" hidden>
+    <h2 id="startup-recent-title">Recent projects</h2>
+    <div id="startup-recent-list"></div>
+   </section>
+  <section class="startup-projects" aria-labelledby="projects-heading">
+   <div class="project-heading"><div><h2 id="projects-heading"><svg aria-hidden="true"><use href="#folder-open"/></svg>Example projects</h2></div></div>
+   <div id="startup-project-library" class="project-library" aria-label="Example projects"></div>
+
+  </section>
+   <div id="startup-project-selection" class="project-selection" hidden><span id="startup-project-path"></span><button id="startup-clear-project" class="quiet">Remove selection</button></div>
+  <div class="startup-sources" hidden>
+   <section id="startup-local" class="source-panel" aria-labelledby="local-heading">
+    <h2 id="local-heading"><svg aria-hidden="true"><use href="#folder-open"/></svg>Local models</h2>
+    <label for="startup-path">Model folder</label>
+    <div class="startup-file"><input id="startup-path" readonly placeholder="Select a model folder"><button id="startup-browse">Browse…</button></div>
+    <p class="startup-note">Safetensors weights, config.json and tokenizer files. Downloaded repository folders are also supported.</p>
+    <div class="library-heading"><h3>Available on this computer <span id="library-count">0</span></h3><button id="startup-refresh" class="quiet">Refresh</button></div>
+    <div id="startup-library" class="startup-library" role="region" aria-label="Local model library"><p class="startup-note">Scanning the application models folder…</p></div>
+   </section>
+   <section id="startup-hub" class="source-panel" aria-labelledby="hub-heading">
+    <h2 id="hub-heading"><svg aria-hidden="true"><use href="#download"/></svg>Hugging Face</h2>
+    <label for="startup-repo">Model ID</label>
+    <div class="startup-file"><input id="startup-repo" placeholder="organization/model-name" spellcheck="false" autocomplete="off"><button id="startup-download">Download</button></div>
+    <p class="startup-note">The model opens automatically when the download finishes.</p>
+    <h3>Example repositories</h3>
+    <div id="startup-examples" class="startup-examples">
+     <button data-repo="HuggingFaceTB/SmolLM2-135M-Instruct"><strong>SmolLM2 · 135M</strong><code>HuggingFaceTB/SmolLM2-135M-Instruct</code><span>Instruction-tuned · small CPU model</span></button>
+     <button data-repo="Qwen/Qwen2.5-0.5B-Instruct"><strong>Qwen2.5 · 0.5B</strong><code>Qwen/Qwen2.5-0.5B-Instruct</code><span>Instruction-tuned · multilingual</span></button>
+     <button data-repo="EleutherAI/pythia-70m"><strong>Pythia · 70M</strong><code>EleutherAI/pythia-70m</code><span>Base model · text completion</span></button>
+    </div>
+   </section>
+  </div>
+  <div class="startup-bottom">
+   <div class="startup-track" id="startup-track" role="progressbar" aria-label="Model operation in progress" hidden><i></i></div>
+   <div class="startup-actions"><p id="startup-message" role="status" aria-live="polite" hidden></p><button id="startup-back" hidden>Close</button></div>
+  </div>
+ </div>
+</section>
+<dialog id="plot-expanded" aria-label="Activation space"></dialog>
+<script>/*SCRIPT*/</script>
+</body></html>
