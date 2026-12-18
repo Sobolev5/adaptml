@@ -1,4 +1,4 @@
-**Язык:** 🇬🇧 [English](README.md) | 🇷🇺 **Русский**
+**Язык:** 🇺🇸 [EN English](README.md) | 🇷🇺 **RU Русский**
 
 # AdaptML
 
