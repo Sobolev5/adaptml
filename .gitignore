@@ -27,6 +27,8 @@ __pycache__/
 
 # Local acceptance runs and evidence stay out of Git
 /qa/
+/MANUAL-TEST-*.txt
+/acceptance-report.json
 
 # Private acceptance evidence, screenshots and downloaded fixtures
 /.local/
