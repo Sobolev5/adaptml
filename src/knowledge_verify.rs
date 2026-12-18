@@ -1,4 +1,3 @@
-use anyhow::{ensure, Context, Result};
 use adaptml::{
     engine::{Engine, Run, Settings},
     knowledge::{
@@ -8,6 +7,7 @@ use adaptml::{
     training::{self, Adapter, TrainConfig},
     workspace,
 };
+use anyhow::{ensure, Context, Result};
 use serde_json::{json, Value};
 use std::{
     fs,

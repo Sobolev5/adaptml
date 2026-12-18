@@ -1,4 +1,5 @@
 """Preview a text JSONL dataset without loading model weights."""
+
 import json
 import zipfile
 from pathlib import Path
@@ -9,7 +10,9 @@ def preview_dataset(settings):
     archive = zipfile.ZipFile(path) if zipfile.is_zipfile(path) else None
     try:
         if archive:
-            names = [name for name in archive.namelist() if name.lower().endswith(".jsonl")]
+            names = [
+                name for name in archive.namelist() if name.lower().endswith(".jsonl")
+            ]
             if len(names) != 1:
                 raise ValueError("Expected one JSONL manifest")
             stream = archive.open(names[0])

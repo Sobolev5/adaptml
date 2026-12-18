@@ -240,19 +240,39 @@ pub fn ask(
     result
 }
 
-pub fn chat(engine:&mut Engine,project:&Knowledge,question:&str,adapted:bool,cancel:&AtomicBool)->Result<(Box<Run>,Answer)> {
+pub fn chat(
+    engine: &mut Engine,
+    project: &Knowledge,
+    question: &str,
+    adapted: bool,
+    cancel: &AtomicBool,
+) -> Result<(Box<Run>, Answer)> {
     project.check_model(engine)?;
-    let index=Index::build(&project.documents,&project.retrieval)?;
-    let mode=if adapted{Mode::Hybrid}else{Mode::Rag};
-    let (mut prompt,sources)=prepare(engine,Some(&index),project,question,mode)?;
-    let mut history=String::new();
+    let index = Index::build(&project.documents, &project.retrieval)?;
+    let mode = if adapted { Mode::Hybrid } else { Mode::Rag };
+    let (mut prompt, sources) = prepare(engine, Some(&index), project, question, mode)?;
+    let mut history = String::new();
     for turn in project.workflows.document_history.iter().rev().take(4) {
-        let next=format!("User: {}\nAssistant: {}\n{}",turn["question"].as_str().unwrap_or(""),turn["answer"]["text"].as_str().unwrap_or(""),history);
-        if engine.prompt_tokens(&format!("Earlier conversation:\n{next}\n{prompt}"))?>512{break;}history=next;
+        let next = format!(
+            "User: {}\nAssistant: {}\n{}",
+            turn["question"].as_str().unwrap_or(""),
+            turn["answer"]["text"].as_str().unwrap_or(""),
+            history
+        );
+        if engine.prompt_tokens(&format!("Earlier conversation:\n{next}\n{prompt}"))? > 512 {
+            break;
+        }
+        history = next;
     }
-    if !history.is_empty(){prompt=format!("Earlier conversation:\n{history}\n{prompt}");}
-    let result=(||{install(engine,project,mode)?;generate_answer(engine,(prompt,sources),true,cancel)})();
-    engine.use_adapter(None)?;result
+    if !history.is_empty() {
+        prompt = format!("Earlier conversation:\n{history}\n{prompt}");
+    }
+    let result = (|| {
+        install(engine, project, mode)?;
+        generate_answer(engine, (prompt, sources), true, cancel)
+    })();
+    engine.use_adapter(None)?;
+    result
 }
 
 pub fn compare(
@@ -315,16 +335,22 @@ pub(crate) fn training_pair(
         .cloned()
         .unwrap_or_else(|| "Нет данных.".into());
     if let (Some(index), Some(page)) = (index, row.page) {
-        if !sources.iter().any(|s| s.included && s.page == page && s.document == row.document) {
+        if !sources
+            .iter()
+            .any(|s| s.included && s.page == page && s.document == row.document)
+        {
             // Training labels are available here. Do not feed this supervised
             // source-selection path into baseline, validation metrics or test.
-            let mut source = index.training_source(&row.question, &target, &row.document, page)
+            let mut source = index
+                .training_source(&row.question, &target, &row.document, page)
                 .context("На размеченной странице не найден обучающий фрагмент")?;
             source.included = true;
             sources = vec![source];
             prompt = contextual(project, &row.question, &sources);
-            ensure!(engine.prompt_tokens(&prompt)? <= project.retrieval.context_tokens,
-                "Размеченный обучающий фрагмент превышает бюджет контекста");
+            ensure!(
+                engine.prompt_tokens(&prompt)? <= project.retrieval.context_tokens,
+                "Размеченный обучающий фрагмент превышает бюджет контекста"
+            );
         }
         let source = sources
             .iter()
@@ -653,12 +679,25 @@ mod tests {
     use super::*;
     #[test]
     fn abstention_prefix_cannot_hide_a_fabricated_answer() {
-        let row=Row{id:"missing".into(),group:"missing".into(),split:Split::Test,
-            question:"Battery capacity?".into(),answers:vec![],page:None,document:"manual.pdf".into()};
-        let make=|text:&str|Answer{text:text.into(),model_prompt:String::new(),sources:vec![],citations:vec![],elapsed_ms:0};
-        assert!(score(&row,make("Нет данных. [1]"),Mode::Rag).exact);
-        assert!(!score(&row,make("Нет данных, но ёмкость 4000 мАч."),Mode::Rag).exact);
-        assert!(!score(&row,make("Не указано. Наверное, 3000 мАч."),Mode::Rag).exact);
+        let row = Row {
+            id: "missing".into(),
+            group: "missing".into(),
+            split: Split::Test,
+            question: "Battery capacity?".into(),
+            answers: vec![],
+            page: None,
+            document: "manual.pdf".into(),
+        };
+        let make = |text: &str| Answer {
+            text: text.into(),
+            model_prompt: String::new(),
+            sources: vec![],
+            citations: vec![],
+            elapsed_ms: 0,
+        };
+        assert!(score(&row, make("Нет данных. [1]"), Mode::Rag).exact);
+        assert!(!score(&row, make("Нет данных, но ёмкость 4000 мАч."), Mode::Rag).exact);
+        assert!(!score(&row, make("Не указано. Наверное, 3000 мАч."), Mode::Rag).exact);
     }
     #[test]
     fn exact_match_does_not_treat_substring_as_fact() {

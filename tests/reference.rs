@@ -1,7 +1,7 @@
+use adaptml::qwen::{Capture, Config, Intervention, Model};
 use anyhow::{ensure, Result};
 use candle_core::{DType, Device, Tensor};
 use candle_nn::VarBuilder;
-use adaptml::qwen::{Capture, Config, Intervention, Model};
 use std::path::PathBuf;
 
 #[test]

@@ -91,10 +91,17 @@ fn invoke(payload: Value, before: &State) -> Result<Trace> {
         trace: Option<Trace>,
         error: Option<String>,
     }
-    let bundled = std::env::current_exe()?.parent().context("Application folder unavailable")?
+    let bundled = std::env::current_exe()?
+        .parent()
+        .context("Application folder unavailable")?
         .join("runtime/Scripts/python.exe");
-    let python = std::env::var_os("ADAPTML_PYTHON").map(std::path::PathBuf::from)
-        .unwrap_or(if bundled.is_file() { bundled } else { "python".into() });
+    let python = std::env::var_os("ADAPTML_PYTHON")
+        .map(std::path::PathBuf::from)
+        .unwrap_or(if bundled.is_file() {
+            bundled
+        } else {
+            "python".into()
+        });
     let mut command = Command::new(python);
     command
         .args(["-I", "-S", "-c", SCRIPT])

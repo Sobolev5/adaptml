@@ -1,11 +1,11 @@
 //! Real-model regression for staged progress and adapter matrix inspection.
-use anyhow::{ensure, Context, Result};
 use adaptml::{
     adaptation::{self, Output, Task},
     engine::Engine,
     training::{fingerprint, Adapter, TrainConfig, TrainingMode},
     workspace,
 };
+use anyhow::{ensure, Context, Result};
 use serde_json::json;
 use std::{cell::RefCell, path::Path, sync::atomic::AtomicBool};
 fn main() -> Result<()> {
@@ -101,7 +101,8 @@ fn main() -> Result<()> {
     ensure!(
         adapter.modules.len()
             == match mode {
-                TrainingMode::Quick | TrainingMode::Standard => engine.model.config.num_hidden_layers * 4,
+                TrainingMode::Quick | TrainingMode::Standard =>
+                    engine.model.config.num_hidden_layers * 4,
                 TrainingMode::Extended => engine.model.config.num_hidden_layers * 7,
             },
         "target count"

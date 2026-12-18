@@ -21,10 +21,19 @@ class AgentHarnessTests(unittest.TestCase):
     def test_method_selection_uses_the_shared_trainer_modes(self):
         parser = agent_harness.build_parser()
         for method, quantization in (("lora", "none"), ("qlora", "nf4")):
-            args = parser.parse_args([
-                "train", "--model", "model", "--dataset", "data.jsonl",
-                "--method", method, "--output", "output",
-            ])
+            args = parser.parse_args(
+                [
+                    "train",
+                    "--model",
+                    "model",
+                    "--dataset",
+                    "data.jsonl",
+                    "--method",
+                    method,
+                    "--output",
+                    "output",
+                ]
+            )
             with patch.object(agent_harness, "read_records", return_value=[]):
                 settings = agent_harness.dataset_settings(args)
             self.assertEqual(settings["quantization"], quantization)
@@ -35,7 +44,9 @@ class AgentHarnessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             dataset = Path(temporary) / "data.jsonl"
             dataset.write_text(json.dumps(record) + "\n", encoding="utf-8")
-            self.assertEqual(agent_harness.read_records({"dataset": str(dataset)}), [record])
+            self.assertEqual(
+                agent_harness.read_records({"dataset": str(dataset)}), [record]
+            )
 
     def test_adapter_folder_verifies_base_and_adapter_fingerprints(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -52,8 +63,12 @@ class AgentHarnessTests(unittest.TestCase):
                 "base_files": adaptml.base_files(base),
                 "adapter_sha256": adaptml.file_hash(weights),
             }
-            (adapter / "adapter.json").write_text(json.dumps(metadata), encoding="utf-8")
-            self.assertEqual(agent_harness.verify_adapter_folder(adapter, base), weights)
+            (adapter / "adapter.json").write_text(
+                json.dumps(metadata), encoding="utf-8"
+            )
+            self.assertEqual(
+                agent_harness.verify_adapter_folder(adapter, base), weights
+            )
             weights.write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "checksum"):
                 agent_harness.verify_adapter_folder(adapter, base)

@@ -154,11 +154,24 @@ impl Index {
 
     /// Supervised training may use an explicitly annotated page. Evaluation never
     /// calls this path: its retrieval must remain independent of reference answers.
-    pub fn training_source(&self, question: &str, answer: &str, document: &str, page: u32) -> Option<Source> {
-        self.search_filtered(&format!("{question} {answer}"), 1, Some((document, page))).into_iter().next()
+    pub fn training_source(
+        &self,
+        question: &str,
+        answer: &str,
+        document: &str,
+        page: u32,
+    ) -> Option<Source> {
+        self.search_filtered(&format!("{question} {answer}"), 1, Some((document, page)))
+            .into_iter()
+            .next()
     }
 
-    fn search_filtered(&self, question: &str, top_k: usize, page: Option<(&str, u32)>) -> Vec<Source> {
+    fn search_filtered(
+        &self,
+        question: &str,
+        top_k: usize,
+        page: Option<(&str, u32)>,
+    ) -> Vec<Source> {
         let query: BTreeSet<_> = keys(question).into_iter().collect();
         let weighted: Vec<_> = query
             .iter()
@@ -176,7 +189,11 @@ impl Index {
             .chunks
             .iter()
             .enumerate()
-            .filter(|(_, chunk)| page.is_none_or(|(document, page)| chunk.source.document == document && chunk.source.page == page))
+            .filter(|(_, chunk)| {
+                page.is_none_or(|(document, page)| {
+                    chunk.source.document == document && chunk.source.page == page
+                })
+            })
             .map(|(i, chunk)| {
                 let denominator = 1.2 * (0.25 + 0.75 * chunk.len as f64 / self.average_len);
                 let score = weighted
@@ -243,18 +260,39 @@ mod tests {
     use super::*;
     #[test]
     fn supervised_source_stays_on_annotated_document_and_page() {
-        let doc=Document{name:"manual.pdf".into(),sha256:"a".repeat(64),original:vec![],pages:vec![
-            super::super::Page{number:1,text:"Модель PL-CW201".into()},
-            super::super::Page{number:2,text:"Как называется модель пылесоса? Другой прибор.".into()},
-        ]};
-        let index=Index::build(&[doc],&RetrievalConfig::default()).unwrap();
-        let query="Как называется модель пылесоса?";
-        assert_eq!(index.search(query,1)[0].page,2);
-        let source=index.training_source(query,"PL-CW201","manual.pdf",1).unwrap();
-        assert_eq!(source.page,1);
+        let doc = Document {
+            name: "manual.pdf".into(),
+            sha256: "a".repeat(64),
+            original: vec![],
+            pages: vec![
+                super::super::Page {
+                    number: 1,
+                    text: "Модель PL-CW201".into(),
+                },
+                super::super::Page {
+                    number: 2,
+                    text: "Как называется модель пылесоса? Другой прибор.".into(),
+                },
+            ],
+        };
+        let index = Index::build(&[doc], &RetrievalConfig::default()).unwrap();
+        let query = "Как называется модель пылесоса?";
+        assert_eq!(index.search(query, 1)[0].page, 2);
+        let source = index
+            .training_source(query, "PL-CW201", "manual.pdf", 1)
+            .unwrap();
+        assert_eq!(source.page, 1);
         assert!(source.text.contains("PL-CW201"));
-        assert!(index.training_source(query,"PL-CW201","other.pdf",1).is_none());
-        assert!(index.training_source(query,"PL-CW201","manual.pdf",3).is_none());
-        assert_eq!(index.search(query,1)[0].page,2,"Training must not mutate inference retrieval");
+        assert!(index
+            .training_source(query, "PL-CW201", "other.pdf", 1)
+            .is_none());
+        assert!(index
+            .training_source(query, "PL-CW201", "manual.pdf", 3)
+            .is_none());
+        assert_eq!(
+            index.search(query, 1)[0].page,
+            2,
+            "Training must not mutate inference retrieval"
+        );
     }
 }

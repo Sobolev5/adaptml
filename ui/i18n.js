@@ -1,7 +1,15 @@
 "use strict";
 // Only explicitly registered interface text is translated. Model data is never scanned.
 const uiDictionary = new Map();
-function uiWords(lines){for(const line of lines.trim().split("\n")){const [en,ru]=line.split("|\t");if(ru){uiDictionary.set(en,[en,ru]);uiDictionary.set(ru,[en,ru]);}}}
+function uiWords(lines) {
+  for (const line of lines.trim().split("\n")) {
+    const [en, ru] = line.split("|\t");
+    if (ru) {
+      uiDictionary.set(en, [en, ru]);
+      uiDictionary.set(ru, [en, ru]);
+    }
+  }
+}
 uiWords(`
 Starting Python|	Запуск Python
 Loading Python libraries|	Загрузка библиотек Python
@@ -658,52 +666,219 @@ Re-run current experiment|	Повторить текущий экспериме�
 Step Layer (F10)|	Шаг по слоям (F10)
 Step Into (F11)|	Шаг внутрь (F11)
 `);
-let uiLanguage="en";try{uiLanguage=localStorage.getItem("adaptml-language")==="ru"?"ru":"en";}catch{}
-const uiBindings=new Set();
-function uiCountPages(n){if(uiLanguage!=="ru")return `${n} ${n===1?"page":"pages"}`;const d=n%10,h=n%100;return `${n} ${h>=11&&h<=14?"страниц":d===1?"страница":d>=2&&d<=4?"страницы":"страниц"}`;}
-function uiT(source){
-  const s=String(source??""),pair=uiDictionary.get(s);if(pair)return pair[uiLanguage==="ru"?1:0];
-  const generation=s.match(/^Генерация ([AB])(.*)$/);if(generation)return uiLanguage==="ru"?s:`Generation ${generation[1]}${generation[2]}`;
-  const margin=s.match(/^отрыв top-1(.*)$/);if(margin)return uiLanguage==="ru"?s:`top-1 margin${margin[1]}`;
-  const exported=s.match(/^Exported: (.*)$/);if(exported)return uiLanguage==="ru"?`Экспортировано: ${exported[1]}`:s;
-  if(s.endsWith(" →"))return uiT(s.slice(0,-2))+" →";
-  const layer=s.match(/^(?:Layer|Слой) (\d+)(.*)$/);if(layer)return `${uiLanguage==="ru"?"Слой":"Layer"} ${layer[1]}${layer[2]}`;
-  const dimensions=s.match(/^(.*) · (\d+) слоя · (\d+) координат$/);if(dimensions)return uiLanguage==="ru"?s:`${dimensions[1]} · ${dimensions[2]} layers · ${dimensions[3]} dimensions`;
-  const position=s.match(/^(Позиция|Шаг) (\d+) · (Вход|Ответ)$/);if(position)return uiLanguage==="ru"?s:`${position[1]==="Шаг"?"Step":"Position"} ${position[2]} · ${position[3]==="Вход"?"Input":"Output"}`;
-  if(uiLanguage==="ru"){
-    const counts=s.match(/^(\d+) train · (\d+) validation · (\d+) test$/);if(counts)return `${counts[1]} обучение · ${counts[2]} валидация · ${counts[3]} тест`;
-    const report=s.match(/^Evaluation (\d+) · (test|validation) · (.*?)( · previous configuration)?$/);if(report)return `Оценка ${report[1]} · ${uiT(report[2])} · ${uiT(report[3])}${report[4]?" · прежняя конфигурация":""}`;
-    if(s.startsWith("Scenarios · "))return s.replace("Scenarios","Сценарии");
-  }return s;
+let uiLanguage = "en";
+try {
+  uiLanguage = localStorage.getItem("adaptml-language") === "ru" ? "ru" : "en";
+} catch {}
+const uiBindings = new Set();
+function uiCountPages(n) {
+  if (uiLanguage !== "ru") return `${n} ${n === 1 ? "page" : "pages"}`;
+  const d = n % 10,
+    h = n % 100;
+  return `${n} ${h >= 11 && h <= 14 ? "страниц" : d === 1 ? "страница" : d >= 2 && d <= 4 ? "страницы" : "страниц"}`;
 }
-function uiLabel(el,source){let node=[...el.childNodes].find(n=>n.nodeType===3);if(!node){node=document.createTextNode("");el.prepend(node);}for(const b of uiBindings)if(b.node===node)uiBindings.delete(b);const binding={node,source:String(source??"")};uiBindings.add(binding);node.nodeValue=uiT(binding.source);return el;}
-function uiEl(tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)uiLabel(el,text);return el;}
-function uiAttr(el,attr,source){for(const b of uiBindings)if(b.node===el&&b.attr===attr)uiBindings.delete(b);uiBindings.add({node:el,attr,source});el.setAttribute(attr,uiT(source));}
-function uiSetLanguage(lang){uiLanguage=lang==="ru"?"ru":"en";try{localStorage.setItem("adaptml-language",uiLanguage);}catch{}document.documentElement.lang=uiLanguage;for(const b of uiBindings){if(!b.node.isConnected){uiBindings.delete(b);continue;}if(b.attr)b.node.setAttribute(b.attr,uiT(b.source));else b.node.nodeValue=uiT(b.source);}document.querySelectorAll("[data-language]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===uiLanguage)));uiCloseHelp();document.dispatchEvent(new CustomEvent("languagechange"));}
-const uiHelp=new Map();
-function uiHelpEntry(keys,en,ru){uiWords(en+"|\t"+ru);for(const key of keys.split("|"))uiHelp.set(key,en);}
-uiHelpEntry("Contract|Output schema|Model instructions|Save requirements","Set the response contract, then save it. A tools contract describes allowed requests; AdaptML does not execute them.","Задайте контракт ответа и сохраните его. Контракт инструментов описывает допустимые вызовы; AdaptML их не выполняет.");
-uiHelpEntry("Instructions|Automatic checks","Describe the desired response and add measurable rules. Examples teach style and decisions; manual review checks meaning beyond phrase matches. Save requirements before generating.","Опишите желаемый ответ и добавьте проверяемые правила. Примеры учат стилю и решениям; ручная проверка оценивает смысл, а не только совпадение фраз. Сохраните требования перед генерацией.");
-uiHelpEntry("Scenarios|Examples|Add scenario|Save scenario|Save as scenario","Each scenario pairs a request with a reviewed answer. Train teaches; validation guides tuning; test checks unseen requests. Keep related requests in the same split.","В каждом сценарии есть запрос и проверенный ответ. Train обучает, validation помогает настройке, test проверяет новые запросы. Связанные запросы должны быть в одной выборке.");
-uiHelpEntry("Playground|Generate|Model output","Generate one response without changing weights. Read the raw output, check the reported mismatch, then review a corrected example. Training is a separate step.","Получите один ответ без изменения весов. Посмотрите исходный ответ, разберите ошибку и проверьте исправленный пример. Обучение запускается на отдельном шаге.");
-uiHelpEntry("Evaluate|Run baseline|Run evaluation|Compare base / adapter","Run the same scenarios on both model versions. A schema pass verifies structure; expected values and manual review verify meaning. Changed requirements make older reports stale.","Запустите одинаковые сценарии для обеих версий. Схема проверяет структуру; ожидаемые значения и ручная проверка — смысл. После изменения требований старые отчёты нужно обновить.");
-uiHelpEntry("Improve|Train new adapter|Start training|Supervised fine-tuning","Add reviewed train examples first. Choose LoRA for a full-precision base or QLoRA for 4-bit NF4 base storage. Both train adapter matrices in the transformer layers. Target modules are a separate setting. Then evaluate against the base model; lower loss alone is not acceptance.","Сначала добавьте проверенные учебные примеры. Выберите LoRA для полновесной базы или QLoRA для хранения базы в 4-bit NF4. Оба метода обучают матрицы адаптера в слоях трансформера. Обучаемые модули выбираются отдельно. Затем сравните модель с исходной: снижение ошибки обучения ещё не означает готовность.");
-uiHelpEntry("Export|Workflow package|Model artifact","AML saves project state. A package includes scenarios and reports, without base weights. GGUF export is available only with an adapter and a verified model template.","AML сохраняет состояние проекта. Пакет содержит сценарии и отчёты без исходных весов. Экспорт GGUF доступен только при наличии адаптера и проверенного шаблона модели.");
-uiHelpEntry("Documents|Document library|Import document…","Import a document and inspect its extracted text. Empty text from a scanned PDF needs OCR outside AdaptML. Next, check retrieval on the Search step.","Добавьте документ и проверьте извлечённый текст. Для пустого текста сканированного PDF нужно распознавание вне AdaptML. Затем проверьте поиск на следующем шаге.");
-uiHelpEntry("Search|Search before generation|Retrieval settings","Search retrieves passages by words using BM25. Verify that the answer is present in the retrieved text before adjusting the model or training.","Поиск BM25 находит фрагменты по словам. Убедитесь, что в найденном тексте есть ответ, прежде чем менять или обучать модель.");
-uiHelpEntry("Chat|Ask|Ask the documents","The model answers using retrieved passages. Open citations and verify facts. Missing information should be acknowledged; a plausible answer is not proof.","Модель отвечает по найденным фрагментам. Откройте ссылки и проверьте факты. При нехватке информации модель должна сообщить об этом; правдоподобный ответ не доказывает правильность.");
-uiHelpEntry("Model version","Base uses the loaded weights. Adapted adds the adapter for this task. The adapted option appears only after training or importing an adapter.","Исходная версия использует загруженные веса. Версия с адаптером применяет адаптер текущей задачи. Она появляется после обучения или импорта адаптера.");
-uiHelpEntry("Correct / add to training|Review corrected example","Review the proposed answer before saving. For a held-out request, create a separate training example so the test stays independent. Then train and evaluate.","Проверьте предложенный ответ перед сохранением. Для тестового запроса создайте отдельный учебный пример, чтобы тест оставался независимым. Затем запустите обучение и оценку.");
-uiHelpEntry("Output JSON Schema|Format JSON","JSON Schema defines allowed fields, types and required values. Format JSON only indents your text; it does not repair the schema or train the model.","JSON Schema задаёт допустимые поля, типы и обязательные значения. Форматирование JSON меняет только отступы; оно не исправляет схему и не обучает модель.");
-uiHelpEntry("Epochs","Number of passes over training examples. More passes may overfit; compare validation and held-out results.","Число проходов по учебным примерам. Избыток эпох может вызвать переобучение; сравнивайте результаты валидации и независимого теста.");
-uiHelpEntry("Rank","LoRA adapter size. A larger rank adds trainable parameters and memory use; it does not guarantee better answers.","Размер LoRA-адаптера. Больший ранг добавляет обучаемые параметры и расход памяти, но не гарантирует лучшие ответы.");
-uiHelpEntry("Learning rate","Optimizer step size. Excessive values can destabilize training. Compare loss and task metrics after each run.","Размер шага оптимизатора. Слишком высокое значение может нарушить обучение. После запуска сравните ошибку и метрики задачи.");
-uiHelpEntry("Seed","Controls training randomness for repeatable comparisons with the same model, examples and settings.","Управляет случайностью обучения для повторяемых сравнений при одинаковой модели, примерах и настройках.");
-uiHelpEntry("Open a model|Local models|Browse…","Choose a model folder with config.json, tokenizer files and Safetensors weights. An AML project contains task data; model weights must be loaded separately.","Выберите папку с config.json, токенизатором и весами Safetensors. AML содержит данные задачи; веса модели загружаются отдельно.");
-uiHelpEntry("Hugging Face|Download","Enter organization/model-name. The model opens automatically once its files are downloaded. Architecture and available memory determine compatibility.","Введите organization/model-name. После скачивания модель откроется автоматически. Совместимость зависит от архитектуры и доступной памяти.");
-uiHelpEntry("AML projects|Open project…","Open a saved workflow, its documents, scenarios and adapters. Select compatible model weights separately, then load the project and model together.","Откройте сохранённую задачу, документы, сценарии и адаптеры. Отдельно выберите совместимые веса и загрузите модель вместе с проектом.");
-uiHelpEntry("Explorer|Inspector","Inspect the prompt, tokens and model activations. Select a token to inspect its layers. Workflow and Explorer share the loaded model; switching screens preserves the task.","Исследуйте промпт, токены и активации модели. Выберите токен для просмотра слоёв. Исследование и адаптация используют общую модель; переключение экранов сохраняет задачу.");
-uiHelpEntry("Run Base|Prompt","Enter a prompt and run the base model. Select output tokens to inspect activations. Compare with an edited run to measure the effect of interventions.","Введите промпт и запустите исходную модель. Выберите токены ответа для исследования активаций. Сравните с изменённым запуском, чтобы увидеть эффект вмешательств.");
+function uiT(source) {
+  const s = String(source ?? ""),
+    pair = uiDictionary.get(s);
+  if (pair) return pair[uiLanguage === "ru" ? 1 : 0];
+  const generation = s.match(/^Генерация ([AB])(.*)$/);
+  if (generation)
+    return uiLanguage === "ru"
+      ? s
+      : `Generation ${generation[1]}${generation[2]}`;
+  const margin = s.match(/^отрыв top-1(.*)$/);
+  if (margin) return uiLanguage === "ru" ? s : `top-1 margin${margin[1]}`;
+  const exported = s.match(/^Exported: (.*)$/);
+  if (exported)
+    return uiLanguage === "ru" ? `Экспортировано: ${exported[1]}` : s;
+  if (s.endsWith(" →")) return uiT(s.slice(0, -2)) + " →";
+  const layer = s.match(/^(?:Layer|Слой) (\d+)(.*)$/);
+  if (layer)
+    return `${uiLanguage === "ru" ? "Слой" : "Layer"} ${layer[1]}${layer[2]}`;
+  const dimensions = s.match(/^(.*) · (\d+) слоя · (\d+) координат$/);
+  if (dimensions)
+    return uiLanguage === "ru"
+      ? s
+      : `${dimensions[1]} · ${dimensions[2]} layers · ${dimensions[3]} dimensions`;
+  const position = s.match(/^(Позиция|Шаг) (\d+) · (Вход|Ответ)$/);
+  if (position)
+    return uiLanguage === "ru"
+      ? s
+      : `${position[1] === "Шаг" ? "Step" : "Position"} ${position[2]} · ${position[3] === "Вход" ? "Input" : "Output"}`;
+  if (uiLanguage === "ru") {
+    const counts = s.match(/^(\d+) train · (\d+) validation · (\d+) test$/);
+    if (counts)
+      return `${counts[1]} обучение · ${counts[2]} валидация · ${counts[3]} тест`;
+    const report = s.match(
+      /^Evaluation (\d+) · (test|validation) · (.*?)( · previous configuration)?$/,
+    );
+    if (report)
+      return `Оценка ${report[1]} · ${uiT(report[2])} · ${uiT(report[3])}${report[4] ? " · прежняя конфигурация" : ""}`;
+    if (s.startsWith("Scenarios · ")) return s.replace("Scenarios", "Сценарии");
+  }
+  return s;
+}
+function uiLabel(el, source) {
+  let node = [...el.childNodes].find((n) => n.nodeType === 3);
+  if (!node) {
+    node = document.createTextNode("");
+    el.prepend(node);
+  }
+  for (const b of uiBindings) if (b.node === node) uiBindings.delete(b);
+  const binding = { node, source: String(source ?? "") };
+  uiBindings.add(binding);
+  node.nodeValue = uiT(binding.source);
+  return el;
+}
+function uiEl(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) uiLabel(el, text);
+  return el;
+}
+function uiAttr(el, attr, source) {
+  for (const b of uiBindings)
+    if (b.node === el && b.attr === attr) uiBindings.delete(b);
+  uiBindings.add({ node: el, attr, source });
+  el.setAttribute(attr, uiT(source));
+}
+function uiSetLanguage(lang) {
+  uiLanguage = lang === "ru" ? "ru" : "en";
+  try {
+    localStorage.setItem("adaptml-language", uiLanguage);
+  } catch {}
+  document.documentElement.lang = uiLanguage;
+  for (const b of uiBindings) {
+    if (!b.node.isConnected) {
+      uiBindings.delete(b);
+      continue;
+    }
+    if (b.attr) b.node.setAttribute(b.attr, uiT(b.source));
+    else b.node.nodeValue = uiT(b.source);
+  }
+  document
+    .querySelectorAll("[data-language]")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.language === uiLanguage)),
+    );
+  uiCloseHelp();
+  document.dispatchEvent(new CustomEvent("languagechange"));
+}
+const uiHelp = new Map();
+function uiHelpEntry(keys, en, ru) {
+  uiWords(en + "|\t" + ru);
+  for (const key of keys.split("|")) uiHelp.set(key, en);
+}
+uiHelpEntry(
+  "Contract|Output schema|Model instructions|Save requirements",
+  "Set the response contract, then save it. A tools contract describes allowed requests; AdaptML does not execute them.",
+  "Задайте контракт ответа и сохраните его. Контракт инструментов описывает допустимые вызовы; AdaptML их не выполняет.",
+);
+uiHelpEntry(
+  "Instructions|Automatic checks",
+  "Describe the desired response and add measurable rules. Examples teach style and decisions; manual review checks meaning beyond phrase matches. Save requirements before generating.",
+  "Опишите желаемый ответ и добавьте проверяемые правила. Примеры учат стилю и решениям; ручная проверка оценивает смысл, а не только совпадение фраз. Сохраните требования перед генерацией.",
+);
+uiHelpEntry(
+  "Scenarios|Examples|Add scenario|Save scenario|Save as scenario",
+  "Each scenario pairs a request with a reviewed answer. Train teaches; validation guides tuning; test checks unseen requests. Keep related requests in the same split.",
+  "В каждом сценарии есть запрос и проверенный ответ. Train обучает, validation помогает настройке, test проверяет новые запросы. Связанные запросы должны быть в одной выборке.",
+);
+uiHelpEntry(
+  "Playground|Generate|Model output",
+  "Generate one response without changing weights. Read the raw output, check the reported mismatch, then review a corrected example. Training is a separate step.",
+  "Получите один ответ без изменения весов. Посмотрите исходный ответ, разберите ошибку и проверьте исправленный пример. Обучение запускается на отдельном шаге.",
+);
+uiHelpEntry(
+  "Evaluate|Run baseline|Run evaluation|Compare base / adapter",
+  "Run the same scenarios on both model versions. A schema pass verifies structure; expected values and manual review verify meaning. Changed requirements make older reports stale.",
+  "Запустите одинаковые сценарии для обеих версий. Схема проверяет структуру; ожидаемые значения и ручная проверка — смысл. После изменения требований старые отчёты нужно обновить.",
+);
+uiHelpEntry(
+  "Improve|Train new adapter|Start training|Supervised fine-tuning",
+  "Add reviewed train examples first. Choose LoRA for a full-precision base or QLoRA for 4-bit NF4 base storage. Both train adapter matrices in the transformer layers. Target modules are a separate setting. Then evaluate against the base model; lower loss alone is not acceptance.",
+  "Сначала добавьте проверенные учебные примеры. Выберите LoRA для полновесной базы или QLoRA для хранения базы в 4-bit NF4. Оба метода обучают матрицы адаптера в слоях трансформера. Обучаемые модули выбираются отдельно. Затем сравните модель с исходной: снижение ошибки обучения ещё не означает готовность.",
+);
+uiHelpEntry(
+  "Export|Workflow package|Model artifact",
+  "AML saves project state. A package includes scenarios and reports, without base weights. GGUF export is available only with an adapter and a verified model template.",
+  "AML сохраняет состояние проекта. Пакет содержит сценарии и отчёты без исходных весов. Экспорт GGUF доступен только при наличии адаптера и проверенного шаблона модели.",
+);
+uiHelpEntry(
+  "Documents|Document library|Import document…",
+  "Import a document and inspect its extracted text. Empty text from a scanned PDF needs OCR outside AdaptML. Next, check retrieval on the Search step.",
+  "Добавьте документ и проверьте извлечённый текст. Для пустого текста сканированного PDF нужно распознавание вне AdaptML. Затем проверьте поиск на следующем шаге.",
+);
+uiHelpEntry(
+  "Search|Search before generation|Retrieval settings",
+  "Search retrieves passages by words using BM25. Verify that the answer is present in the retrieved text before adjusting the model or training.",
+  "Поиск BM25 находит фрагменты по словам. Убедитесь, что в найденном тексте есть ответ, прежде чем менять или обучать модель.",
+);
+uiHelpEntry(
+  "Chat|Ask|Ask the documents",
+  "The model answers using retrieved passages. Open citations and verify facts. Missing information should be acknowledged; a plausible answer is not proof.",
+  "Модель отвечает по найденным фрагментам. Откройте ссылки и проверьте факты. При нехватке информации модель должна сообщить об этом; правдоподобный ответ не доказывает правильность.",
+);
+uiHelpEntry(
+  "Model version",
+  "Base uses the loaded weights. Adapted adds the adapter for this task. The adapted option appears only after training or importing an adapter.",
+  "Исходная версия использует загруженные веса. Версия с адаптером применяет адаптер текущей задачи. Она появляется после обучения или импорта адаптера.",
+);
+uiHelpEntry(
+  "Correct / add to training|Review corrected example",
+  "Review the proposed answer before saving. For a held-out request, create a separate training example so the test stays independent. Then train and evaluate.",
+  "Проверьте предложенный ответ перед сохранением. Для тестового запроса создайте отдельный учебный пример, чтобы тест оставался независимым. Затем запустите обучение и оценку.",
+);
+uiHelpEntry(
+  "Output JSON Schema|Format JSON",
+  "JSON Schema defines allowed fields, types and required values. Format JSON only indents your text; it does not repair the schema or train the model.",
+  "JSON Schema задаёт допустимые поля, типы и обязательные значения. Форматирование JSON меняет только отступы; оно не исправляет схему и не обучает модель.",
+);
+uiHelpEntry(
+  "Epochs",
+  "Number of passes over training examples. More passes may overfit; compare validation and held-out results.",
+  "Число проходов по учебным примерам. Избыток эпох может вызвать переобучение; сравнивайте результаты валидации и независимого теста.",
+);
+uiHelpEntry(
+  "Rank",
+  "LoRA adapter size. A larger rank adds trainable parameters and memory use; it does not guarantee better answers.",
+  "Размер LoRA-адаптера. Больший ранг добавляет обучаемые параметры и расход памяти, но не гарантирует лучшие ответы.",
+);
+uiHelpEntry(
+  "Learning rate",
+  "Optimizer step size. Excessive values can destabilize training. Compare loss and task metrics after each run.",
+  "Размер шага оптимизатора. Слишком высокое значение может нарушить обучение. После запуска сравните ошибку и метрики задачи.",
+);
+uiHelpEntry(
+  "Seed",
+  "Controls training randomness for repeatable comparisons with the same model, examples and settings.",
+  "Управляет случайностью обучения для повторяемых сравнений при одинаковой модели, примерах и настройках.",
+);
+uiHelpEntry(
+  "Open a model|Local models|Browse…",
+  "Choose a model folder with config.json, tokenizer files and Safetensors weights. An AML project contains task data; model weights must be loaded separately.",
+  "Выберите папку с config.json, токенизатором и весами Safetensors. AML содержит данные задачи; веса модели загружаются отдельно.",
+);
+uiHelpEntry(
+  "Hugging Face|Download",
+  "Enter organization/model-name. The model opens automatically once its files are downloaded. Architecture and available memory determine compatibility.",
+  "Введите organization/model-name. После скачивания модель откроется автоматически. Совместимость зависит от архитектуры и доступной памяти.",
+);
+uiHelpEntry(
+  "AML projects|Open project…",
+  "Open a saved workflow, its documents, scenarios and adapters. Select compatible model weights separately, then load the project and model together.",
+  "Откройте сохранённую задачу, документы, сценарии и адаптеры. Отдельно выберите совместимые веса и загрузите модель вместе с проектом.",
+);
+uiHelpEntry(
+  "Explorer|Inspector",
+  "Inspect the prompt, tokens and model activations. Select a token to inspect its layers. Workflow and Explorer share the loaded model; switching screens preserves the task.",
+  "Исследуйте промпт, токены и активации модели. Выберите токен для просмотра слоёв. Исследование и адаптация используют общую модель; переключение экранов сохраняет задачу.",
+);
+uiHelpEntry(
+  "Run Base|Prompt",
+  "Enter a prompt and run the base model. Select output tokens to inspect activations. Compare with an edited run to measure the effect of interventions.",
+  "Введите промпт и запустите исходную модель. Выберите токены ответа для исследования активаций. Сравните с изменённым запуском, чтобы увидеть эффект вмешательств.",
+);
 uiWords(`
 Running…|	Выполняется…
 Run the model and select a token|	Запустите прогон и выберите токен
@@ -813,7 +988,11 @@ Run with a breakpoint to inspect a live decoder layer.|	Запустите мо�
 uiWords(`
 Save response requirements|	Сохранить требования к ответу
 `);
-uiHelpEntry("Save response requirements","Save the response instructions and automatic text checks. Human review remains separate.","Сохранить инструкции и автоматические проверки текста. Ручная оценка смысла остаётся отдельной.");
+uiHelpEntry(
+  "Save response requirements",
+  "Save the response instructions and automatic text checks. Human review remains separate.",
+  "Сохранить инструкции и автоматические проверки текста. Ручная оценка смысла остаётся отдельной.",
+);
 uiWords(`
 Target token|	Целевой токен
 Revision|	Ревизия
@@ -822,25 +1001,162 @@ Target token ID is outside the model vocabulary.|	ID целевого токен
 Selected layer is outside the model.|	Выбранного слоя нет в модели.
 Load a research model first.|	Сначала загрузите модель с поддержкой исследования.
 `);
-let uiHelpPopup=null;
-function uiCloseHelp(){if(uiHelpPopup){uiHelpPopup.anchor?.removeAttribute("aria-describedby");uiHelpPopup.remove();uiHelpPopup=null;}}
-function uiShowHelp(anchor,source){uiCloseHelp();const box=uiEl("div",source,"ui-help-popup");box.id="ui-help-popup";box.setAttribute("role","tooltip");box.anchor=anchor;document.body.append(box);anchor.setAttribute("aria-describedby",box.id);const r=anchor.getBoundingClientRect();box.style.left=Math.max(10,Math.min(r.left,innerWidth-box.offsetWidth-12))+"px";box.style.top=Math.max(10,Math.min(r.bottom+8,innerHeight-box.offsetHeight-12))+"px";uiHelpPopup=box;}
-function uiTip(el,key,visible=false){const text=uiHelp.get(key);if(!text)return el;uiAttr(el,"title",text);if(visible){const help=document.createElement("button");help.type="button";help.className="ui-help-button";help.textContent="?";uiAttr(help,"aria-label",key);help.onmouseenter=()=>uiShowHelp(help,text);help.onfocus=()=>uiShowHelp(help,text);help.onmouseleave=()=>{if(document.activeElement!==help)uiCloseHelp();};help.onblur=uiCloseHelp;help.onclick=e=>{e.preventDefault();e.stopPropagation();uiShowHelp(help,text);};el.append(help);}return el;}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")uiCloseHelp();});document.addEventListener("pointerdown",e=>{if(!e.target.closest(".ui-help-button,.ui-help-popup"))uiCloseHelp();});
-uiHelpEntry("Activation space|Activations","Each point represents a token's activation at a model layer. PCA projects many dimensions onto a few axes; visual distance alone does not establish semantic similarity.","Каждая точка — активация токена на слое модели. PCA проецирует множество координат на несколько осей; расстояние на графике само по себе не доказывает смысловое сходство.");
-uiHelpEntry("Input tokens|Tokenize","Tokenize shows how the model divides your prompt. Inspect captures the prompt activations. Selecting a token opens its layer details.","Токенизация показывает разбиение промпта. Инспектирование вычисляет активации входа. Выберите токен для просмотра данных по слоям.");
-uiHelpEntry("Attention|Capture attention","Select a run token and a layer, then capture attention. The table shows attention weights for that query; weights alone are not a complete explanation of the answer.","Выберите токен запуска и слой, затем получите внимание. Таблица показывает веса внимания для этого запроса; они не являются полным объяснением ответа.");
-uiHelpEntry("Tensors|Open Safetensors","Open a Safetensors file to inspect tensor names, shapes and values. This viewer does not edit model weights.","Откройте Safetensors для просмотра имён тензоров, размеров и значений. Просмотр не изменяет веса модели.");
-uiHelpEntry("Comparison A/B|Results A/B|Diff","Run the base and edited versions with the same prompt. Compare tokens and activations; different generated prefixes can also cause later differences.","Запустите исходную и изменённую версии с одним промптом. Сравните токены и активации: разные начала ответов тоже вызывают дальнейшие различия.");
-uiHelpEntry("Intervention|Run with Interventions","Configure a layer and steering strength, then run B. Interventions affect activations for that run; they are not saved model fine-tuning.","Задайте слой и силу воздействия, затем запустите B. Вмешательства меняют активации этого запуска; это не дообучение весов модели.");
+let uiHelpPopup = null;
+function uiCloseHelp() {
+  if (uiHelpPopup) {
+    uiHelpPopup.anchor?.removeAttribute("aria-describedby");
+    uiHelpPopup.remove();
+    uiHelpPopup = null;
+  }
+}
+function uiShowHelp(anchor, source) {
+  uiCloseHelp();
+  const box = uiEl("div", source, "ui-help-popup");
+  box.id = "ui-help-popup";
+  box.setAttribute("role", "tooltip");
+  box.anchor = anchor;
+  document.body.append(box);
+  anchor.setAttribute("aria-describedby", box.id);
+  const r = anchor.getBoundingClientRect();
+  box.style.left =
+    Math.max(10, Math.min(r.left, innerWidth - box.offsetWidth - 12)) + "px";
+  box.style.top =
+    Math.max(10, Math.min(r.bottom + 8, innerHeight - box.offsetHeight - 12)) +
+    "px";
+  uiHelpPopup = box;
+}
+function uiTip(el, key, visible = false) {
+  const text = uiHelp.get(key);
+  if (!text) return el;
+  uiAttr(el, "title", text);
+  if (visible) {
+    const help = document.createElement("button");
+    help.type = "button";
+    help.className = "ui-help-button";
+    help.textContent = "?";
+    uiAttr(help, "aria-label", key);
+    help.onmouseenter = () => uiShowHelp(help, text);
+    help.onfocus = () => uiShowHelp(help, text);
+    help.onmouseleave = () => {
+      if (document.activeElement !== help) uiCloseHelp();
+    };
+    help.onblur = uiCloseHelp;
+    help.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      uiShowHelp(help, text);
+    };
+    el.append(help);
+  }
+  return el;
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") uiCloseHelp();
+});
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest(".ui-help-button,.ui-help-popup")) uiCloseHelp();
+});
+uiHelpEntry(
+  "Activation space|Activations",
+  "Each point represents a token's activation at a model layer. PCA projects many dimensions onto a few axes; visual distance alone does not establish semantic similarity.",
+  "Каждая точка — активация токена на слое модели. PCA проецирует множество координат на несколько осей; расстояние на графике само по себе не доказывает смысловое сходство.",
+);
+uiHelpEntry(
+  "Input tokens|Tokenize",
+  "Tokenize shows how the model divides your prompt. Inspect captures the prompt activations. Selecting a token opens its layer details.",
+  "Токенизация показывает разбиение промпта. Инспектирование вычисляет активации входа. Выберите токен для просмотра данных по слоям.",
+);
+uiHelpEntry(
+  "Attention|Capture attention",
+  "Select a run token and a layer, then capture attention. The table shows attention weights for that query; weights alone are not a complete explanation of the answer.",
+  "Выберите токен запуска и слой, затем получите внимание. Таблица показывает веса внимания для этого запроса; они не являются полным объяснением ответа.",
+);
+uiHelpEntry(
+  "Tensors|Open Safetensors",
+  "Open a Safetensors file to inspect tensor names, shapes and values. This viewer does not edit model weights.",
+  "Откройте Safetensors для просмотра имён тензоров, размеров и значений. Просмотр не изменяет веса модели.",
+);
+uiHelpEntry(
+  "Comparison A/B|Results A/B|Diff",
+  "Run the base and edited versions with the same prompt. Compare tokens and activations; different generated prefixes can also cause later differences.",
+  "Запустите исходную и изменённую версии с одним промптом. Сравните токены и активации: разные начала ответов тоже вызывают дальнейшие различия.",
+);
+uiHelpEntry(
+  "Intervention|Run with Interventions",
+  "Configure a layer and steering strength, then run B. Interventions affect activations for that run; they are not saved model fine-tuning.",
+  "Задайте слой и силу воздействия, затем запустите B. Вмешательства меняют активации этого запуска; это не дообучение весов модели.",
+);
 // Bind only initial, static chrome; dynamic user/model content is registered nowhere.
-const uiWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let uiNode;while((uiNode=uiWalker.nextNode())){if(uiNode.parentElement?.closest("script,style,svg,pre,textarea,code"))continue;const text=uiNode.nodeValue.trim();if(uiDictionary.has(text)){const before=uiNode.nodeValue.indexOf(text);uiBindings.add({node:uiNode,source: text});uiNode.nodeValue=uiT(text);}}
-for(const el of document.querySelectorAll("[title],[placeholder],[aria-label]"))for(const attr of ["title","placeholder","aria-label"]){const text=el.getAttribute(attr);if(text&&uiDictionary.has(text))uiAttr(el,attr,text);}
-const uiLanguages=document.createElement("div");uiLanguages.className="ui-languages";uiLanguages.setAttribute("role","group");uiLanguages.setAttribute("aria-label","Interface language / Язык интерфейса");for(const lang of ["ru","en"]){const b=document.createElement("button");b.type="button";b.textContent=lang.toUpperCase();b.dataset.language=lang;b.onclick=()=>{uiSetLanguage(lang);window.ipc?.postMessage(JSON.stringify({type:"ui_language",language:lang}));};uiLanguages.append(b);}document.querySelector(".window-buttons").before(uiLanguages);
+const uiWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let uiNode;
+while ((uiNode = uiWalker.nextNode())) {
+  if (uiNode.parentElement?.closest("script,style,svg,pre,textarea,code"))
+    continue;
+  const text = uiNode.nodeValue.trim();
+  if (uiDictionary.has(text)) {
+    const before = uiNode.nodeValue.indexOf(text);
+    uiBindings.add({ node: uiNode, source: text });
+    uiNode.nodeValue = uiT(text);
+  }
+}
+for (const el of document.querySelectorAll(
+  "[title],[placeholder],[aria-label]",
+))
+  for (const attr of ["title", "placeholder", "aria-label"]) {
+    const text = el.getAttribute(attr);
+    if (text && uiDictionary.has(text)) uiAttr(el, attr, text);
+  }
+const uiLanguages = document.createElement("div");
+uiLanguages.className = "ui-languages";
+uiLanguages.setAttribute("role", "group");
+uiLanguages.setAttribute("aria-label", "Interface language / Язык интерфейса");
+for (const lang of ["ru", "en"]) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = lang.toUpperCase();
+  b.dataset.language = lang;
+  b.onclick = () => {
+    uiSetLanguage(lang);
+    window.ipc?.postMessage(
+      JSON.stringify({ type: "ui_language", language: lang }),
+    );
+  };
+  uiLanguages.append(b);
+}
+document.querySelector(".window-buttons").before(uiLanguages);
 uiSetLanguage(uiLanguage);
-for(const [id,key] of [["local-heading","Local models"],["hub-heading","Hugging Face"]])uiTip(document.getElementById(id),key,true);
-for(const [id,key] of [["startup-browse","Browse…"],["startup-download","Download"],["toggle-explorer","Explorer"],["run-a","Run Base"],["run-b","Run with Interventions"],["tokenize","Tokenize"],["attention-load","Capture attention"]])uiTip(document.getElementById(id),key);
-for(const [selector,key] of [['[data-fold="prompt-content"]','Prompt'],['[data-fold="activation-content"]','Activation space'],['[data-fold="tokens-content"]','Input tokens'],['#tensors h1','Tensors'],['#compare h1','Comparison A/B'],['#attention h1','Attention']]){const el=document.querySelector(selector);if(el){if(el.tagName==="BUTTON"){const host=document.createElement("span");el.after(host);uiTip(host,key,true);}else uiTip(el,key,true);}}
+for (const [id, key] of [
+  ["local-heading", "Local models"],
+  ["hub-heading", "Hugging Face"],
+])
+  uiTip(document.getElementById(id), key, true);
+for (const [id, key] of [
+  ["startup-browse", "Browse…"],
+  ["startup-download", "Download"],
+  ["toggle-explorer", "Explorer"],
+  ["run-a", "Run Base"],
+  ["run-b", "Run with Interventions"],
+  ["tokenize", "Tokenize"],
+  ["attention-load", "Capture attention"],
+])
+  uiTip(document.getElementById(id), key);
+for (const [selector, key] of [
+  ['[data-fold="prompt-content"]', "Prompt"],
+  ['[data-fold="activation-content"]', "Activation space"],
+  ['[data-fold="tokens-content"]', "Input tokens"],
+  ["#tensors h1", "Tensors"],
+  ["#compare h1", "Comparison A/B"],
+  ["#attention h1", "Attention"],
+]) {
+  const el = document.querySelector(selector);
+  if (el) {
+    if (el.tagName === "BUTTON") {
+      const host = document.createElement("span");
+      el.after(host);
+      uiTip(host, key, true);
+    } else uiTip(el, key, true);
+  }
+}
 
 uiWords(`
 Task|	Задача
@@ -871,10 +1187,26 @@ Workflow: choose a task, prepare data, fine-tune, then examine and export.|	Work
 After saving: open Fine-tuning, then Exam and export. Saving an example alone does not train the model.|	После сохранения откройте «Дообучение», затем «Экзамен и выгрузка». Сохранение примера само по себе не обучает модель.
 `);
 
-uiHelpEntry("Task","Define the task and save its requirements before preparing examples.","Опишите задачу и сохраните требования перед подготовкой примеров.");
-uiHelpEntry("Data","Review sources and examples. Keep related requests in one split and reserve separate exam cases.","Проверьте источники и примеры. Связанные запросы храните в одном наборе, а для экзамена выделите отдельные случаи.");
-uiHelpEntry("Fine-tuning","Train an adapter on reviewed examples. Training loss does not establish task quality.","Обучите адаптер на проверенных примерах. Снижение ошибки обучения не доказывает качество ответов.");
-uiHelpEntry("Exam and export","Compare held-out answers, review meaning and export. You can try requests without changing model weights.","Сравните ответы на экзаменационные вопросы, проверьте смысл и выгрузите результат. Здесь можно пробовать запросы без изменения весов модели.");
+uiHelpEntry(
+  "Task",
+  "Define the task and save its requirements before preparing examples.",
+  "Опишите задачу и сохраните требования перед подготовкой примеров.",
+);
+uiHelpEntry(
+  "Data",
+  "Review sources and examples. Keep related requests in one split and reserve separate exam cases.",
+  "Проверьте источники и примеры. Связанные запросы храните в одном наборе, а для экзамена выделите отдельные случаи.",
+);
+uiHelpEntry(
+  "Fine-tuning",
+  "Train an adapter on reviewed examples. Training loss does not establish task quality.",
+  "Обучите адаптер на проверенных примерах. Снижение ошибки обучения не доказывает качество ответов.",
+);
+uiHelpEntry(
+  "Exam and export",
+  "Compare held-out answers, review meaning and export. You can try requests without changing model weights.",
+  "Сравните ответы на экзаменационные вопросы, проверьте смысл и выгрузите результат. Здесь можно пробовать запросы без изменения весов модели.",
+);
 
 uiWords(`
 Validation before and after training|	Валидация до и после обучения
@@ -1019,14 +1351,34 @@ Steering|	Сила воздействия
 Logit Lens|	Прогноз по слоям
 `);
 // Late dictionary entries must also bind initial HTML labels and tooltips.
-const uiBoundText = new Set([...uiBindings].filter(b=>!b.attr).map(b=>b.node));
-const uiLateWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-while((uiNode=uiLateWalker.nextNode())){
-  if(uiBoundText.has(uiNode)||uiNode.parentElement?.closest("script,style,svg,pre,textarea,code"))continue;
-  const text=uiNode.nodeValue.trim();
-  if(uiDictionary.has(text)){uiBindings.add({node:uiNode,source:text});uiNode.nodeValue=uiT(text);}
+const uiBoundText = new Set(
+  [...uiBindings].filter((b) => !b.attr).map((b) => b.node),
+);
+const uiLateWalker = document.createTreeWalker(
+  document.body,
+  NodeFilter.SHOW_TEXT,
+);
+while ((uiNode = uiLateWalker.nextNode())) {
+  if (
+    uiBoundText.has(uiNode) ||
+    uiNode.parentElement?.closest("script,style,svg,pre,textarea,code")
+  )
+    continue;
+  const text = uiNode.nodeValue.trim();
+  if (uiDictionary.has(text)) {
+    uiBindings.add({ node: uiNode, source: text });
+    uiNode.nodeValue = uiT(text);
+  }
 }
-for(const el of document.querySelectorAll("[title],[placeholder],[aria-label]"))for(const attr of ["title","placeholder","aria-label"]){
-  const text=el.getAttribute(attr);
-  if(text&&uiDictionary.has(text)&&![...uiBindings].some(b=>b.node===el&&b.attr===attr))uiAttr(el,attr,text);
-}
+for (const el of document.querySelectorAll(
+  "[title],[placeholder],[aria-label]",
+))
+  for (const attr of ["title", "placeholder", "aria-label"]) {
+    const text = el.getAttribute(attr);
+    if (
+      text &&
+      uiDictionary.has(text) &&
+      ![...uiBindings].some((b) => b.node === el && b.attr === attr)
+    )
+      uiAttr(el, attr, text);
+  }

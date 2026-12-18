@@ -400,7 +400,7 @@ impl Engine {
         }
         let model = Model::from_builder(config, weights, device)?;
         Ok(Self {
-            model_dir:dir.canonicalize()?,
+            model_dir: dir.canonicalize()?,
             model,
             tokenizer,
             eos,
@@ -436,10 +436,29 @@ impl Engine {
         format!("{prefix}{prompt}{ASSISTANT}")
     }
 
-    pub fn training_backend(&self)->Result<&str>{match self.backend.as_str(){"cpu"=>Ok("cpu"),"cuda"=>Ok("cuda:0"),s if s.starts_with("cuda:")=>Ok(s),_=>anyhow::bail!("Multilayer training currently supports CPU and CUDA")}}
-    pub fn training_sequence(&self,prompt:&str,answer:&str)->Result<(Vec<u32>,usize)>{
-        let prefix=self.chat_input(prompt);let prefix_ids=encoded(&self.tokenizer,&prefix)?;let full=encoded(&self.tokenizer,&format!("{prefix}{answer}<|im_end|>"))?;
-        let ids=full.get_ids();let start=prefix_ids.len();ensure!(start>0&&ids.starts_with(prefix_ids.get_ids())&&ids.len()>start&&ids.len()<=512&&ids.len()-start<=128,"Training example exceeds token limits or changes prompt boundary");Ok((ids.to_vec(),start))
+    pub fn training_backend(&self) -> Result<&str> {
+        match self.backend.as_str() {
+            "cpu" => Ok("cpu"),
+            "cuda" => Ok("cuda:0"),
+            s if s.starts_with("cuda:") => Ok(s),
+            _ => anyhow::bail!("Multilayer training currently supports CPU and CUDA"),
+        }
+    }
+    pub fn training_sequence(&self, prompt: &str, answer: &str) -> Result<(Vec<u32>, usize)> {
+        let prefix = self.chat_input(prompt);
+        let prefix_ids = encoded(&self.tokenizer, &prefix)?;
+        let full = encoded(&self.tokenizer, &format!("{prefix}{answer}<|im_end|>"))?;
+        let ids = full.get_ids();
+        let start = prefix_ids.len();
+        ensure!(
+            start > 0
+                && ids.starts_with(prefix_ids.get_ids())
+                && ids.len() > start
+                && ids.len() <= 512
+                && ids.len() - start <= 128,
+            "Training example exceeds token limits or changes prompt boundary"
+        );
+        Ok((ids.to_vec(), start))
     }
     pub fn training_features(
         &self,
@@ -903,9 +922,16 @@ impl Engine {
         self.tokenizer.decode(ids, true).unwrap_or_default()
     }
 
-    pub fn raw_completion(&self, run:&Run, include_stop:bool)->Result<String> {
-        let ids:Vec<_>=run.steps.iter().map(|s|s.id).filter(|id|include_stop||!self.eos.contains(id)).collect();
-        self.tokenizer.decode(&ids,false).map_err(|e|anyhow::anyhow!("Decode failed: {e}"))
+    pub fn raw_completion(&self, run: &Run, include_stop: bool) -> Result<String> {
+        let ids: Vec<_> = run
+            .steps
+            .iter()
+            .map(|s| s.id)
+            .filter(|id| include_stop || !self.eos.contains(id))
+            .collect();
+        self.tokenizer
+            .decode(&ids, false)
+            .map_err(|e| anyhow::anyhow!("Decode failed: {e}"))
     }
 
     pub fn lens(&self, layers: &Trajectory, candidates: &[u32]) -> Result<Vec<LensRow>> {

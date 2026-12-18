@@ -219,7 +219,10 @@ pub(super) fn train(
             indices.len() == values.len() && !indices.is_empty(),
             "Invalid compatibility probe"
         );
-        ensure!(logits[0].iter().all(|x| x.is_finite()), "Non-finite native adapter logits");
+        ensure!(
+            logits[0].iter().all(|x| x.is_finite()),
+            "Non-finite native adapter logits"
+        );
         if config.quantization == Quantization::None {
             for (index, value) in indices.into_iter().zip(values) {
                 ensure!(

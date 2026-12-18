@@ -39,13 +39,20 @@ fn main() {
     let command = command.as_deref().and_then(std::ffi::OsStr::to_str);
     if command == Some("--workflow-source") {
         let result = (|| -> anyhow::Result<()> {
-            let input=args.next().ok_or_else(||anyhow::anyhow!("Missing settings file"))?;
-            let output=args.next().ok_or_else(||anyhow::anyhow!("Missing Python output file"))?;
-            let settings=serde_json::from_slice(&std::fs::read(input)?)?;
-            std::fs::write(output,adaptml::python_workflow::source(&settings)?)?;
+            let input = args
+                .next()
+                .ok_or_else(|| anyhow::anyhow!("Missing settings file"))?;
+            let output = args
+                .next()
+                .ok_or_else(|| anyhow::anyhow!("Missing Python output file"))?;
+            let settings = serde_json::from_slice(&std::fs::read(input)?)?;
+            std::fs::write(output, adaptml::python_workflow::source(&settings)?)?;
             Ok(())
         })();
-        if let Err(e)=result { eprintln!("{e:#}"); std::process::exit(1); }
+        if let Err(e) = result {
+            eprintln!("{e:#}");
+            std::process::exit(1);
+        }
         return;
     }
     if matches!(

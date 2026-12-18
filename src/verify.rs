@@ -1,6 +1,6 @@
-use anyhow::{ensure, Context, Result};
 use adaptml::debugger::{Controller, Stage};
 use adaptml::engine::{self, Engine, Settings};
+use anyhow::{ensure, Context, Result};
 use std::path::Path;
 use std::sync::{atomic::AtomicBool, Arc};
 use std::time::Duration;
@@ -91,8 +91,7 @@ pub fn self_test(dir: &Path) -> Result<serde_json::Value> {
         (steer_delta - 2.0).abs() < 1e-3,
         "Steering должен вносить сдвиг с нормой 2: {steer_delta}"
     );
-    let out =
-        std::env::temp_dir().join(format!("adaptml-test-{}.safetensors", std::process::id()));
+    let out = std::env::temp_dir().join(format!("adaptml-test-{}.safetensors", std::process::id()));
     engine::export_vector(&steer, &out)?;
     let vector = std::fs::read(&out)?;
     std::fs::remove_file(out)?;

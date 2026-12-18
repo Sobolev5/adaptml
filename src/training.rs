@@ -26,40 +26,69 @@ pub struct Adapter {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct ModuleAdapter { pub name: String, pub input: usize, pub output: usize, pub a: Vec<f32>, pub b: Vec<f32> }
+pub struct ModuleAdapter {
+    pub name: String,
+    pub input: usize,
+    pub output: usize,
+    pub a: Vec<f32>,
+    pub b: Vec<f32>,
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all="snake_case")]
-pub enum TrainingMode { #[default] Standard, Extended, Quick }
+#[serde(rename_all = "snake_case")]
+pub enum TrainingMode {
+    #[default]
+    Standard,
+    Extended,
+    Quick,
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all="snake_case")]
-pub enum Quantization { #[default] None, Nf4 }
+#[serde(rename_all = "snake_case")]
+pub enum Quantization {
+    #[default]
+    None,
+    Nf4,
+}
 mod multilayer;
 
 #[cfg(test)]
 mod matrix_tests {
     use super::*;
     #[test]
-    fn configs_default_to_lora_and_reject_unknown_modes(){
-        let current:TrainConfig=serde_json::from_str(r#"{"epochs":2,"rank":4}"#).unwrap();
-        assert_eq!(current.mode,TrainingMode::Standard);
-        assert_eq!(current.quantization,Quantization::None);
-        let qlora:TrainConfig=serde_json::from_str(r#"{"quantization":"nf4"}"#).unwrap();
-        assert_eq!(qlora.quantization,Quantization::Nf4);
+    fn configs_default_to_lora_and_reject_unknown_modes() {
+        let current: TrainConfig = serde_json::from_str(r#"{"epochs":2,"rank":4}"#).unwrap();
+        assert_eq!(current.mode, TrainingMode::Standard);
+        assert_eq!(current.quantization, Quantization::None);
+        let qlora: TrainConfig = serde_json::from_str(r#"{"quantization":"nf4"}"#).unwrap();
+        assert_eq!(qlora.quantization, Quantization::Nf4);
         assert!(serde_json::from_str::<TrainConfig>(r#"{"mode":"unknown"}"#).is_err());
         assert!(serde_json::from_str::<TrainConfig>(r#"{"quantization":"unknown"}"#).is_err());
     }
     #[test]
     fn matrix_pages_match_saved_tensors_and_reject_invalid_ranges() {
-        let adapter=Adapter { modules:vec![],hidden:40,vocab:3,rank:2,alpha:2.,weights:"a".repeat(64),tokenizer:"b".repeat(64),a:(0..80).map(|i|i as f32/10.).collect(),b:vec![1.,2.,3.,4.,5.,6.],report:TrainingReport::default() };
-        let restored=Adapter::from_bytes(&adapter.bytes().unwrap()).unwrap();
-        let page=restored.matrix_page("a",64).unwrap();
-        assert_eq!(page["shape"],serde_json::json!([2,40]));
-        assert_eq!(page["data"].as_array().unwrap().len(),16);
-        assert_eq!(page["data"],serde_json::json!(adapter.a[64..]));
-        assert_eq!(restored.matrix_page("b",0).unwrap()["data"],serde_json::json!([1.,2.,3.,4.,5.,6.]));
-        assert!(restored.matrix_page("a",80).is_err());
-        assert!(restored.matrix_page("b",usize::MAX).is_err());
-        assert!(restored.matrix_page("base",0).is_err());
+        let adapter = Adapter {
+            modules: vec![],
+            hidden: 40,
+            vocab: 3,
+            rank: 2,
+            alpha: 2.,
+            weights: "a".repeat(64),
+            tokenizer: "b".repeat(64),
+            a: (0..80).map(|i| i as f32 / 10.).collect(),
+            b: vec![1., 2., 3., 4., 5., 6.],
+            report: TrainingReport::default(),
+        };
+        let restored = Adapter::from_bytes(&adapter.bytes().unwrap()).unwrap();
+        let page = restored.matrix_page("a", 64).unwrap();
+        assert_eq!(page["shape"], serde_json::json!([2, 40]));
+        assert_eq!(page["data"].as_array().unwrap().len(), 16);
+        assert_eq!(page["data"], serde_json::json!(adapter.a[64..]));
+        assert_eq!(
+            restored.matrix_page("b", 0).unwrap()["data"],
+            serde_json::json!([1., 2., 3., 4., 5., 6.])
+        );
+        assert!(restored.matrix_page("a", 80).is_err());
+        assert!(restored.matrix_page("b", usize::MAX).is_err());
+        assert!(restored.matrix_page("base", 0).is_err());
     }
 }
 
@@ -137,11 +166,25 @@ impl Adapter {
         let (values, shape) = match matrix {
             "a" => (&self.a, [self.rank, self.hidden]),
             "b" => (&self.b, [self.vocab, self.rank]),
-            _ => {let (name,side)=matrix.rsplit_once(':').context("Unknown adapter matrix")?;let m=self.modules.iter().find(|m|m.name==name).context("Unknown adapter module")?;match side {"a"=>(&m.a,[self.rank,m.input]),"b"=>(&m.b,[m.output,self.rank]),_=>anyhow::bail!("Unknown matrix side")}},
+            _ => {
+                let (name, side) = matrix.rsplit_once(':').context("Unknown adapter matrix")?;
+                let m = self
+                    .modules
+                    .iter()
+                    .find(|m| m.name == name)
+                    .context("Unknown adapter module")?;
+                match side {
+                    "a" => (&m.a, [self.rank, m.input]),
+                    "b" => (&m.b, [m.output, self.rank]),
+                    _ => anyhow::bail!("Unknown matrix side"),
+                }
+            }
         };
         ensure!(offset < values.len(), "Matrix offset out of range");
         let end = offset.saturating_add(64).min(values.len());
-        Ok(serde_json::json!({"matrix":matrix,"shape":shape,"dtype":"F32","offset":offset,"total":values.len(),"data":&values[offset..end],"fingerprint":fingerprint(self)?,"scale":self.alpha/self.rank as f32}))
+        Ok(
+            serde_json::json!({"matrix":matrix,"shape":shape,"dtype":"F32","offset":offset,"total":values.len(),"data":&values[offset..end],"fingerprint":fingerprint(self)?,"scale":self.alpha/self.rank as f32}),
+        )
     }
 
     pub fn validate(&self) -> Result<()> {
@@ -161,24 +204,74 @@ impl Adapter {
             self.weights.len() == 64 && self.tokenizer.len() == 64,
             "Некорректная идентичность адаптера"
         );
-        ensure!(self.modules.len()<=1024,"Too many LoRA modules");
-        let mut names=std::collections::HashSet::new();
+        ensure!(self.modules.len() <= 1024, "Too many LoRA modules");
+        let mut names = std::collections::HashSet::new();
         for m in &self.modules {
-            let parts:Vec<_>=m.name.split('.').collect();
-            ensure!(parts.len()==5&&parts[0]=="model"&&parts[1]=="layers"&&parts[2].parse::<usize>().is_ok()&&matches!((parts[3],parts[4]),("self_attn","q_proj"|"k_proj"|"v_proj"|"o_proj")|("mlp","gate_proj"|"up_proj"|"down_proj")),"Unsupported LoRA target");
-            ensure!(names.insert(&m.name)&&(1..=32768).contains(&m.input)&&(1..=32768).contains(&m.output)&&m.a.len()==self.rank*m.input&&m.b.len()==m.output*self.rank&&m.a.iter().chain(&m.b).all(|v|v.is_finite()),"Invalid LoRA module");
+            let parts: Vec<_> = m.name.split('.').collect();
+            ensure!(
+                parts.len() == 5
+                    && parts[0] == "model"
+                    && parts[1] == "layers"
+                    && parts[2].parse::<usize>().is_ok()
+                    && matches!(
+                        (parts[3], parts[4]),
+                        ("self_attn", "q_proj" | "k_proj" | "v_proj" | "o_proj")
+                            | ("mlp", "gate_proj" | "up_proj" | "down_proj")
+                    ),
+                "Unsupported LoRA target"
+            );
+            ensure!(
+                names.insert(&m.name)
+                    && (1..=32768).contains(&m.input)
+                    && (1..=32768).contains(&m.output)
+                    && m.a.len() == self.rank * m.input
+                    && m.b.len() == m.output * self.rank
+                    && m.a.iter().chain(&m.b).all(|v| v.is_finite()),
+                "Invalid LoRA module"
+            );
         }
         Ok(())
     }
-    pub fn matrix_names(&self)->Vec<(String,String)>{if self.modules.is_empty(){vec![("a".into(),"lm_head.lora_A".into()),("b".into(),"lm_head.lora_B".into())]}else{self.modules.iter().flat_map(|m|["a","b"].map(|side|(format!("{}:{side}",m.name),format!("{}.lora_{}",m.name,side.to_uppercase())))).collect()}}
-    pub fn target(&self)->&str{if self.modules.is_empty(){"lm_head"}else if self.modules.iter().any(|m|m.name.contains(".mlp.")){"attention + MLP"}else{"attention"}}
+    pub fn matrix_names(&self) -> Vec<(String, String)> {
+        if self.modules.is_empty() {
+            vec![
+                ("a".into(), "lm_head.lora_A".into()),
+                ("b".into(), "lm_head.lora_B".into()),
+            ]
+        } else {
+            self.modules
+                .iter()
+                .flat_map(|m| {
+                    ["a", "b"].map(|side| {
+                        (
+                            format!("{}:{side}", m.name),
+                            format!("{}.lora_{}", m.name, side.to_uppercase()),
+                        )
+                    })
+                })
+                .collect()
+        }
+    }
+    pub fn target(&self) -> &str {
+        if self.modules.is_empty() {
+            "lm_head"
+        } else if self.modules.iter().any(|m| m.name.contains(".mlp.")) {
+            "attention + MLP"
+        } else {
+            "attention"
+        }
+    }
     pub fn bytes(&self) -> Result<Vec<u8>> {
         self.validate()?;
         let a: Vec<_> = self.a.iter().flat_map(|x| x.to_le_bytes()).collect();
         let b: Vec<_> = self.b.iter().flat_map(|x| x.to_le_bytes()).collect();
         let descriptor = Descriptor {
-            version: if self.modules.is_empty(){1}else{2},
-            modules: self.modules.iter().map(|m|(m.name.clone(),m.input,m.output)).collect(),
+            version: if self.modules.is_empty() { 1 } else { 2 },
+            modules: self
+                .modules
+                .iter()
+                .map(|m| (m.name.clone(), m.input, m.output))
+                .collect(),
             hidden: self.hidden,
             vocab: self.vocab,
             rank: self.rank,
@@ -191,10 +284,32 @@ impl Adapter {
             "adaptml.lm_head_lora".to_owned(),
             serde_json::to_string(&descriptor)?,
         )]);
-        let mut buffers=vec![("lm_head.lora_A".to_owned(),vec![self.rank,self.hidden],a),("lm_head.lora_B".to_owned(),vec![self.vocab,self.rank],b)];
-        for m in &self.modules { for (suffix,shape,values) in [("lora_A",vec![self.rank,m.input],&m.a),("lora_B",vec![m.output,self.rank],&m.b)] { buffers.push((format!("{}.{suffix}",m.name),shape,values.iter().flat_map(|x|x.to_le_bytes()).collect())); } }
-        let views=buffers.iter().map(|(name,shape,data)|Ok((name.as_str(),TensorView::new(Dtype::F32,shape.clone(),data)?))).collect::<Result<Vec<_>>>()?;
-        Ok(serialize(views,&Some(meta))?)
+        let mut buffers = vec![
+            ("lm_head.lora_A".to_owned(), vec![self.rank, self.hidden], a),
+            ("lm_head.lora_B".to_owned(), vec![self.vocab, self.rank], b),
+        ];
+        for m in &self.modules {
+            for (suffix, shape, values) in [
+                ("lora_A", vec![self.rank, m.input], &m.a),
+                ("lora_B", vec![m.output, self.rank], &m.b),
+            ] {
+                buffers.push((
+                    format!("{}.{suffix}", m.name),
+                    shape,
+                    values.iter().flat_map(|x| x.to_le_bytes()).collect(),
+                ));
+            }
+        }
+        let views = buffers
+            .iter()
+            .map(|(name, shape, data)| {
+                Ok((
+                    name.as_str(),
+                    TensorView::new(Dtype::F32, shape.clone(), data)?,
+                ))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok(serialize(views, &Some(meta))?)
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
@@ -207,7 +322,10 @@ impl Adapter {
                 .and_then(|m| m.get("adaptml.lm_head_lora"))
                 .context("Ожидается LoRA-адаптер AdaptML")?,
         )?;
-        ensure!(matches!(d.version,1|2), "Неподдерживаемая версия адаптера");
+        ensure!(
+            matches!(d.version, 1 | 2),
+            "Неподдерживаемая версия адаптера"
+        );
         let tensors = SafeTensors::deserialize(bytes)?;
         let read = |name: &str, shape: [usize; 2]| -> Result<Vec<f32>> {
             let v = tensors.tensor(name)?;
@@ -220,7 +338,19 @@ impl Adapter {
                 .map(|p| f32::from_le_bytes([p[0], p[1], p[2], p[3]]))
                 .collect())
         };
-        let modules=d.modules.iter().map(|(name,input,output)|Ok(ModuleAdapter{name:name.clone(),input:*input,output:*output,a:read(&format!("{name}.lora_A"),[d.rank,*input])?,b:read(&format!("{name}.lora_B"),[*output,d.rank])?})).collect::<Result<Vec<_>>>()?;
+        let modules = d
+            .modules
+            .iter()
+            .map(|(name, input, output)| {
+                Ok(ModuleAdapter {
+                    name: name.clone(),
+                    input: *input,
+                    output: *output,
+                    a: read(&format!("{name}.lora_A"), [d.rank, *input])?,
+                    b: read(&format!("{name}.lora_B"), [*output, d.rank])?,
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
         let adapter = Self {
             modules,
             hidden: d.hidden,
@@ -322,7 +452,9 @@ pub fn fingerprint(adapter: &Adapter) -> Result<String> {
     for value in adapter.a.iter().chain(&adapter.b) {
         bytes.extend(value.to_le_bytes());
     }
-    if !adapter.modules.is_empty(){bytes.extend(serde_json::to_vec(&adapter.modules)?);}
+    if !adapter.modules.is_empty() {
+        bytes.extend(serde_json::to_vec(&adapter.modules)?);
+    }
     Ok(knowledge::digest(&bytes))
 }
 
@@ -331,7 +463,7 @@ mod identity_tests {
     use super::*;
     fn adapter() -> Adapter {
         Adapter {
-            modules:vec![],
+            modules: vec![],
             hidden: 2,
             vocab: 3,
             rank: 1,
@@ -377,7 +509,7 @@ mod identity_tests {
     #[test]
     fn fingerprint_tracks_inference_not_report() {
         let mut a = Adapter {
-            modules:vec![],
+            modules: vec![],
             hidden: 2,
             vocab: 3,
             rank: 1,

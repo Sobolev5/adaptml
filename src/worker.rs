@@ -9,7 +9,11 @@ use std::sync::{atomic::AtomicBool, mpsc, Arc};
 
 pub enum Command {
     PythonWorkflow(String),
-    DocumentAsk {project: Box<Knowledge>, question: String, adapted: bool},
+    DocumentAsk {
+        project: Box<Knowledge>,
+        question: String,
+        adapted: bool,
+    },
     Adaptation(crate::adaptation::Task),
     ToolStudio(crate::tool_studio::Task),
     Runtime(serde_json::Value),
@@ -150,31 +154,67 @@ pub fn start(
                 let result: Result<Event> = (|| {
                     let cmd = match cmd {
                         Command::PythonWorkflow(source) => {
-                            crate::python_workflow::run(source, &cancel, |line| notify(Event::PythonLine(line)))?;
+                            crate::python_workflow::run(source, &cancel, |line| {
+                                notify(Event::PythonLine(line))
+                            })?;
                             return Ok(Event::PythonFinished);
                         }
-                        Command::DocumentAsk{project,question,adapted} => {
-                            let model=engine.as_mut().context("Load a research model")?;
-                            let (run,answer)=evaluation::chat(model,&project,&question,adapted,&cancel)?;
-                            return Ok(Event::DocumentAnswer(question,answer,run));
+                        Command::DocumentAsk {
+                            project,
+                            question,
+                            adapted,
+                        } => {
+                            let model = engine.as_mut().context("Load a research model")?;
+                            let (run, answer) =
+                                evaluation::chat(model, &project, &question, adapted, &cancel)?;
+                            return Ok(Event::DocumentAnswer(question, answer, run));
                         }
                         Command::Adaptation(task) => {
-                            let model=engine.as_mut().context("Load a native research model before adapting")?;
-                            let result=crate::adaptation::perform_with_progress(task,model,&cancel,|stage,done,total|notify(Event::KnowledgeProgress(stage.into(),done,total)));
+                            let model = engine
+                                .as_mut()
+                                .context("Load a native research model before adapting")?;
+                            let result = crate::adaptation::perform_with_progress(
+                                task,
+                                model,
+                                &cancel,
+                                |stage, done, total| {
+                                    notify(Event::KnowledgeProgress(stage.into(), done, total))
+                                },
+                            );
                             model.use_adapter(None)?;
                             return Ok(Event::Adaptation(result?));
                         }
                         Command::ToolStudio(task) => {
-                            let result=crate::tool_studio::perform(task,engine.as_mut(),&cancel,|done,total|notify(Event::KnowledgeProgress("Tool Studio".into(),done,total)));
-                            if let Some(model)=engine.as_mut(){model.use_adapter(None)?;}
+                            let result = crate::tool_studio::perform(
+                                task,
+                                engine.as_mut(),
+                                &cancel,
+                                |done, total| {
+                                    notify(Event::KnowledgeProgress(
+                                        "Tool Studio".into(),
+                                        done,
+                                        total,
+                                    ))
+                                },
+                            );
+                            if let Some(model) = engine.as_mut() {
+                                model.use_adapter(None)?;
+                            }
                             return Ok(Event::ToolStudio(result?));
                         }
                         Command::Runtime(payload) => {
                             let operation = payload["operation"].as_str().unwrap_or("").to_owned();
 
-                            if runtime.is_none() { runtime = Some(crate::model_runtime::Runtime::start()?); }
-                            let value = runtime.as_mut().unwrap().request(payload, &cancel, |p| notify(Event::RuntimeProgress(p)))?;
-                            if operation == "load" { engine = None; }
+                            if runtime.is_none() {
+                                runtime = Some(crate::model_runtime::Runtime::start()?);
+                            }
+                            let value =
+                                runtime.as_mut().unwrap().request(payload, &cancel, |p| {
+                                    notify(Event::RuntimeProgress(p))
+                                })?;
+                            if operation == "load" {
+                                engine = None;
+                            }
                             return Ok(Event::RuntimeResult(operation, value));
                         }
                         Command::Load(dir, device) => {
@@ -216,7 +256,7 @@ pub fn start(
                         Command::Load(..)
                         | Command::ToolStudio(_)
                         | Command::Adaptation(_)
-                        | Command::DocumentAsk{..}
+                        | Command::DocumentAsk { .. }
                         | Command::PythonWorkflow(_)
                         | Command::Runtime(_)
                         | Command::KnowledgeTemplate

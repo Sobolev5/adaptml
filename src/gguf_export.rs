@@ -53,7 +53,9 @@ fn template_path(t: &Template, directory: &Path) -> Option<std::path::PathBuf> {
     let mut candidates = vec![directory.join("gguf").join(t.file)];
     // Search only the application's model library, never arbitrary GGUF files.
     for item in crate::model_runtime::local_models() {
-        if let Some(path) = item["path"].as_str() { candidates.push(Path::new(path).join("gguf").join(t.file)); }
+        if let Some(path) = item["path"].as_str() {
+            candidates.push(Path::new(path).join("gguf").join(t.file));
+        }
     }
     candidates.into_iter().find(|p| p.is_file())
 }
@@ -96,7 +98,8 @@ pub fn export(
             .is_some_and(|e| e.eq_ignore_ascii_case("gguf")),
         "Укажите файл с расширением .gguf"
     );
-    let source = template_path(t, directory).context("No compatible GGUF template in the model library")?;
+    let source =
+        template_path(t, directory).context("No compatible GGUF template in the model library")?;
     let mut file = BufReader::new(
         File::open(&source).with_context(|| format!("Нужен шаблон {}", source.display()))?,
     );
@@ -146,14 +149,35 @@ pub fn export(
     // matrix even for tied checkpoints, so input embeddings stay frozen.
     let merged = engine.model.merged_head(adapter)?;
     let output_head = QTensor::quantize(&merged, GgmlDType::F16)?;
-    let mut overrides=std::collections::HashMap::new();
+    let mut overrides = std::collections::HashMap::new();
     for module in &adapter.modules {
-        let parts:Vec<_>=module.name.split('.').collect();
-        let suffix=match parts[4]{"q_proj"=>"attn_q","k_proj"=>"attn_k","v_proj"=>"attn_v","o_proj"=>"attn_output","gate_proj"=>"ffn_gate","up_proj"=>"ffn_up","down_proj"=>"ffn_down",_=>anyhow::bail!("Unsupported export module")};
-        let name=format!("blk.{}.{}.weight",parts[2],suffix);
-        let info=content.tensor_infos.get(&name).context("GGUF target missing")?;
-        ensure!(info.shape.dims()==[module.output,module.input],"GGUF module shape mismatch");
-        overrides.insert(name,QTensor::quantize(&engine.model.merged_module(adapter,module)?,GgmlDType::F16)?);
+        let parts: Vec<_> = module.name.split('.').collect();
+        let suffix = match parts[4] {
+            "q_proj" => "attn_q",
+            "k_proj" => "attn_k",
+            "v_proj" => "attn_v",
+            "o_proj" => "attn_output",
+            "gate_proj" => "ffn_gate",
+            "up_proj" => "ffn_up",
+            "down_proj" => "ffn_down",
+            _ => anyhow::bail!("Unsupported export module"),
+        };
+        let name = format!("blk.{}.{}.weight", parts[2], suffix);
+        let info = content
+            .tensor_infos
+            .get(&name)
+            .context("GGUF target missing")?;
+        ensure!(
+            info.shape.dims() == [module.output, module.input],
+            "GGUF module shape mismatch"
+        );
+        overrides.insert(
+            name,
+            QTensor::quantize(
+                &engine.model.merged_module(adapter, module)?,
+                GgmlDType::F16,
+            )?,
+        );
     }
     let mut names: Vec<_> = content
         .tensor_infos
@@ -167,7 +191,11 @@ pub fn export(
         active(cancel)?;
         tensors.push((
             name.as_str(),
-            if let Some(tensor)=overrides.remove(name.as_str()){tensor}else{content.tensor(&mut file, name, &Device::Cpu)?},
+            if let Some(tensor) = overrides.remove(name.as_str()) {
+                tensor
+            } else {
+                content.tensor(&mut file, name, &Device::Cpu)?
+            },
         ));
         if i % 16 == 0 || i + 1 == total {
             progress("GGUF tensors", i + 1, total);

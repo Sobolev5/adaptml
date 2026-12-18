@@ -113,20 +113,32 @@ impl Document {
 // Some PDF text streams put a discretionary line-wrap hyphen on its own line.
 // Repair only that narrow pattern; inline hyphens, bullets and numbers survive.
 fn normalize_pdf_wraps(text: &str) -> String {
-    let text=text.replace('\u{00ad}', "");
-    let lines:Vec<_>=text.lines().collect();
-    let mut out=String::new();
-    let mut i=0;
-    while i<lines.len() {
-        if lines[i].trim()=="-" && i+1<lines.len()
-            && out.trim_end().chars().next_back().is_some_and(char::is_lowercase)
-            && lines[i+1].trim_start().chars().next().is_some_and(char::is_lowercase) {
+    let text = text.replace('\u{00ad}', "");
+    let lines: Vec<_> = text.lines().collect();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < lines.len() {
+        if lines[i].trim() == "-"
+            && i + 1 < lines.len()
+            && out
+                .trim_end()
+                .chars()
+                .next_back()
+                .is_some_and(char::is_lowercase)
+            && lines[i + 1]
+                .trim_start()
+                .chars()
+                .next()
+                .is_some_and(char::is_lowercase)
+        {
             out.truncate(out.trim_end().len());
-            out.push_str(lines[i+1].trim_start());
+            out.push_str(lines[i + 1].trim_start());
             out.push('\n');
-            i+=2;
+            i += 2;
         } else {
-            out.push_str(lines[i]);out.push('\n');i+=1;
+            out.push_str(lines[i]);
+            out.push('\n');
+            i += 1;
         }
     }
     out.trim().to_owned()
@@ -250,7 +262,8 @@ impl Dataset {
             ensure!(
                 questions.insert(clean, row.id.as_str()).is_none(),
                 "Повтор вопроса у {}: {}",
-                row.id, row.question
+                row.id,
+                row.question
             );
         }
         let features: Vec<_> = self
@@ -275,7 +288,12 @@ impl Dataset {
                 ensure!(
                     100 * overlap < 92 * (a.len() + b.len() - overlap),
                     "Похожие вопросы в разных выборках: строка {} ({}): {:?}; строка {} ({}): {:?}",
-                    i+1, left.id, left.question, j+1, self.rows[j].id, self.rows[j].question
+                    i + 1,
+                    left.id,
+                    left.question,
+                    j + 1,
+                    self.rows[j].id,
+                    self.rows[j].question
                 );
             }
         }
@@ -434,7 +452,9 @@ impl Knowledge {
 
     pub fn validate(&self) -> Result<()> {
         self.workflows.validate()?;
-        if let Some(studio)=&self.tool_studio {studio.validate()?;}
+        if let Some(studio) = &self.tool_studio {
+            studio.validate()?;
+        }
         ensure!(
             !self.name.trim().is_empty() && self.name.len() <= 180 && self.goal.len() <= 1800,
             "Имя или цель превышают допустимый размер"
@@ -524,9 +544,17 @@ mod tests {
     use super::*;
     #[test]
     fn pdf_wraps_preserve_numbers_and_real_hyphens() {
-        assert_eq!(normalize_pdf_wraps("пыле \n-\nсос и устрой\u{00ad}ство"),"пылесос и устройство");
-        for text in ["700 мл\n-\n750 мл", "Список\n-\nОчистить фильтр", "контейнер-пылесборник", "220–240 В"] {
-            assert_eq!(normalize_pdf_wraps(text),text);
+        assert_eq!(
+            normalize_pdf_wraps("пыле \n-\nсос и устрой\u{00ad}ство"),
+            "пылесос и устройство"
+        );
+        for text in [
+            "700 мл\n-\n750 мл",
+            "Список\n-\nОчистить фильтр",
+            "контейнер-пылесборник",
+            "220–240 В",
+        ] {
+            assert_eq!(normalize_pdf_wraps(text), text);
         }
     }
     #[test]

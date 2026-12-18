@@ -3,6 +3,7 @@
 Runs entirely with local files, the AdaptML training pipeline, and a local
 Transformers model. No remote code, Hub downloads, or external services.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -25,7 +26,8 @@ import lora_train
 import workflow_dataset
 
 workflow_dataset.emit = lambda stage, *args: print(
-    json.dumps({"stage": stage}), flush=True,
+    json.dumps({"stage": stage}),
+    flush=True,
 )
 
 
@@ -35,7 +37,9 @@ def device_name(requested: str) -> str:
     if requested == "auto":
         return "cuda" if torch.cuda.is_available() else "cpu"
     if requested.startswith("cuda") and not torch.cuda.is_available():
-        raise RuntimeError("CUDA was requested but is unavailable in this Python runtime")
+        raise RuntimeError(
+            "CUDA was requested but is unavailable in this Python runtime"
+        )
     return requested
 
 
@@ -84,12 +88,16 @@ def load_model(model_path: Path, device: str):
     from transformers import AutoModelForCausalLM
     import torch
 
-    return AutoModelForCausalLM.from_pretrained(
-        model_path,
-        local_files_only=True,
-        trust_remote_code=False,
-        dtype=torch.float32,
-    ).to(device).eval()
+    return (
+        AutoModelForCausalLM.from_pretrained(
+            model_path,
+            local_files_only=True,
+            trust_remote_code=False,
+            dtype=torch.float32,
+        )
+        .to(device)
+        .eval()
+    )
 
 
 def generate_text(
@@ -102,9 +110,13 @@ def generate_text(
     import torch
 
     rendered = tokenizer.apply_chat_template(
-        messages, tokenize=False, add_generation_prompt=True,
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
     )
-    inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False).to(device)
+    inputs = tokenizer(rendered, return_tensors="pt", add_special_tokens=False).to(
+        device
+    )
     with torch.inference_mode():
         output = model.generate(
             **inputs,
@@ -117,7 +129,8 @@ def generate_text(
             ),
         )
     return tokenizer.decode(
-        output[0, inputs.input_ids.shape[1]:], skip_special_tokens=True,
+        output[0, inputs.input_ids.shape[1] :],
+        skip_special_tokens=True,
     ).strip()
 
 
@@ -141,14 +154,16 @@ def evaluate(
             continue
         context, expected = example_context(record, settings)
         generated = generate_text(model, tokenizer, context, device, max_new_tokens)
-        cases.append({
-            "id": record.get("id"),
-            "messages": context,
-            "expected": expected,
-            "generated": generated,
-            "exact": generated == expected,
-            "json_match": json_match(generated, expected),
-        })
+        cases.append(
+            {
+                "id": record.get("id"),
+                "messages": context,
+                "expected": expected,
+                "generated": generated,
+                "exact": generated == expected,
+                "json_match": json_match(generated, expected),
+            }
+        )
     json_cases = [case for case in cases if case["json_match"] is not None]
     result = {
         "test_exact_matches": sum(case["exact"] for case in cases),
@@ -193,7 +208,9 @@ def train_command(args) -> None:
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(
-        model_path, local_files_only=True, trust_remote_code=False,
+        model_path,
+        local_files_only=True,
+        trust_remote_code=False,
     )
     rows, dataset_sha256 = workflow_dataset.prepare(settings, tokenizer)
     records = read_records(settings)
@@ -241,23 +258,38 @@ def train_command(args) -> None:
     }
     if not args.skip_base:
         report["results"]["base"] = evaluate(
-            model_path, tokenizer, records, settings, device, args.max_new_tokens,
+            model_path,
+            tokenizer,
+            records,
+            settings,
+            device,
+            args.max_new_tokens,
         )
 
-    lora_train.train({
-        "model": str(model_path),
-        "rows": rows,
-        "device": device,
-        "estimated_bytes": 0,
-        "output": str(adapter),
-        "report": str(training_report),
-        "config": config,
-    })
+    lora_train.train(
+        {
+            "model": str(model_path),
+            "rows": rows,
+            "device": device,
+            "estimated_bytes": 0,
+            "output": str(adapter),
+            "report": str(training_report),
+            "config": config,
+        }
+    )
     metrics = json.loads(training_report.read_text(encoding="utf-8"))
     report["results"]["adapter"] = {"training": metrics}
-    report["results"]["adapter"].update(evaluate(
-        model_path, tokenizer, records, settings, device, args.max_new_tokens, adapter,
-    ))
+    report["results"]["adapter"].update(
+        evaluate(
+            model_path,
+            tokenizer,
+            records,
+            settings,
+            device,
+            args.max_new_tokens,
+            adapter,
+        )
+    )
 
     metadata = {
         "format": "adaptml-adapter-v1",
@@ -268,7 +300,8 @@ def train_command(args) -> None:
         "adapter_sha256": adaptml.file_hash(adapter),
     }
     (output / "adapter.json").write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     shutil.copytree(
         TOOLS / "adaptml",
@@ -277,7 +310,8 @@ def train_command(args) -> None:
     )
     report_path = output / "results.json"
     report_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
     summary = {
         "output": str(output),
@@ -296,15 +330,23 @@ def generate_command(args) -> None:
     model_path = args.model.resolve()
     device = device_name(args.device)
     tokenizer = AutoTokenizer.from_pretrained(
-        model_path, local_files_only=True, trust_remote_code=False,
+        model_path,
+        local_files_only=True,
+        trust_remote_code=False,
     )
     model = load_model(model_path, device)
     if args.adapter:
         adapter = args.adapter.resolve()
-        weights = verify_adapter_folder(adapter, model_path) if adapter.is_dir() else adapter
+        weights = (
+            verify_adapter_folder(adapter, model_path) if adapter.is_dir() else adapter
+        )
         adaptml.apply_weights(model, load_file(weights))
     if args.messages:
-        source = sys.stdin.read() if args.messages == "-" else Path(args.messages).read_text(encoding="utf-8")
+        source = (
+            sys.stdin.read()
+            if args.messages == "-"
+            else Path(args.messages).read_text(encoding="utf-8")
+        )
         messages = json.loads(source)
     else:
         messages = []
@@ -315,8 +357,12 @@ def generate_command(args) -> None:
 
 
 def add_shared_model_arguments(parser) -> None:
-    parser.add_argument("--model", type=Path, required=True, help="Local Transformers model directory")
-    parser.add_argument("--device", default="auto", help="auto, cpu, cuda, or another Torch device")
+    parser.add_argument(
+        "--model", type=Path, required=True, help="Local Transformers model directory"
+    )
+    parser.add_argument(
+        "--device", default="auto", help="auto, cpu, cuda, or another Torch device"
+    )
     parser.add_argument("--max-new-tokens", type=int, default=64)
 
 
@@ -324,12 +370,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    train = commands.add_parser("train", help="Train and evaluate a local LoRA or QLoRA adapter")
+    train = commands.add_parser(
+        "train", help="Train and evaluate a local LoRA or QLoRA adapter"
+    )
     add_shared_model_arguments(train)
-    train.add_argument("--dataset", type=Path, required=True, help="Local JSONL, ZIP, or AML dataset")
+    train.add_argument(
+        "--dataset", type=Path, required=True, help="Local JSONL, ZIP, or AML dataset"
+    )
     train.add_argument("--method", choices=("lora", "qlora"), required=True)
-    train.add_argument("--output", type=Path, required=True, help="New adapter output directory")
-    train.add_argument("--targets", choices=("standard", "extended"), default="standard")
+    train.add_argument(
+        "--output", type=Path, required=True, help="New adapter output directory"
+    )
+    train.add_argument(
+        "--targets", choices=("standard", "extended"), default="standard"
+    )
     train.add_argument("--rank", type=int, default=8)
     train.add_argument("--epochs", type=int, default=8)
     train.add_argument("--learning-rate", type=float, default=0.001)
@@ -342,15 +396,27 @@ def build_parser() -> argparse.ArgumentParser:
     train.add_argument("--question", default="question")
     train.add_argument("--answer", default="answer")
     train.add_argument("--scenario", default="exact")
-    train.add_argument("--skip-base", action="store_true", help="Skip base generation and evaluate only the adapter")
+    train.add_argument(
+        "--skip-base",
+        action="store_true",
+        help="Skip base generation and evaluate only the adapter",
+    )
     train.set_defaults(handler=train_command)
 
-    generate = commands.add_parser("generate", help="Run deterministic local generation")
+    generate = commands.add_parser(
+        "generate", help="Run deterministic local generation"
+    )
     add_shared_model_arguments(generate)
-    generate.add_argument("--adapter", type=Path, help="Adapter directory with adapter.json, or a .safetensors file")
+    generate.add_argument(
+        "--adapter",
+        type=Path,
+        help="Adapter directory with adapter.json, or a .safetensors file",
+    )
     source = generate.add_mutually_exclusive_group(required=True)
     source.add_argument("--prompt", help="One user prompt")
-    source.add_argument("--messages", help="JSON messages file, or - to read JSON from stdin")
+    source.add_argument(
+        "--messages", help="JSON messages file, or - to read JSON from stdin"
+    )
     generate.add_argument("--system", help="Optional system message used with --prompt")
     generate.set_defaults(handler=generate_command)
     return parser

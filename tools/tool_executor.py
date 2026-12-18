@@ -1,4 +1,5 @@
 """Static discovery and explicit execution for AdaptML tools. Not an OS sandbox."""
+
 import ast
 import contextlib
 import io
@@ -16,15 +17,26 @@ def inspect_source(source):
     for node in tree.body:
         if not isinstance(node, ast.FunctionDef) or node.name.startswith("_"):
             continue
-        if node.decorator_list or node.args.vararg or node.args.kwarg or node.args.posonlyargs or node.args.kwonlyargs:
+        if (
+            node.decorator_list
+            or node.args.vararg
+            or node.args.kwarg
+            or node.args.posonlyargs
+            or node.args.kwonlyargs
+        ):
             continue
         description = ast.get_docstring(node)
         if not description:
             continue
         properties, required = {}, []
-        defaults = [None] * (len(node.args.args) - len(node.args.defaults)) + node.args.defaults
+        defaults = [None] * (
+            len(node.args.args) - len(node.args.defaults)
+        ) + node.args.defaults
         for arg, default in zip(node.args.args, defaults):
-            if not isinstance(arg.annotation, ast.Name) or arg.annotation.id not in TYPES:
+            if (
+                not isinstance(arg.annotation, ast.Name)
+                or arg.annotation.id not in TYPES
+            ):
                 break
             schema = {"type": TYPES[arg.annotation.id]}
             if default is None:
@@ -33,12 +45,25 @@ def inspect_source(source):
                 schema["default"] = ast.literal_eval(default)
             properties[arg.arg] = schema
         else:
-            tools.append({"name": node.name, "description": description[:1500],
-                          "parameters": {"type": "object", "properties": properties,
-                                         "required": required, "additionalProperties": False},
-                          "enabled": False, "confirm": True, "source": source})
+            tools.append(
+                {
+                    "name": node.name,
+                    "description": description[:1500],
+                    "parameters": {
+                        "type": "object",
+                        "properties": properties,
+                        "required": required,
+                        "additionalProperties": False,
+                    },
+                    "enabled": False,
+                    "confirm": True,
+                    "source": source,
+                }
+            )
     if not tools:
-        raise ValueError("No supported functions. Use public def functions with docstrings and str/int/float/bool annotations, without decorators or *args.")
+        raise ValueError(
+            "No supported functions. Use public def functions with docstrings and str/int/float/bool annotations, without decorators or *args."
+        )
     if len(tools) > 24:
         raise ValueError("At most 24 functions per file")
     return tools
@@ -52,9 +77,15 @@ def validate(schema, args):
         raise ValueError("Unknown or missing arguments")
     for name, value in args.items():
         expected = props[name]["type"]
-        valid = {"string": type(value) is str, "integer": type(value) is int,
-                 "number": type(value) in (int, float), "boolean": type(value) is bool}
-        if not valid.get(expected, False) or ("enum" in props[name] and value not in props[name]["enum"]):
+        valid = {
+            "string": type(value) is str,
+            "integer": type(value) is int,
+            "number": type(value) in (int, float),
+            "boolean": type(value) is bool,
+        }
+        if not valid.get(expected, False) or (
+            "enum" in props[name] and value not in props[name]["enum"]
+        ):
             raise ValueError("Invalid argument: " + name)
 
 
@@ -89,11 +120,16 @@ def dispatch(request):
     if request["environment"] != "connected" or not tool.get("source"):
         raise ValueError("No connected Python implementation")
     declared = {t["name"]: t for t in inspect_source(tool["source"])}
-    if tool["name"] not in declared or declared[tool["name"]]["parameters"] != tool["parameters"]:
+    if (
+        tool["name"] not in declared
+        or declared[tool["name"]]["parameters"] != tool["parameters"]
+    ):
         raise ValueError("Function declaration changed")
     namespace = {"__name__": "adaptml_user_tools"}
     # This branch is reached only after explicit execution approval in the host.
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(
+        io.StringIO()
+    ):
         exec(compile(tool["source"], "<approved-python-tool>", "exec"), namespace)
         result = namespace[tool["name"]](**args)
     json.dumps(result, allow_nan=False)

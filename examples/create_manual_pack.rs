@@ -1,7 +1,7 @@
 //! Creates validated manual QA projects from recorded acceptance artifacts.
 //! Does not train models or invent successful quality reports.
-use anyhow::{ensure, Context, Result};
 use adaptml::{knowledge::Knowledge, training, workspace};
+use anyhow::{ensure, Context, Result};
 use serde_json::json;
 use std::path::{Path, PathBuf};
 

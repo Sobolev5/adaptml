@@ -1,6 +1,10 @@
 {
   "private": true,
   "name": "adaptml-ui-check",
-  "scripts": { "test": "node smoke.cjs" },
-  "devDependencies": { "jsdom": "26.1.0" }
+  "scripts": {
+    "test": "node smoke.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
 }

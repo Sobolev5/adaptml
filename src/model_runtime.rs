@@ -39,7 +39,10 @@ pub fn local_models() -> Vec<Value> {
             };
             let architecture = config["model_type"].as_str().unwrap_or("");
             if matches!(architecture, "vit" | "whisper" | "videomae")
-                || ["vision_config", "audio_config", "image_token_id"].iter().any(|key| !config[*key].is_null()) {
+                || ["vision_config", "audio_config", "image_token_id"]
+                    .iter()
+                    .any(|key| !config[*key].is_null())
+            {
                 return;
             }
             let name = model_name(dir);

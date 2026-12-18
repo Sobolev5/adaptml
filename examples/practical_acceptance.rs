@@ -1,12 +1,12 @@
 //! Runs user-supplied acceptance fixtures through the production workflows.
 //! Evidence stays outside Git. A failed stage is recorded, never counted as a pass.
-use anyhow::{ensure, Context, Result};
 use adaptml::{
     adaptation::{self, Output, Task, TaskProject},
     engine::{Engine, Settings},
     knowledge::{Dataset, Document, Knowledge, Split},
     training, workspace,
 };
+use anyhow::{ensure, Context, Result};
 use serde_json::{json, Value};
 use std::{path::Path, sync::atomic::AtomicBool};
 

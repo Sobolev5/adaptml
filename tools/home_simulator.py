@@ -5,7 +5,6 @@ import json
 import re
 import sys
 
-
 TOOLS = {}
 ROOMS = {"кухня": "kitchen", "прихожая": "hall"}
 
@@ -43,16 +42,24 @@ def propose(text):
         return door(True)
     if re.fullmatch(r"(?:закрой|закройте|закрыть) (?:входную )?дверь", phrase):
         return door(False)
-    light = re.fullmatch(r"(включи|включить|выключи|выключить|зажги|погаси) свет(?: (?:в|на) (кухне|прихожей))?", phrase)
+    light = re.fullmatch(
+        r"(включи|включить|выключи|выключить|зажги|погаси) свет(?: (?:в|на) (кухне|прихожей))?",
+        phrase,
+    )
     if light:
         verb, room = light.groups()
         if room is None:
             raise ValueError("Где изменить свет: на кухне или в прихожей?")
-        return {"name": "light_set", "args": {
-            "room": "kitchen" if room == "кухне" else "hall",
-            "on": verb in ("включи", "включить", "зажги"),
-        }}
-    raise ValueError("Команда не распознана. Попробуйте «открой дверь» или «выключи свет на кухне».")
+        return {
+            "name": "light_set",
+            "args": {
+                "room": "kitchen" if room == "кухне" else "hall",
+                "on": verb in ("включи", "включить", "зажги"),
+            },
+        }
+    raise ValueError(
+        "Команда не распознана. Попробуйте «открой дверь» или «выключи свет на кухне»."
+    )
 
 
 def step(state, call):
@@ -67,7 +74,11 @@ def step(state, call):
 
 def main(request):
     if request["operation"] == "preview":
-        return {"call": propose(request["text"]), "before": request["state"], "after": None}
+        return {
+            "call": propose(request["text"]),
+            "before": request["state"],
+            "after": None,
+        }
     if request["operation"] == "execute":
         return step(request["state"], request["call"])
     raise ValueError("Неизвестный шаг симулятора")

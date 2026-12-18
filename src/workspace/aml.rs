@@ -57,8 +57,10 @@ pub(super) fn save(
         if let Some(adapter) = &project.adapter {
             files.insert(ADAPTER.into(), adapter.bytes()?);
         }
-        for (kind,task) in &project.workflows.tasks {
-            if let Some(adapter)=&task.adapter{files.insert(format!("adapters/{kind}.safetensors"),adapter.bytes()?);}
+        for (kind, task) in &project.workflows.tasks {
+            if let Some(adapter) = &task.adapter {
+                files.insert(format!("adapters/{kind}.safetensors"), adapter.bytes()?);
+            }
         }
         for doc in &project.documents {
             files.insert(document_path(&doc.sha256), doc.original.clone());
@@ -113,7 +115,9 @@ fn member_limit(name: &str) -> Result<u64> {
         "manifest.json" | TOOLS | SCRIPT => 64 * 1024,
         WORKSPACE => FILE_LIMIT,
         ADAPTER => 128 * 1024 * 1024,
-        "adapters/tools.safetensors" | "adapters/structured.safetensors" | "adapters/behavior.safetensors" => 128*1024*1024,
+        "adapters/tools.safetensors"
+        | "adapters/structured.safetensors"
+        | "adapters/behavior.safetensors" => 128 * 1024 * 1024,
         CONFIG => 8 * 1024 * 1024,
         DATASET => 1_500_000,
         _ if name
@@ -190,8 +194,10 @@ pub(super) fn load(file: File, layers: usize, width: usize) -> Result<Workspace>
         if let Some(adapter) = files.remove(ADAPTER) {
             project.adapter = Some(Adapter::from_bytes(&adapter)?);
         }
-        for (kind,task) in &mut project.workflows.tasks {
-            if let Some(bytes)=files.remove(&format!("adapters/{kind}.safetensors")){task.adapter=Some(Adapter::from_bytes(&bytes)?);}
+        for (kind, task) in &mut project.workflows.tasks {
+            if let Some(bytes) = files.remove(&format!("adapters/{kind}.safetensors")) {
+                task.adapter = Some(Adapter::from_bytes(&bytes)?);
+            }
         }
         if project.home.is_some() {
             project.home_assets = Some(home::Assets {
@@ -200,9 +206,13 @@ pub(super) fn load(file: File, layers: usize, width: usize) -> Result<Workspace>
             });
         }
         project.validate()?;
-        let legacy=project.workflows.active.is_empty()&&project.tool_studio.is_some();
+        let legacy = project.workflows.active.is_empty() && project.tool_studio.is_some();
         project.workflows.migrate(project.tool_studio.as_ref());
-        if legacy {if let Some(task)=project.workflows.tasks.get_mut("tools"){task.adapter=project.adapter.take();}}
+        if legacy {
+            if let Some(task) = project.workflows.tasks.get_mut("tools") {
+                task.adapter = project.adapter.take();
+            }
+        }
         workspace.knowledge = Some(project);
     } else {
         ensure!(
@@ -277,18 +287,22 @@ mod tests {
             tools: home::TOOLS_JSON.as_bytes().to_vec(),
             script: external_script.clone(),
         });
-        let studio=project.tool_studio.as_mut().unwrap();
-        let mut imported=studio.tools[0].clone();
-        imported.name="custom_tool".into();imported.source=Some("raise RuntimeError('opening AML must not run this')".into());
+        let studio = project.tool_studio.as_mut().unwrap();
+        let mut imported = studio.tools[0].clone();
+        imported.name = "custom_tool".into();
+        imported.source = Some("raise RuntimeError('opening AML must not run this')".into());
         studio.tools.push(imported);
-        let expected_studio=serde_json::to_value(studio)?;
+        let expected_studio = serde_json::to_value(studio)?;
         workspace::save_project(&path, &[None, None], None, true, "", &[], Some(&project))?;
         let project = workspace::load(&path, 24, 896)?
             .knowledge
             .context("No project")?;
         assert!(project.home.unwrap().door_open);
         assert_eq!(project.home_assets.unwrap().script, external_script);
-        assert_eq!(serde_json::to_value(project.tool_studio.unwrap())?,expected_studio);
+        assert_eq!(
+            serde_json::to_value(project.tool_studio.unwrap())?,
+            expected_studio
+        );
         Ok(())
     }
 }

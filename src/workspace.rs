@@ -214,7 +214,12 @@ fn save_legacy(
             payload.insert("knowledge.adapter".into(), adapter.bytes()?);
         }
         for (kind, task) in &project.workflows.tasks {
-            if let Some(adapter)=&task.adapter {payload.insert(format!("knowledge.workflow.{kind}.adapter"),adapter.bytes()?);}
+            if let Some(adapter) = &task.adapter {
+                payload.insert(
+                    format!("knowledge.workflow.{kind}.adapter"),
+                    adapter.bytes()?,
+                );
+            }
         }
         ensure!(
             count.saturating_add(payload.values().map(Vec::len).sum::<usize>()) as u64
@@ -396,13 +401,25 @@ fn load_inner(bytes: &[u8], layers: usize, width: usize) -> Result<Workspace> {
                 24 * 1024 * 1024,
             )?)?);
         }
-        for (kind,task) in &mut project.workflows.tasks {
-            let key=format!("knowledge.workflow.{kind}.adapter");
-            if manifest.knowledge.contains_key(&key){task.adapter=Some(crate::training::Adapter::from_bytes(read(&key,24*1024*1024)?)?);}
+        for (kind, task) in &mut project.workflows.tasks {
+            let key = format!("knowledge.workflow.{kind}.adapter");
+            if manifest.knowledge.contains_key(&key) {
+                task.adapter = Some(crate::training::Adapter::from_bytes(read(
+                    &key,
+                    24 * 1024 * 1024,
+                )?)?);
+            }
         }
         ensure!(
             manifest.knowledge.len()
-                == 1 + project.documents.len() + usize::from(project.adapter.is_some()) + project.workflows.tasks.values().filter(|t|t.adapter.is_some()).count(),
+                == 1 + project.documents.len()
+                    + usize::from(project.adapter.is_some())
+                    + project
+                        .workflows
+                        .tasks
+                        .values()
+                        .filter(|t| t.adapter.is_some())
+                        .count(),
             "Лишний вложенный артефакт"
         );
         project.validate()?;

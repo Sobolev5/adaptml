@@ -1,4 +1,5 @@
 """Smoke-test an installed AdaptML distribution without using system Python packages."""
+
 from __future__ import annotations
 
 import argparse
@@ -25,7 +26,9 @@ def runtime_request(python: Path, request: dict) -> dict:
             raise RuntimeError(message["data"]["message"])
         if message["event"] == "result":
             return message["data"]
-    raise RuntimeError(f"No runtime result. stdout={completed.stdout!r}; stderr={completed.stderr!r}")
+    raise RuntimeError(
+        f"No runtime result. stdout={completed.stdout!r}; stderr={completed.stderr!r}"
+    )
 
 
 def main() -> None:
@@ -38,20 +41,32 @@ def main() -> None:
     agent_instructions = install / "AGENTS.md"
     agent_harness = install / "tools" / "agent_harness.py"
     if not agent_instructions.is_file() or not agent_harness.is_file():
-        raise RuntimeError("The local agent instructions or training harness is missing")
-    caches = [path for path in install.rglob("*") if path.is_file() and ("__pycache__" in path.parts or path.suffix == ".pyc")]
+        raise RuntimeError(
+            "The local agent instructions or training harness is missing"
+        )
+    caches = [
+        path
+        for path in install.rglob("*")
+        if path.is_file() and ("__pycache__" in path.parts or path.suffix == ".pyc")
+    ]
     if caches:
-        raise RuntimeError(f"Machine-generated Python caches were included in the installer: {caches[:5]}")
+        raise RuntimeError(
+            f"Machine-generated Python caches were included in the installer: {caches[:5]}"
+        )
     subprocess.run([python, "-I", agent_harness, "--help"], check=True, timeout=180)
     print("Agent instructions and training harness OK")
 
-    subprocess.run([
-        python,
-        "-I",
-        "-c",
-        "import gguf, huggingface_hub, numpy, safetensors, torch, transformers; "
-        "print('Dependencies OK:', torch.__version__, transformers.__version__)",
-    ], check=True, timeout=180)
+    subprocess.run(
+        [
+            python,
+            "-I",
+            "-c",
+            "import gguf, huggingface_hub, numpy, safetensors, torch, transformers; "
+            "print('Dependencies OK:', torch.__version__, transformers.__version__)",
+        ],
+        check=True,
+        timeout=180,
+    )
 
     devices = runtime_request(python, {"operation": "devices"})
     if not any(item["id"] == "cpu" for item in devices["items"]):
@@ -59,19 +74,32 @@ def main() -> None:
     print("Device detection OK:", json.dumps(devices["items"], ensure_ascii=False))
 
     example = install / "examples" / "smart-home-commands.jsonl"
-    records = [json.loads(line) for line in example.read_text(encoding="utf-8").splitlines() if line.strip()]
-    counts = {split: sum(record.get("split") == split for record in records) for split in ("train", "validation", "test")}
+    records = [
+        json.loads(line)
+        for line in example.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    counts = {
+        split: sum(record.get("split") == split for record in records)
+        for split in ("train", "validation", "test")
+    }
     if len(records) != 60 or counts != {"train": 48, "validation": 6, "test": 6}:
-        raise RuntimeError(f"Invalid bundled smart-home example: {len(records)} records, {counts}")
+        raise RuntimeError(
+            f"Invalid bundled smart-home example: {len(records)} records, {counts}"
+        )
     for record in records:
         command = json.loads(record["messages"][-1]["content"])
-        valid_keys = {"action", "device"}.issubset(command) and set(command).issubset({"action", "device", "value"})
+        valid_keys = {"action", "device"}.issubset(command) and set(command).issubset(
+            {"action", "device", "value"}
+        )
         if record["messages"][-1]["role"] != "assistant" or not valid_keys:
             raise RuntimeError(f"Invalid native messages target in {example}: {record}")
     print("Bundled example OK:", example, counts)
 
     for name in ("Qwen2.5-0.5B-Instruct", "SmolLM2-135M-Instruct"):
-        result = runtime_request(python, {"operation": "inspect", "path": str(install / "models" / name)})
+        result = runtime_request(
+            python, {"operation": "inspect", "path": str(install / "models" / name)}
+        )
         if result["name"] != name or result["bytes"] <= 0:
             raise RuntimeError(f"Invalid model inspection result for {name}: {result}")
         print("Model inspection OK:", name, result["architecture"], result["bytes"])

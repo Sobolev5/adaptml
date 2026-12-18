@@ -18,9 +18,20 @@ pdfmetrics.registerFont(TTFont("StoryTitle", str(fonts / "segoeuib.ttf")))
 ink = colors.HexColor("#142840")
 muted = colors.HexColor("#536174")
 
-heading = ParagraphStyle("Heading", fontName="StoryTitle", fontSize=24, leading=29, textColor=ink)
-tag = ParagraphStyle("Tag", fontName="StoryTitle", fontSize=10.4, leading=15, textColor=muted)
-body = ParagraphStyle("Story", fontName="StoryBody", fontSize=12.4, leading=18.3, textColor=ink, alignment=TA_LEFT)
+heading = ParagraphStyle(
+    "Heading", fontName="StoryTitle", fontSize=24, leading=29, textColor=ink
+)
+tag = ParagraphStyle(
+    "Tag", fontName="StoryTitle", fontSize=10.4, leading=15, textColor=muted
+)
+body = ParagraphStyle(
+    "Story",
+    fontName="StoryBody",
+    fontSize=12.4,
+    leading=18.3,
+    textColor=ink,
+    alignment=TA_LEFT,
+)
 
 text = (src / "Story.txt").read_text(encoding="utf-8").strip()
 blocks = text.split("\n\n")
@@ -29,15 +40,18 @@ for number in range(0, len(blocks), 2):
     if story:
         story.append(PageBreak())
     title, paragraph = blocks[number].split("\n", 1)
-    story.extend([
-        Paragraph("КОЛОБОК  /  УЧЕБНАЯ АДАПТАЦИЯ", tag),
-        Spacer(1, 21),
-        Paragraph(escape(title), heading),
-        Spacer(1, 18),
-        Paragraph(escape(paragraph), body),
-        Spacer(1, 13),
-        Paragraph(escape(blocks[number + 1]), body),
-    ])
+    story.extend(
+        [
+            Paragraph("КОЛОБОК  /  УЧЕБНАЯ АДАПТАЦИЯ", tag),
+            Spacer(1, 21),
+            Paragraph(escape(title), heading),
+            Spacer(1, 18),
+            Paragraph(escape(paragraph), body),
+            Spacer(1, 13),
+            Paragraph(escape(blocks[number + 1]), body),
+        ]
+    )
+
 
 def footer(canvas, doc):
     canvas.setStrokeColor(colors.HexColor("#d2dbe5"))
@@ -47,6 +61,15 @@ def footer(canvas, doc):
     canvas.drawString(37, 28, "Оригинальная учебная версия для AdaptML")
     canvas.drawRightString(A5[0] - 37, 28, str(doc.page))
 
-pdf = SimpleDocTemplate(str(src / "Kolobok.pdf"), pagesize=A5, leftMargin=37, rightMargin=37,
-    topMargin=46, bottomMargin=60, title="Колобок. Учебная адаптация", author="AdaptML")
+
+pdf = SimpleDocTemplate(
+    str(src / "Kolobok.pdf"),
+    pagesize=A5,
+    leftMargin=37,
+    rightMargin=37,
+    topMargin=46,
+    bottomMargin=60,
+    title="Колобок. Учебная адаптация",
+    author="AdaptML",
+)
 pdf.build(story, onFirstPage=footer, onLaterPages=footer)

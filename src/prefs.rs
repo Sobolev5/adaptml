@@ -104,11 +104,17 @@ impl Preferences {
     }
 
     pub fn language(&self) -> Result<String> {
-        Ok(self.read("language")?.filter(|s|s=="ru"||s=="en").unwrap_or_else(||"en".into()))
+        Ok(self
+            .read("language")?
+            .filter(|s| s == "ru" || s == "en")
+            .unwrap_or_else(|| "en".into()))
     }
-    pub fn save_language(&self, language:&str) -> Result<()> {
-        ensure!(language=="ru"||language=="en","Unsupported interface language");
-        self.write("language",language)
+    pub fn save_language(&self, language: &str) -> Result<()> {
+        ensure!(
+            language == "ru" || language == "en",
+            "Unsupported interface language"
+        );
+        self.write("language", language)
     }
 
     pub fn save_draft(&self, prompt: &str) -> Result<()> {

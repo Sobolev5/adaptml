@@ -12,8 +12,14 @@ class ModelValidationTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.folder = Path(self.tmp.name)
-        self.config = {"model_type": "gpt_neox", "num_hidden_layers": 2, "hidden_size": 32,
-                       "num_attention_heads": 4, "intermediate_size": 64, "vocab_size": 64}
+        self.config = {
+            "model_type": "gpt_neox",
+            "num_hidden_layers": 2,
+            "hidden_size": 32,
+            "num_attention_heads": 4,
+            "intermediate_size": 64,
+            "vocab_size": 64,
+        }
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -32,7 +38,9 @@ class ModelValidationTests(unittest.TestCase):
 
     def test_diffusion_pipeline_rejected(self):
         self.write_config()
-        (self.folder / "model_index.json").write_text(json.dumps({"_class_name": "StableDiffusionPipeline"}))
+        (self.folder / "model_index.json").write_text(
+            json.dumps({"_class_name": "StableDiffusionPipeline"})
+        )
         with self.assertRaisesRegex(ValueError, "diffusion pipelines"):
             inspect_folder(self.folder)
 
@@ -43,8 +51,12 @@ class ModelValidationTests(unittest.TestCase):
             inspect_folder(self.folder)
 
     def test_occ_qwen35_rejected_before_weight_allocation(self):
-        self.config = {"model_type": "qwen3_5", "architectures": ["Qwen3_5ForConditionalGeneration"],
-                       "text_config": {"model_type": "qwen3_5_text", "head_dim": 256}, "vision_config": {}}
+        self.config = {
+            "model_type": "qwen3_5",
+            "architectures": ["Qwen3_5ForConditionalGeneration"],
+            "text_config": {"model_type": "qwen3_5_text", "head_dim": 256},
+            "vision_config": {},
+        }
         self.write_config()
         with self.assertRaisesRegex(ValueError, "image or audio"):
             inspect_folder(self.folder)
@@ -62,7 +74,9 @@ class ModelValidationTests(unittest.TestCase):
 
     def test_shards_outside_folder_rejected(self):
         self.write_config()
-        (self.folder / "model.safetensors.index.json").write_text(json.dumps({"weight_map": {"weight": "../other.safetensors"}}))
+        (self.folder / "model.safetensors.index.json").write_text(
+            json.dumps({"weight_map": {"weight": "../other.safetensors"}})
+        )
         with self.assertRaisesRegex(ValueError, "must be in the model folder"):
             inspect_folder(self.folder)
 
@@ -77,8 +91,12 @@ class ModelValidationTests(unittest.TestCase):
             revision = self.folder / name
             revision.mkdir()
             (revision / "config.json").write_text("{}")
-        (self.folder / "adaptml-model.json").write_text(json.dumps({"revision": "b" * 40}))
-        self.assertEqual(resolve_folder(self.folder), (self.folder / ("b" * 40)).resolve())
+        (self.folder / "adaptml-model.json").write_text(
+            json.dumps({"revision": "b" * 40})
+        )
+        self.assertEqual(
+            resolve_folder(self.folder), (self.folder / ("b" * 40)).resolve()
+        )
 
     def test_ambiguous_revisions_require_selection(self):
         for name in ("one", "two"):
@@ -91,7 +109,9 @@ class ModelValidationTests(unittest.TestCase):
     def test_marker_cannot_escape_repository(self):
         with tempfile.TemporaryDirectory() as outside:
             (Path(outside) / "config.json").write_text("{}")
-            (self.folder / "adaptml-model.json").write_text(json.dumps({"revision": outside}))
+            (self.folder / "adaptml-model.json").write_text(
+                json.dumps({"revision": outside})
+            )
             with self.assertRaisesRegex(ValueError, "No config.json"):
                 resolve_folder(self.folder)
 

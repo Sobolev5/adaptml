@@ -293,23 +293,56 @@ impl Model {
         Ok((self.head.weight().to_device(&Device::Cpu)? + delta)?)
     }
 
-    fn module<'a>(layers:&'a mut [Layer],name:&str)->Result<&'a mut Linear>{
-        let parts:Vec<_>=name.split('.').collect();ensure!(parts.len()==5,"Invalid module name");let layer=layers.get_mut(parts[2].parse::<usize>()?).context("Layer out of range")?;
-        Ok(match (parts[3],parts[4]) {("self_attn","q_proj")=>&mut layer.attn.q,("self_attn","k_proj")=>&mut layer.attn.k,("self_attn","v_proj")=>&mut layer.attn.v,("self_attn","o_proj")=>&mut layer.attn.o,("mlp","gate_proj")=>&mut layer.gate,("mlp","up_proj")=>&mut layer.up,("mlp","down_proj")=>&mut layer.down,_=>bail!("Unknown module")})
+    fn module<'a>(layers: &'a mut [Layer], name: &str) -> Result<&'a mut Linear> {
+        let parts: Vec<_> = name.split('.').collect();
+        ensure!(parts.len() == 5, "Invalid module name");
+        let layer = layers
+            .get_mut(parts[2].parse::<usize>()?)
+            .context("Layer out of range")?;
+        Ok(match (parts[3], parts[4]) {
+            ("self_attn", "q_proj") => &mut layer.attn.q,
+            ("self_attn", "k_proj") => &mut layer.attn.k,
+            ("self_attn", "v_proj") => &mut layer.attn.v,
+            ("self_attn", "o_proj") => &mut layer.attn.o,
+            ("mlp", "gate_proj") => &mut layer.gate,
+            ("mlp", "up_proj") => &mut layer.up,
+            ("mlp", "down_proj") => &mut layer.down,
+            _ => bail!("Unknown module"),
+        })
     }
-    pub fn merged_module(&self,adapter:&crate::training::Adapter,m:&crate::training::ModuleAdapter)->Result<Tensor>{
-        let mut base=self.base_layers.clone();let linear=Self::module(&mut base,&m.name)?;ensure!(linear.weight().dims()==[m.output,m.input],"LoRA dimensions mismatch");
-        let a=Tensor::from_slice(&m.a,(adapter.rank,m.input),&Device::Cpu)?;let b=Tensor::from_slice(&m.b,(m.output,adapter.rank),&Device::Cpu)?;
-        Ok((linear.weight().to_device(&Device::Cpu)?+(b.matmul(&a)?*(adapter.alpha as f64/adapter.rank as f64))?)?)
+    pub fn merged_module(
+        &self,
+        adapter: &crate::training::Adapter,
+        m: &crate::training::ModuleAdapter,
+    ) -> Result<Tensor> {
+        let mut base = self.base_layers.clone();
+        let linear = Self::module(&mut base, &m.name)?;
+        ensure!(
+            linear.weight().dims() == [m.output, m.input],
+            "LoRA dimensions mismatch"
+        );
+        let a = Tensor::from_slice(&m.a, (adapter.rank, m.input), &Device::Cpu)?;
+        let b = Tensor::from_slice(&m.b, (m.output, adapter.rank), &Device::Cpu)?;
+        Ok((linear.weight().to_device(&Device::Cpu)?
+            + (b.matmul(&a)? * (adapter.alpha as f64 / adapter.rank as f64))?)?)
     }
     pub fn install_adapter(&mut self, adapter: Option<&crate::training::Adapter>) -> Result<()> {
-        let mut layers=self.base_layers.clone();
-        if let Some(a)=adapter {a.validate()?;for m in &a.modules {
-            let linear=Self::module(&mut layers,&m.name)?;ensure!(linear.weight().dims()==[m.output,m.input],"LoRA dimensions mismatch");
-            let down=Tensor::from_slice(&m.a,(a.rank,m.input),&self.device)?;let up=Tensor::from_slice(&m.b,(m.output,a.rank),&self.device)?;
-            let weight=(linear.weight()+(up.matmul(&down)?*(a.alpha as f64/a.rank as f64))?)?;
-            *linear=Linear::new(weight,linear.bias().cloned());
-        }}
+        let mut layers = self.base_layers.clone();
+        if let Some(a) = adapter {
+            a.validate()?;
+            for m in &a.modules {
+                let linear = Self::module(&mut layers, &m.name)?;
+                ensure!(
+                    linear.weight().dims() == [m.output, m.input],
+                    "LoRA dimensions mismatch"
+                );
+                let down = Tensor::from_slice(&m.a, (a.rank, m.input), &self.device)?;
+                let up = Tensor::from_slice(&m.b, (m.output, a.rank), &self.device)?;
+                let weight =
+                    (linear.weight() + (up.matmul(&down)? * (a.alpha as f64 / a.rank as f64))?)?;
+                *linear = Linear::new(weight, linear.bias().cloned());
+            }
+        }
         self.adapter = if let Some(a) = adapter {
             a.validate()?;
             ensure!(
@@ -326,7 +359,7 @@ impl Model {
         } else {
             None
         };
-        self.layers=layers;
+        self.layers = layers;
         Ok(())
     }
 
@@ -481,21 +514,87 @@ impl Model {
 mod lora_tests {
     use super::*;
     #[test]
-    fn multilayer_install_is_reversible_and_invalid_shapes_are_atomic()->Result<()> {
-        let config:Config=serde_json::from_value(serde_json::json!({"model_type":"qwen2","vocab_size":16,"hidden_size":8,"intermediate_size":16,"num_hidden_layers":2,"num_attention_heads":2,"num_key_value_heads":1,"max_position_embeddings":32,"rms_norm_eps":0.000001,"rope_theta":10000.,"hidden_act":"silu"}))?;
-        let mut model=Model::from_builder(config,VarBuilder::zeros(DType::F32,&Device::Cpu),Device::Cpu)?;
-        let module=crate::training::ModuleAdapter{name:"model.layers.1.self_attn.q_proj".into(),input:8,output:8,a:vec![1.;8],b:vec![2.;8]};
-        let mut adapter=crate::training::Adapter{modules:vec![module],hidden:8,vocab:16,rank:1,alpha:1.,weights:"a".repeat(64),tokenizer:"b".repeat(64),a:vec![0.;8],b:vec![0.;16],report:Default::default()};
-        let restored=crate::training::Adapter::from_bytes(&adapter.bytes()?)?;
-        assert_eq!(crate::training::fingerprint(&adapter)?,crate::training::fingerprint(&restored)?);
-        assert_eq!(restored.matrix_page("model.layers.1.self_attn.q_proj:b",0)?["shape"],serde_json::json!([8,1]));
+    fn multilayer_install_is_reversible_and_invalid_shapes_are_atomic() -> Result<()> {
+        let config: Config = serde_json::from_value(
+            serde_json::json!({"model_type":"qwen2","vocab_size":16,"hidden_size":8,"intermediate_size":16,"num_hidden_layers":2,"num_attention_heads":2,"num_key_value_heads":1,"max_position_embeddings":32,"rms_norm_eps":0.000001,"rope_theta":10000.,"hidden_act":"silu"}),
+        )?;
+        let mut model = Model::from_builder(
+            config,
+            VarBuilder::zeros(DType::F32, &Device::Cpu),
+            Device::Cpu,
+        )?;
+        let module = crate::training::ModuleAdapter {
+            name: "model.layers.1.self_attn.q_proj".into(),
+            input: 8,
+            output: 8,
+            a: vec![1.; 8],
+            b: vec![2.; 8],
+        };
+        let mut adapter = crate::training::Adapter {
+            modules: vec![module],
+            hidden: 8,
+            vocab: 16,
+            rank: 1,
+            alpha: 1.,
+            weights: "a".repeat(64),
+            tokenizer: "b".repeat(64),
+            a: vec![0.; 8],
+            b: vec![0.; 16],
+            report: Default::default(),
+        };
+        let restored = crate::training::Adapter::from_bytes(&adapter.bytes()?)?;
+        assert_eq!(
+            crate::training::fingerprint(&adapter)?,
+            crate::training::fingerprint(&restored)?
+        );
+        assert_eq!(
+            restored.matrix_page("model.layers.1.self_attn.q_proj:b", 0)?["shape"],
+            serde_json::json!([8, 1])
+        );
         model.install_adapter(Some(&adapter))?;
-        assert_eq!(model.layers[1].attn.q.weight().flatten_all()?.to_vec1::<f32>()?,vec![2.;64]);
-        assert_eq!(model.base_layers[1].attn.q.weight().flatten_all()?.to_vec1::<f32>()?,vec![0.;64]);
-        let identity=crate::training::fingerprint(&adapter)?;adapter.modules[0].b[0]+=1.;assert_ne!(identity,crate::training::fingerprint(&adapter)?);
-        adapter.modules[0].input=7;adapter.modules[0].a.pop();assert!(model.install_adapter(Some(&adapter)).is_err());
-        assert_eq!(model.layers[1].attn.q.weight().flatten_all()?.to_vec1::<f32>()?,vec![2.;64]);
-        model.install_adapter(None)?;assert_eq!(model.layers[1].attn.q.weight().flatten_all()?.to_vec1::<f32>()?,vec![0.;64]);
+        assert_eq!(
+            model.layers[1]
+                .attn
+                .q
+                .weight()
+                .flatten_all()?
+                .to_vec1::<f32>()?,
+            vec![2.; 64]
+        );
+        assert_eq!(
+            model.base_layers[1]
+                .attn
+                .q
+                .weight()
+                .flatten_all()?
+                .to_vec1::<f32>()?,
+            vec![0.; 64]
+        );
+        let identity = crate::training::fingerprint(&adapter)?;
+        adapter.modules[0].b[0] += 1.;
+        assert_ne!(identity, crate::training::fingerprint(&adapter)?);
+        adapter.modules[0].input = 7;
+        adapter.modules[0].a.pop();
+        assert!(model.install_adapter(Some(&adapter)).is_err());
+        assert_eq!(
+            model.layers[1]
+                .attn
+                .q
+                .weight()
+                .flatten_all()?
+                .to_vec1::<f32>()?,
+            vec![2.; 64]
+        );
+        model.install_adapter(None)?;
+        assert_eq!(
+            model.layers[1]
+                .attn
+                .q
+                .weight()
+                .flatten_all()?
+                .to_vec1::<f32>()?,
+            vec![0.; 64]
+        );
         Ok(())
     }
 }

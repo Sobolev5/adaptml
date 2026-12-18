@@ -1,4 +1,5 @@
 """Build the self-contained AdaptML Windows distribution and Inno Setup installer."""
+
 from __future__ import annotations
 
 import argparse
@@ -51,9 +52,11 @@ MODEL_FILES = [
 def run(command: list[str | Path], *, env: dict[str, str] | None = None) -> None:
     printable = " ".join(str(part) for part in command)
     print(f"\n> {printable}", flush=True)
-    environment = (os.environ.copy() if env is None else env.copy())
+    environment = os.environ.copy() if env is None else env.copy()
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
-    subprocess.run([str(part) for part in command], cwd=ROOT, env=environment, check=True)
+    subprocess.run(
+        [str(part) for part in command], cwd=ROOT, env=environment, check=True
+    )
 
 
 def download(url: str, destination: Path, sha256: str | None = None) -> Path:
@@ -63,7 +66,9 @@ def download(url: str, destination: Path, sha256: str | None = None) -> Path:
     partial = destination.with_name(destination.name + ".part")
     request = urllib.request.Request(url, headers={"User-Agent": "AdaptML-Build/1.0"})
     print(f"Downloading {url}", flush=True)
-    with urllib.request.urlopen(request, timeout=120) as response, partial.open("wb") as output:
+    with urllib.request.urlopen(request, timeout=120) as response, partial.open(
+        "wb"
+    ) as output:
         shutil.copyfileobj(response, output, length=8 * 1024 * 1024)
     if sha256 is not None and file_sha256(partial) != sha256:
         partial.unlink(missing_ok=True)
@@ -84,9 +89,18 @@ def build_environment() -> dict[str, str]:
     env = os.environ.copy()
     cargo_bin = Path.home() / ".cargo" / "bin"
     path_parts = [str(cargo_bin)]
-    sdk_bin = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Windows Kits" / "10" / "bin"
+    sdk_bin = (
+        Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"))
+        / "Windows Kits"
+        / "10"
+        / "bin"
+    )
     if sdk_bin.is_dir():
-        compilers = sorted(sdk_bin.glob("*/x64/rc.exe"), key=lambda path: path.stat().st_mtime, reverse=True)
+        compilers = sorted(
+            sdk_bin.glob("*/x64/rc.exe"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True,
+        )
         if compilers:
             path_parts.insert(0, str(compilers[0].parent))
     env["PATH"] = os.pathsep.join(path_parts + [env.get("PATH", "")])
@@ -104,11 +118,25 @@ def prepare_application() -> str:
     STAGE.mkdir(parents=True, exist_ok=True)
     executable = ROOT / "target" / "release" / "adaptml.exe"
     staged_executable = STAGE / "AdaptML.exe"
-    if not staged_executable.is_file() or file_sha256(executable) != file_sha256(staged_executable):
+    if not staged_executable.is_file() or file_sha256(executable) != file_sha256(
+        staged_executable
+    ):
         shutil.copy2(executable, staged_executable)
     projects = STAGE / "projects"
     projects.mkdir(exist_ok=True)
-    run([cargo, "run", "--release", "--locked", "--example", "create_projects", "--", projects], env=env)
+    run(
+        [
+            cargo,
+            "run",
+            "--release",
+            "--locked",
+            "--example",
+            "create_projects",
+            "--",
+            projects,
+        ],
+        env=env,
+    )
     return version
 
 
@@ -132,46 +160,62 @@ def prepare_runtime() -> Path:
         encoding="utf-8",
     )
     requirements = ROOT / "tools" / "model-runtime-requirements.lock.txt"
-    fingerprint = hashlib.sha256(requirements.read_bytes() + PYTHON_VERSION.encode()).hexdigest()
+    fingerprint = hashlib.sha256(
+        requirements.read_bytes() + PYTHON_VERSION.encode()
+    ).hexdigest()
     sentinel = scripts / "adaptml-runtime.json"
-    if not sentinel.is_file() or json.loads(sentinel.read_text(encoding="utf-8"))["fingerprint"] != fingerprint:
+    if (
+        not sentinel.is_file()
+        or json.loads(sentinel.read_text(encoding="utf-8"))["fingerprint"]
+        != fingerprint
+    ):
         if site.exists():
             shutil.rmtree(site)
         site.mkdir(parents=True)
-        run([
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            "--disable-pip-version-check",
-            "--target",
-            site,
-            "--platform",
-            "win_amd64",
-            "--python-version",
-            PYTHON_VERSION.rsplit(".", 1)[0],
-            "--implementation",
-            "cp",
-            "--abi",
-            "cp" + PYTHON_VERSION.replace(".", "")[:3],
-            "--only-binary=:all:",
-            "--extra-index-url",
-            "https://download.pytorch.org/whl/cu128",
-            "-r",
-            requirements,
-        ])
-        sentinel.write_text(json.dumps({
-            "python": PYTHON_VERSION,
-            "fingerprint": fingerprint,
-        }, indent=2), encoding="utf-8")
-    run([
-        python,
-        "-I",
-        "-c",
-        "import gguf, huggingface_hub, numpy, safetensors, torch, transformers; "
-        "print('Python runtime OK'); print('torch', torch.__version__); "
-        "print('transformers', transformers.__version__); print('CUDA available:', torch.cuda.is_available())",
-    ])
+        run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--disable-pip-version-check",
+                "--target",
+                site,
+                "--platform",
+                "win_amd64",
+                "--python-version",
+                PYTHON_VERSION.rsplit(".", 1)[0],
+                "--implementation",
+                "cp",
+                "--abi",
+                "cp" + PYTHON_VERSION.replace(".", "")[:3],
+                "--only-binary=:all:",
+                "--extra-index-url",
+                "https://download.pytorch.org/whl/cu128",
+                "-r",
+                requirements,
+            ]
+        )
+        sentinel.write_text(
+            json.dumps(
+                {
+                    "python": PYTHON_VERSION,
+                    "fingerprint": fingerprint,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    run(
+        [
+            python,
+            "-I",
+            "-c",
+            "import gguf, huggingface_hub, numpy, safetensors, torch, transformers; "
+            "print('Python runtime OK'); print('torch', torch.__version__); "
+            "print('transformers', transformers.__version__); print('CUDA available:', torch.cuda.is_available())",
+        ]
+    )
     return python
 
 
@@ -179,7 +223,10 @@ def prepare_models(python: Path) -> dict[str, str]:
     revisions = {}
     for folder, info in MODELS.items():
         destination = STAGE / "models" / folder
-        has_weights = destination.joinpath("model.safetensors").is_file() or destination.joinpath("model.safetensors.index.json").is_file()
+        has_weights = (
+            destination.joinpath("model.safetensors").is_file()
+            or destination.joinpath("model.safetensors.index.json").is_file()
+        )
         if destination.joinpath("config.json").is_file() and has_weights:
             revisions[info["repo"]] = info["revision"]
             continue
@@ -201,7 +248,14 @@ def prepare_models(python: Path) -> dict[str, str]:
 
 
 def prepare_examples() -> None:
-    run([sys.executable, ROOT / "tools" / "package_workflow_examples.py", STAGE / "projects", STAGE / "AdaptML.exe"])
+    run(
+        [
+            sys.executable,
+            ROOT / "tools" / "package_workflow_examples.py",
+            STAGE / "projects",
+            STAGE / "AdaptML.exe",
+        ]
+    )
     destination = STAGE / "examples"
     destination.mkdir(parents=True, exist_ok=True)
     sources = {source.name: source for source in (ROOT / "examples").glob("*.jsonl")}
@@ -234,7 +288,9 @@ def remove_bytecode_caches() -> None:
 
 
 def prepare_prerequisites() -> None:
-    download(WEBVIEW_URL, STAGE / "redist" / "MicrosoftEdgeWebView2RuntimeInstallerX64.exe")
+    download(
+        WEBVIEW_URL, STAGE / "redist" / "MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
+    )
 
 
 def build_installer(version: str) -> Path:
@@ -247,22 +303,28 @@ def build_installer(version: str) -> Path:
     iscc = inno / "ISCC.exe"
     if not iscc.is_file():
         inno.mkdir(parents=True, exist_ok=True)
-        run([
-            setup,
-            "/SP-",
-            "/VERYSILENT",
-            "/SUPPRESSMSGBOXES",
-            "/NORESTART",
-            "/PORTABLE=1",
-            f"/DIR={inno}",
-        ])
+        run(
+            [
+                setup,
+                "/SP-",
+                "/VERYSILENT",
+                "/SUPPRESSMSGBOXES",
+                "/NORESTART",
+                "/PORTABLE=1",
+                f"/DIR={inno}",
+            ]
+        )
     run([iscc, f"/DAppVersion={version}", ROOT / "packaging" / "AdaptML.iss"])
     return DIST / f"AdaptML-Setup-{version}.exe"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage-only", action="store_true", help="Prepare dist/AdaptML without compiling the installer")
+    parser.add_argument(
+        "--stage-only",
+        action="store_true",
+        help="Prepare dist/AdaptML without compiling the installer",
+    )
     args = parser.parse_args()
     DIST.mkdir(exist_ok=True)
     version = prepare_application()
@@ -279,7 +341,9 @@ def main() -> None:
         "models": revisions,
         "runtime": "runtime/Scripts/python.exe",
     }
-    (STAGE / "build-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (STAGE / "build-manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     remove_bytecode_caches()
     if not args.stage_only:
         installer = build_installer(version)
