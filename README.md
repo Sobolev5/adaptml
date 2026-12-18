@@ -6,7 +6,30 @@
 
 AdaptML is a local desktop IDE for supervised **LoRA** and **QLoRA** training of text-generation models such as Qwen2.5 and SmolLM2. It includes a private Python runtime, supports CPU and NVIDIA GPU training, keeps base weights frozen, and exports trained adapters for the desktop application and Python Agent workflows.
 
-The current interface guide is [MANUAL-TEST-RU.txt](MANUAL-TEST-RU.txt) (in Russian). The application is named AdaptML. AML formats, internal identifiers, and settings remain compatible with older projects.
+## Agent-First: Clone, Train, and Reuse Locally
+
+AdaptML includes local instructions and a general Python harness for coding agents. Point an agent at this repository and tell it to read **[AGENTS.md](AGENTS.md)** first. The file documents the exact LoRA/QLoRA rules, dataset contract, training commands, deterministic evaluation, adapter fingerprints, and reuse through the public Python API.
+
+```text
+Read AGENTS.md in https://github.com/Sobolev5/adaptml, train QLoRA on
+examples/smart-home-commands.jsonl, compare base and adapter on the held-out
+test split, and return only measured results with the reproduction command.
+```
+
+The clone contains [the agent harness](tools/agent_harness.py), training rules, and datasets. Large base weights and the private Python runtime are intentionally not stored in Git; use the installer, an existing `dist/AdaptML` distribution, or your own local model and Python environment. The installer also copies `AGENTS.md`, `tools/`, and `examples/` into AdaptML, so the same agent workflow remains fully local after installation.
+
+With a prepared distribution, an agent can reproduce the bundled QLoRA experiment from the repository root:
+
+```powershell
+dist/AdaptML/runtime/Scripts/python.exe -I tools/agent_harness.py train `
+  --model dist/AdaptML/models/SmolLM2-135M-Instruct `
+  --dataset examples/smart-home-commands.jsonl `
+  --method qlora --targets standard --rank 8 --epochs 8 `
+  --learning-rate 0.001 --seed 42 `
+  --output .local/agent-runs/smart-home-qlora-001
+```
+
+The harness creates a portable adapter directory containing `adapter.safetensors`, SHA-256 metadata, loss history, base/adapter generations, and the verified `adaptml` loader. Use `--method lora` for full-precision LoRA without changing the trainer or output format. See [AGENTS.md](AGENTS.md) for installed-application paths, generation commands, and examples for other Python harnesses.
 
 ## Windows x64 Installation
 

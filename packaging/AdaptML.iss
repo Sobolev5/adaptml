@@ -20,7 +20,7 @@ UninstallDisplayIcon={app}\AdaptML.exe
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-Compression=lzma2/max
+Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
 VersionInfoVersion={#AppVersion}.0
@@ -28,7 +28,7 @@ VersionInfoDescription=AdaptML self-contained installer
 VersionInfoProductName=AdaptML
 
 [Files]
-Source: "..\dist\AdaptML\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\AdaptML\*"; DestDir: "{app}"; Excludes: "*.pyc"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\AdaptML"; Filename: "{app}\AdaptML.exe"; IconFilename: "{app}\AdaptML.exe"

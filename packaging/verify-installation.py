@@ -35,6 +35,16 @@ def main() -> None:
     install = args.install_dir.resolve()
     python = install / "runtime" / "Scripts" / "python.exe"
     exe = install / "AdaptML.exe"
+    agent_instructions = install / "AGENTS.md"
+    agent_harness = install / "tools" / "agent_harness.py"
+    if not agent_instructions.is_file() or not agent_harness.is_file():
+        raise RuntimeError("The local agent instructions or training harness is missing")
+    caches = [path for path in install.rglob("*") if path.is_file() and ("__pycache__" in path.parts or path.suffix == ".pyc")]
+    if caches:
+        raise RuntimeError(f"Machine-generated Python caches were included in the installer: {caches[:5]}")
+    subprocess.run([python, "-I", agent_harness, "--help"], check=True, timeout=180)
+    print("Agent instructions and training harness OK")
+
     subprocess.run([
         python,
         "-I",

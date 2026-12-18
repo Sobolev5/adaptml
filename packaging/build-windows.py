@@ -51,7 +51,9 @@ MODEL_FILES = [
 def run(command: list[str | Path], *, env: dict[str, str] | None = None) -> None:
     printable = " ".join(str(part) for part in command)
     print(f"\n> {printable}", flush=True)
-    subprocess.run([str(part) for part in command], cwd=ROOT, env=env, check=True)
+    environment = (os.environ.copy() if env is None else env.copy())
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    subprocess.run([str(part) for part in command], cwd=ROOT, env=environment, check=True)
 
 
 def download(url: str, destination: Path, sha256: str | None = None) -> Path:
@@ -210,6 +212,27 @@ def prepare_examples() -> None:
         shutil.copy2(source, destination / source.name)
 
 
+def prepare_agent_files() -> None:
+    """Bundle the local agent instructions and training harness."""
+    shutil.copy2(ROOT / "AGENTS.md", STAGE / "AGENTS.md")
+    destination = STAGE / "tools"
+    if destination.exists():
+        shutil.rmtree(destination)
+    shutil.copytree(
+        ROOT / "tools",
+        destination,
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+    )
+
+
+def remove_bytecode_caches() -> None:
+    """Keep machine-generated Python caches out of the staged application."""
+    for folder in list(STAGE.rglob("__pycache__")):
+        shutil.rmtree(folder)
+    for file in STAGE.rglob("*.pyc"):
+        file.unlink()
+
+
 def prepare_prerequisites() -> None:
     download(WEBVIEW_URL, STAGE / "redist" / "MicrosoftEdgeWebView2RuntimeInstallerX64.exe")
 
@@ -246,6 +269,7 @@ def main() -> None:
     python = prepare_runtime()
     revisions = prepare_models(python)
     prepare_examples()
+    prepare_agent_files()
     prepare_prerequisites()
     manifest = {
         "application": "AdaptML",
@@ -256,6 +280,7 @@ def main() -> None:
         "runtime": "runtime/Scripts/python.exe",
     }
     (STAGE / "build-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    remove_bytecode_caches()
     if not args.stage_only:
         installer = build_installer(version)
         print(f"\nInstaller ready: {installer}", flush=True)
