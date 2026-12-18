@@ -49,7 +49,7 @@ QLoRA stores frozen transformer linear weights as blocked 4-bit NF4 values: 64 v
 
 ## QLoRA Example: Deterministic Smart-Home Commands
 
-The repository and the installed application include **`examples/smart-home-commands.jsonl`**. This synthetic English dataset contains 60 native `system` / `user` / `assistant` records: 48 for training, 6 for validation, and 6 for testing. The task is to convert natural-language requests into strict JSON commands with an `action`, a `device`, and an optional numeric `value`—without Markdown or explanations.
+The repository and the installed application include **[examples/smart-home-commands.jsonl](examples/smart-home-commands.jsonl)**. This synthetic English dataset contains 60 native `system` / `user` / `assistant` records: 48 for training, 6 for validation, and 6 for testing. The task is to convert natural-language requests into strict JSON commands with an `action`, a `device`, and an optional numeric `value`—without Markdown or explanations.
 
 For example, `Dim the bedroom light to 35%.` must produce exactly `{"action":"set_brightness","device":"bedroom_light","value":35}`.
 
@@ -57,20 +57,22 @@ For example, `Dim the bedroom light to 35%.` must produce exactly `{"action":"se
 2. Select **QLoRA · 4-bit NF4 base** and click **Train**. Loss is computed only on the final assistant response; the base model remains frozen.
 3. Click **Evaluate** to measure validation loss, then **Check quality** or **Task on test** to compare generated commands with the held-out references.
 
-The reproducible evaluation below uses greedy decoding (`do_sample=False`) and at most 64 new tokens. The base and QLoRA-adapted model receive exactly the same prompts and generation settings.
+The reproducible evaluation below uses greedy decoding (`do_sample=False`) and at most 64 new tokens. The unchanged instruct model and the QLoRA-adapted instruct model receive exactly the same prompts and generation settings.
 
 ### Actual Result: Before and After QLoRA
 
 An actual CUDA run used **SmolLM2-135M-Instruct**, QLoRA NF4 with rank 8 on the standard attention targets, 8 epochs, learning rate 0.001, and seed 42. Answer-only training loss decreased from **1.365087 to 0.000391**, while validation loss decreased from **1.363254 to 0.003608**. The best validation checkpoint was epoch 8.
 
-| Held-out test metric | Base model | After QLoRA |
+**Base model in both tables means SmolLM2-135M-Instruct without a LoRA adapter.** It is already instruction-tuned; “base” only distinguishes the unchanged instruct model from its QLoRA-adapted copy.
+
+| Held-out test metric | Base instruct model (no adapter) | After QLoRA |
 |---|---:|---:|
 | Exact command matches | 0 / 6 | **6 / 6** |
 | Parsed JSON equal to the expected command | 0 / 6 | **6 / 6** |
 
 All six held-out cases are shown below, including values absent from the training split: 65%, 24 degrees, and 35%. The base column reproduces the complete generated strings from the experiment report without omissions or manual completion. Outputs that end inside a string reached the 64-new-token generation limit. QLoRA outputs are complete and exactly match the references. See [the full experiment report](examples/smart-home-results.json) for settings, losses, and the same generations in JSON form.
 
-| Request | Base model output (before) | QLoRA output (after) |
+| Request | Base instruct model output (no adapter) | QLoRA output (after) |
 |---|---|---|
 | Could you turn on the living room light? | <code>Here's a JSON command that turns on the living room light:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "Lighting",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "Lighting",<br>&nbsp;&nbsp;"action_value": "</code> | `{"action":"turn_on","device":"living_room_light"}` |
 | I am going to sleep; turn off the bedroom light. | <code>Here's a JSON command that converts the request to a JSON smart-home command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "bedroom",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "light",<br>&nbsp;&nbsp;"action_</code> | `{"action":"turn_off","device":"bedroom_light"}` |
@@ -78,6 +80,12 @@ All six held-out cases are shown below, including values absent from the trainin
 | Please make the thermostat 24 degrees. | <code>Here's the JSON command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"type": "thermostat",<br>&nbsp;&nbsp;&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;&nbsp;&nbsp;"value": 24<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;"device_type": "thermostat"</code> | `{"action":"set_temperature","device":"thermostat","value":24}` |
 | Turn on my desk lamp. | <code>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "desk",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "lamp",<br>&nbsp;&nbsp;"action_value": "on",<br>&nbsp;&nbsp;"device_value": "100",<br>&nbsp;&nbsp;"action_type</code> | `{"action":"turn_on","device":"desk_lamp"}` |
 | Dim the bedroom light to 35%. | `The bedroom light to 35% is a 35% light bulb.` | `{"action":"set_brightness","device":"bedroom_light","value":35}` |
+
+### How QLoRA Changed Instruction Following
+
+The starting checkpoint was already an instruct model. Before adaptation, it could recognize that the prompt requested JSON, but it did not reliably follow the exact output instructions: it added explanations and Markdown, invented extra keys, chose incorrect devices, and sometimes reached the token limit before completing the JSON.
+
+After QLoRA on [the smart-home dataset](examples/smart-home-commands.jsonl), the same instruct model followed this task's instructions precisely: JSON only, the required keys, the correct action and device, and the requested numeric value. This produced **6/6 exact matches on the held-out test cases**. The measured improvement applies to this smart-home output contract; it is not a claim of perfect instruction following for every possible task.
 
 ## Readable Python, Not a Black Box
 

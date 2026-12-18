@@ -49,7 +49,7 @@ Harness создаёт переносимую папку адаптера с `ad
 
 ## Пример QLoRA: детерминированные команды умного дома
 
-Репозиторий и установленное приложение содержат **`examples/smart-home-commands.jsonl`**. Этот синтетический англоязычный датасет включает 60 нативных записей `system` / `user` / `assistant`: 48 для обучения, 6 для валидации и 6 для тестирования. Задача — преобразовывать запросы на естественном языке в строгие JSON-команды с `action`, `device` и необязательным числовым `value`, без Markdown и пояснений.
+Репозиторий и установленное приложение содержат **[examples/smart-home-commands.jsonl](examples/smart-home-commands.jsonl)**. Этот синтетический англоязычный датасет включает 60 нативных записей `system` / `user` / `assistant`: 48 для обучения, 6 для валидации и 6 для тестирования. Задача — преобразовывать запросы на естественном языке в строгие JSON-команды с `action`, `device` и необязательным числовым `value`, без Markdown и пояснений.
 
 Например, запрос `Dim the bedroom light to 35%.` должен давать ровно `{"action":"set_brightness","device":"bedroom_light","value":35}`.
 
@@ -57,20 +57,22 @@ Harness создаёт переносимую папку адаптера с `ad
 2. Выберите **QLoRA · 4-bit NF4 base** и нажмите **Train**. Потери вычисляются только по финальному ответу ассистента; базовая модель остаётся замороженной.
 3. Нажмите **Evaluate**, чтобы измерить валидационные потери, затем **Check quality** или **Task on test**, чтобы сравнить сгенерированные команды с отложенными эталонами.
 
-Воспроизводимая оценка ниже использует жадное декодирование (`do_sample=False`) и не более 64 новых токенов. Базовая и QLoRA-адаптированная модели получают одинаковые промпты и настройки генерации.
+Воспроизводимая оценка ниже использует жадное декодирование (`do_sample=False`) и не более 64 новых токенов. Неизменённая instruct-модель и instruct-модель с QLoRA-адаптером получают одинаковые промпты и настройки генерации.
 
 ### Фактический результат: до и после QLoRA
 
 Реальный запуск на CUDA использовал **SmolLM2-135M-Instruct**, QLoRA NF4 с рангом 8 на стандартных attention-целях, 8 эпох, скорость обучения 0.001 и seed 42. Потери только по ответам снизились с **1.365087 до 0.000391**, а валидационные потери — с **1.363254 до 0.003608**. Лучшим валидационным checkpoint стала эпоха 8.
 
-| Метрика на отложенном тесте | Базовая модель | После QLoRA |
+**Базовая модель в обеих таблицах — это SmolLM2-135M-Instruct без LoRA-адаптера.** Она уже прошла instruction tuning; слово «базовая» лишь отличает неизменённую instruct-модель от её копии с QLoRA-адаптером.
+
+| Метрика на отложенном тесте | Базовая instruct-модель (без адаптера) | После QLoRA |
 |---|---:|---:|
 | Точные совпадения команд | 0 / 6 | **6 / 6** |
 | Разобранный JSON совпадает с ожидаемой командой | 0 / 6 | **6 / 6** |
 
 Ниже показаны все шесть отложенных случаев, включая значения, которых не было в обучающей выборке: 65%, 24 градуса и 35%. В колонке базовой модели полностью воспроизведены сгенерированные строки из отчёта эксперимента, без пропусков и ручного дописывания. Ответы, заканчивающиеся внутри строки, достигли ограничения в 64 новых токена. Ответы QLoRA полные и точно совпадают с эталонами. Настройки, потери и те же генерации в формате JSON приведены в [полном отчёте эксперимента](examples/smart-home-results.json).
 
-| Запрос | Вывод базовой модели (до) | Вывод QLoRA (после) |
+| Запрос | Вывод базовой instruct-модели (без адаптера) | Вывод QLoRA (после) |
 |---|---|---|
 | Could you turn on the living room light? | <code>Here's a JSON command that turns on the living room light:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "Lighting",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "Lighting",<br>&nbsp;&nbsp;"action_value": "</code> | `{"action":"turn_on","device":"living_room_light"}` |
 | I am going to sleep; turn off the bedroom light. | <code>Here's a JSON command that converts the request to a JSON smart-home command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "bedroom",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "light",<br>&nbsp;&nbsp;"action_</code> | `{"action":"turn_off","device":"bedroom_light"}` |
@@ -78,6 +80,12 @@ Harness создаёт переносимую папку адаптера с `ad
 | Please make the thermostat 24 degrees. | <code>Here's the JSON command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"type": "thermostat",<br>&nbsp;&nbsp;&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;&nbsp;&nbsp;"value": 24<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;"device_type": "thermostat"</code> | `{"action":"set_temperature","device":"thermostat","value":24}` |
 | Turn on my desk lamp. | <code>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "desk",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "lamp",<br>&nbsp;&nbsp;"action_value": "on",<br>&nbsp;&nbsp;"device_value": "100",<br>&nbsp;&nbsp;"action_type</code> | `{"action":"turn_on","device":"desk_lamp"}` |
 | Dim the bedroom light to 35%. | `The bedroom light to 35% is a 35% light bulb.` | `{"action":"set_brightness","device":"bedroom_light","value":35}` |
+
+### Как QLoRA изменил следование инструкциям
+
+Исходный checkpoint уже был instruct-моделью. До адаптации она могла распознать просьбу выдать JSON, но ненадёжно следовала точным инструкциям по формату: добавляла пояснения и Markdown, придумывала лишние ключи, выбирала неправильные устройства, а иногда достигала лимита токенов до завершения JSON.
+
+После QLoRA на [датасете умного дома](examples/smart-home-commands.jsonl) та же instruct-модель стала точно выполнять инструкции этой задачи: выдавать только JSON, использовать требуемые ключи, правильно определять действие и устройство и подставлять запрошенное числовое значение. Результат — **6/6 точных совпадений на отложенных тестовых случаях**. Измеренное улучшение относится к этому контракту вывода для умного дома, а не означает идеальное следование любым инструкциям в любых задачах.
 
 ## Читаемый Python, а не чёрный ящик
 
