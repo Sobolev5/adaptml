@@ -1,8 +1,6 @@
 # AdaptML
 
 > Version 0.1.0 — active development.
-> Local acceptance reports and evidence under `qa/` are not included in Git.
-> Some instructions below are outdated (DOC-001). EXE files, model weights, and local exports are not included in Git.
 
 AdaptML is a local desktop IDE for supervised **LoRA** and **QLoRA** training of text-generation models such as Qwen2.5 and SmolLM2. It includes a private Python runtime, supports CPU and NVIDIA GPU training, keeps base weights frozen, and exports trained adapters for the desktop application and Python Agent workflows.
 
@@ -16,7 +14,7 @@ examples/smart-home-commands.jsonl, compare base and adapter on the held-out
 test split, and return only measured results with the reproduction command.
 ```
 
-The clone contains [the agent harness](tools/agent_harness.py), training rules, and datasets. Large base weights and the private Python runtime are intentionally not stored in Git; use the installer, an existing `dist/AdaptML` distribution, or your own local model and Python environment. The installer also copies `AGENTS.md`, `tools/`, and `examples/` into AdaptML, so the same agent workflow remains fully local after installation.
+The clone contains [the agent harness](tools/agent_harness.py), training rules, and datasets. Use the installer, an existing `dist/AdaptML` distribution, or your own local model and Python environment. The installer also copies `AGENTS.md`, `tools/`, and `examples/` into AdaptML, so the same agent workflow remains fully local after installation.
 
 With a prepared distribution, an agent can reproduce the bundled QLoRA experiment from the repository root:
 
@@ -37,7 +35,7 @@ Run **AdaptML-Setup-0.1.0.exe**, choose an installation folder, and follow the i
 
 The initial startup model is Qwen2.5-0.5B-Instruct. SmolLM2 135M is included for the bundled training workflows. Desktop and Start-menu shortcuts are created by the installer.
 
-For a development build, keep `runtime`, `models`, and `projects` next to the EXE. The raw executable produced by `cargo build` is not a complete distribution. For NVIDIA development builds, see [DEVELOPMENT.md](.agents/DEVELOPMENT.md).
+For NVIDIA development builds, see [DEVELOPMENT.md](.agents/DEVELOPMENT.md).
 
 ## Training a Small Model
 
@@ -68,15 +66,15 @@ An actual CUDA run used **SmolLM2-135M-Instruct**, QLoRA NF4 with rank 8 on the 
 | Exact command matches | 0 / 6 | **6 / 6** |
 | Parsed JSON equal to the expected command | 0 / 6 | **6 / 6** |
 
-All six held-out cases are shown below, including values absent from the training split: 65%, 24 degrees, and 35%. Base outputs are compacted for readability, and `…` marks omitted text; QLoRA outputs are complete and exactly match the references. See [the full experiment report](examples/smart-home-results.json) for settings, losses, and untruncated generations.
+All six held-out cases are shown below, including values absent from the training split: 65%, 24 degrees, and 35%. The base column reproduces the complete generated strings from the experiment report without omissions or manual completion. Outputs that end inside a string reached the 64-new-token generation limit. QLoRA outputs are complete and exactly match the references. See [the full experiment report](examples/smart-home-results.json) for settings, losses, and the same generations in JSON form.
 
 | Request | Base model output (before) | QLoRA output (after) |
 |---|---|---|
-| Could you turn on the living room light? | `Here's a JSON command…` `{"action":"turn_on","device":"Lighting", …}` | `{"action":"turn_on","device":"living_room_light"}` |
-| I am going to sleep; turn off the bedroom light. | `{"action":"turn_on","device":"bedroom", …}` | `{"action":"turn_off","device":"bedroom_light"}` |
-| Set the living room light to 65 percent. | `{"action":"set_brightness","device":"Luxe","value":65}` | `{"action":"set_brightness","device":"living_room_light","value":65}` |
-| Please make the thermostat 24 degrees. | `Here's the JSON command…` `{"action":"turn_on","device":{"type":"thermostat", …}}` | `{"action":"set_temperature","device":"thermostat","value":24}` |
-| Turn on my desk lamp. | `{"action":"turn_on","device":"desk", …}` | `{"action":"turn_on","device":"desk_lamp"}` |
+| Could you turn on the living room light? | <code>Here's a JSON command that turns on the living room light:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "Lighting",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "Lighting",<br>&nbsp;&nbsp;"action_value": "</code> | `{"action":"turn_on","device":"living_room_light"}` |
+| I am going to sleep; turn off the bedroom light. | <code>Here's a JSON command that converts the request to a JSON smart-home command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "bedroom",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "light",<br>&nbsp;&nbsp;"action_</code> | `{"action":"turn_off","device":"bedroom_light"}` |
+| Set the living room light to 65 percent. | <code>{<br>&nbsp;&nbsp;"action": "set_brightness",<br>&nbsp;&nbsp;"device": "Luxe",<br>&nbsp;&nbsp;"value": 65<br>}</code> | `{"action":"set_brightness","device":"living_room_light","value":65}` |
+| Please make the thermostat 24 degrees. | <code>Here's the JSON command:<br><br>```json<br>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"type": "thermostat",<br>&nbsp;&nbsp;&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;&nbsp;&nbsp;"value": 24<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;"device_type": "thermostat"</code> | `{"action":"set_temperature","device":"thermostat","value":24}` |
+| Turn on my desk lamp. | <code>{<br>&nbsp;&nbsp;"action": "turn_on",<br>&nbsp;&nbsp;"device": "desk",<br>&nbsp;&nbsp;"action_type": "turn_on",<br>&nbsp;&nbsp;"device_type": "lamp",<br>&nbsp;&nbsp;"action_value": "on",<br>&nbsp;&nbsp;"device_value": "100",<br>&nbsp;&nbsp;"action_type</code> | `{"action":"turn_on","device":"desk_lamp"}` |
 | Dim the bedroom light to 35%. | `The bedroom light to 35% is a 35% light bulb.` | `{"action":"set_brightness","device":"bedroom_light","value":35}` |
 
 ## Readable Python, Not a Black Box
