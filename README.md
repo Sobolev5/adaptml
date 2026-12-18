@@ -1,4 +1,4 @@
-**Language:** **English** | [Русский](README.ru.md)
+**Language:** 🇬🇧 **English** | 🇷🇺 [Русский](README.ru.md)
 
 # AdaptML
 
@@ -6,9 +6,25 @@
 
 AdaptML is a local desktop IDE for supervised **LoRA** and **QLoRA** training of text-generation models such as Qwen2.5 and SmolLM2. It includes a private Python runtime, supports CPU and NVIDIA GPU training, keeps base weights frozen, and exports trained adapters for the desktop application and Python Agent workflows.
 
-## Agent-First: Clone, Train, and Reuse Locally
+## Work with an Agent
 
-AdaptML includes local instructions and a general Python harness for coding agents. Point an agent at this repository and tell it to read **[AGENTS.md](AGENTS.md)** first. The file documents the exact LoRA/QLoRA rules, dataset contract, training commands, deterministic evaluation, adapter fingerprints, and reuse through the public Python API.
+**The repository URL is the only project-specific input required on a fresh Windows x64 machine.** Paste this URL into a coding agent with command execution access:
+
+```text
+https://github.com/Sobolev5/adaptml
+```
+
+The root **[AGENTS.md](AGENTS.md)** tells the agent to clone the repository and complete local deployment itself:
+
+```powershell
+git clone https://github.com/Sobolev5/adaptml.git
+Set-Location adaptml
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/agent_bootstrap.ps1
+```
+
+The bootstrap script downloads and verifies the release installer, installs the private Python runtime and SmolLM2 into `dist/AdaptML`, and checks the installed harness. No system Python, pip, Rust, model download instructions, or administrator rights are required from the user. Internet access is needed for the initial download.
+
+AdaptML includes local instructions and a general Python harness for coding agents. **AGENTS.md** documents the exact LoRA/QLoRA rules, dataset contract, training commands, deterministic evaluation, adapter fingerprints, and reuse through the public Python API.
 
 ```text
 Read AGENTS.md in https://github.com/Sobolev5/adaptml, train QLoRA on
@@ -31,7 +47,19 @@ dist/AdaptML/runtime/Scripts/python.exe -I tools/agent_harness.py train `
 
 The harness creates a portable adapter directory containing `adapter.safetensors`, SHA-256 metadata, loss history, base/adapter generations, and the verified `adaptml` loader. Use `--method lora` for full-precision LoRA without changing the trainer or output format. See [AGENTS.md](AGENTS.md) for installed-application paths, generation commands, and examples for other Python harnesses.
 
-## Windows x64 Installation
+## Work through the GUI
+
+Use the graphical interface when you prefer to control the same local workflow without commands:
+
+1. Install AdaptML and open a model from the local **Model** library.
+2. Open **Workflow**, import a dataset, and choose **LoRA** or **QLoRA · 4-bit NF4 base**.
+3. Click **Train**, then **Evaluate**, **Check quality**, or **Task on test** to inspect measured results.
+4. Inspect model layers, activations, attention, tokens, and Logit Lens in **Explorer**.
+5. Edit the visible Python workflow when needed, then export the trained adapter for AdaptML or another Python harness.
+
+The GUI and the agent harness use the same shared multilayer trainer and adapter format. Base weights stay frozen, and training, evaluation, and generation run locally.
+
+### Windows x64 Installation
 
 Run **AdaptML-Setup-0.1.0.exe**, choose an installation folder, and follow the installer. It installs AdaptML, both starter models, example projects, and a private Python runtime with all locked dependencies. No system Python, pip, or manual package installation is required. The installer also checks WebView2 and installs it when missing; this prerequisite check may require an internet connection on systems without WebView2.
 

@@ -4,6 +4,7 @@ Read this file before training, evaluating, exporting, or generating with an ada
 
 ## What Is Available
 
+- `tools/agent_bootstrap.ps1` — zero-setup Windows x64 deployment from the repository URL: downloads and verifies the release, installs the private runtime and model, and checks the harness.
 - `tools/agent_harness.py` — one CLI for local LoRA/QLoRA training, held-out evaluation, and deterministic generation.
 - `tools/lora_train.py` — the shared multilayer trainer used by both methods.
 - `tools/workflow_dataset.py` — JSONL/ZIP/AML preparation and answer-only tokenization.
@@ -11,7 +12,7 @@ Read this file before training, evaluating, exporting, or generating with an ada
 - `examples/smart-home-commands.jsonl` — 60 English native-message records: 48 train, 6 validation, and 6 test.
 - `examples/smart-home-results.json` — a real measured QLoRA run with base/adapter outputs and losses.
 
-A Git clone contains the rules, harness, and datasets, but not the large Python runtime or base weights. Use the AdaptML installer, a prepared `dist/AdaptML` distribution, or supply an existing local Transformers model and a Python environment with `torch`, `transformers`, and `safetensors`.
+On Windows x64, `tools/agent_bootstrap.ps1` turns a fresh clone into a prepared `dist/AdaptML` distribution with the private Python runtime and SmolLM2. On another operating system, supply an existing local Transformers model and a Python environment with `torch`, `transformers`, and `safetensors`.
 
 An installed AdaptML distribution includes this file, `tools/`, `examples/`, `models/`, and a private Python runtime. No system Python or package installation is needed there.
 
@@ -27,9 +28,19 @@ An installed AdaptML distribution includes this file, `tools/`, `examples/`, `mo
 8. **Report only measured results.** Do not invent loss, accuracy, or generated outputs. Read `results.json` and show both successes and failures.
 9. **Use a new output directory.** The harness refuses to overwrite an existing run. Local `.safetensors`, `.gguf`, `.aml`, and run artifacts are not committed to Git.
 
-## Quick Start: Repository with a Prepared Distribution
+## Start from Only the Repository URL on Windows x64
 
-Run from the repository root. If these paths do not exist, install AdaptML first or use the generic command below with your own local model.
+If the user supplied only `https://github.com/Sobolev5/adaptml`, that is sufficient project-specific input. A coding agent with command execution access must clone the repository, read this file, and run the bootstrap script. Do not ask the user to install Python, packages, Rust, or a model first.
+
+```powershell
+git clone https://github.com/Sobolev5/adaptml.git
+Set-Location adaptml
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/agent_bootstrap.ps1
+```
+
+The bootstrap script downloads the two `v0.1.0` installer parts from GitHub, verifies every part and the joined installer by size and SHA-256, silently installs into `dist/AdaptML`, and starts the installed harness with `--help`. It uses a per-user installation without administrator rights, desktop shortcuts, or Start-menu shortcuts. Internet access is required for this initial download. Downloaded installer parts are removed after a successful installation unless `-KeepInstaller` is specified.
+
+The script is idempotent: when `dist/AdaptML` is already prepared, it verifies the required runtime, model, harness, and example files and returns immediately. To use another empty destination, pass `-Destination "path/to/AdaptML"` and update the paths below. After bootstrap, run from the repository root:
 
 ```powershell
 $Python = "dist/AdaptML/runtime/Scripts/python.exe"
@@ -131,9 +142,9 @@ The loader verifies every base-file fingerprint and the adapter SHA-256 before a
 
 ## Agent Workflow Checklist
 
-1. Confirm the local model, dataset, Python runtime, and output paths.
-2. Inspect the dataset format and split counts; do not silently change the test set.
+1. On a fresh Windows x64 clone, run `tools/agent_bootstrap.ps1`; otherwise confirm the existing local model and Python runtime.
+2. Confirm the dataset and a new output path. Inspect the dataset format and split counts; do not silently change the test set.
 3. Select `lora` or `qlora`, then run the harness with explicit settings.
 4. Read `training.json` and `results.json`; report actual base/adapter metrics.
-5. Run at least one deterministic generation through the resulting adapter.
+5. Run at least one deterministic generation through the resulting adapter and verify `adapter.json` fingerprints.
 6. Return the output directory, measured results, failures, and the exact command needed to reproduce the run.
