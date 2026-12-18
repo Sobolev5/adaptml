@@ -1,3 +1,5 @@
+**Language:** **English** | [Русский](README.ru.md)
+
 # AdaptML
 
 > Version 0.1.0 — active development.
